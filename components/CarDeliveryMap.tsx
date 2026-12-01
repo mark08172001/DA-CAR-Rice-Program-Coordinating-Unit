@@ -11,6 +11,7 @@ import {
   divIcon,
 } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import carBoundaryData from '@/data/car_boundary.json';
 
 export interface MappedDeliverySite {
   key: string;
@@ -31,24 +32,8 @@ interface CarDeliveryMapProps {
   onSelectSite: (siteKey: string | null) => void;
 }
 
-// Approximate Cordillera Administrative Region (CAR) perimeter polygon for visual regional highlight
-const CAR_BOUNDARY_COORDS: [number, number][] = [
-  [18.55, 120.95],
-  [18.48, 121.45],
-  [18.25, 121.62],
-  [17.75, 121.65],
-  [17.45, 121.70],
-  [17.15, 121.62],
-  [16.85, 121.55],
-  [16.58, 121.28],
-  [16.28, 120.88],
-  [16.18, 120.52],
-  [16.45, 120.42],
-  [16.85, 120.46],
-  [17.30, 120.48],
-  [17.75, 120.52],
-  [18.18, 120.72],
-];
+// Exact OpenStreetMap Cordillera Administrative Region (CAR) administrative boundary polygon
+const CAR_BOUNDARY_COORDS: [number, number][] = carBoundaryData as [number, number][];
 
 const CAR_PROVINCES = new Set([
   'Abra',
@@ -148,13 +133,13 @@ export default React.memo(function CarDeliveryMap({
       maxZoom: 18,
     }).addTo(map);
 
-    // Highlight Cordillera Administrative Region boundary
+    // Highlight exact Cordillera Administrative Region (CAR) boundary
     new Polygon(CAR_BOUNDARY_COORDS, {
       color: '#14532d',
-      weight: 2,
-      dashArray: '6, 5',
+      weight: 2.5,
+      dashArray: '6, 4',
       fillColor: '#16a34a',
-      fillOpacity: 0.05,
+      fillOpacity: 0.08,
     }).addTo(map);
 
     mapInstanceRef.current = map;
