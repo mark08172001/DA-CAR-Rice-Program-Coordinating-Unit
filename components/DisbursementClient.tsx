@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect, useCallback, useDeferredValue } from 'react';
+import { useState, useMemo, useEffect, useCallback, useDeferredValue, useRef } from 'react';
 import {
   CreditCard,
   Filter,
@@ -8,6 +8,7 @@ import {
   ArrowUpDown,
   FileSpreadsheet,
   ListFilter,
+  ChevronDown,
 } from 'lucide-react';
 import {
   DisbursementItem,
@@ -117,7 +118,9 @@ export default function DisbursementClient({
 }: DisbursementClientProps) {
   const [selectedView, setSelectedView] = useState<DisbursementView>('current');
   const [papFilter, setPapFilter] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<DisbursementStatusCategory | 'all'>('all');
+  const [statusFilter, setStatusFilter] = useState<Exclude<DisbursementStatusCategory, 'all'>[]>([]);
+  const [statusMenuOpen, setStatusMenuOpen] = useState(false);
+  const statusMenuRef = useRef<HTMLDivElement | null>(null);
   const [endUserFilter, setEndUserFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearch = useDeferredValue(searchQuery);
@@ -287,10 +290,13 @@ export default function DisbursementClient({
     return counts;
   }, [recordsForStatus]);
 
-  // Dynamic cross-filtering: PAP Code counts depend on selected Status
+  // Dynamic cross-filtering: PAP Code counts depend on selected Statuses
   const recordsForPap = useMemo(() => {
-    if (statusFilter === 'all') return records;
-    return records.filter((r) => getStatusCategory(r.status) === statusFilter);
+    if (statusFilter.length === 0) return records;
+    return records.filter((r) => {
+      const cat = getStatusCategory(r.status);
+      return cat !== 'all' && statusFilter.includes(cat);
+    });
   }, [records, statusFilter]);
 
   const papCounts = useMemo(() => {
@@ -306,10 +312,21 @@ export default function DisbursementClient({
   const handleViewChange = (newView: DisbursementView) => {
     setSelectedView(newView);
     setPapFilter('all');
-    setStatusFilter('all');
+    setStatusFilter([]);
+    setStatusMenuOpen(false);
     setEndUserFilter('all');
     setSearchQuery('');
   };
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (statusMenuRef.current && !statusMenuRef.current.contains(e.target as Node)) {
+        setStatusMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const endUserOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -333,26 +350,31 @@ export default function DisbursementClient({
 
   const handlePapChange = (newPap: string) => {
     setPapFilter(newPap);
-    if (newPap !== 'all' && statusFilter !== 'all') {
-      const match = records.some(
-        (r) => r.ppaCode === newPap && getStatusCategory(r.status) === statusFilter
-      );
+    if (newPap !== 'all' && statusFilter.length > 0) {
+      const match = records.some((r) => {
+        const cat = getStatusCategory(r.status);
+        return r.ppaCode === newPap && cat !== 'all' && statusFilter.includes(cat);
+      });
       if (!match) {
-        setStatusFilter('all');
+        setStatusFilter([]);
       }
     }
   };
 
-  const handleStatusChange = (newStatus: DisbursementStatusCategory | 'all') => {
-    setStatusFilter(newStatus);
-    if (newStatus !== 'all' && papFilter !== 'all') {
-      const match = records.some(
-        (r) => r.ppaCode === papFilter && getStatusCategory(r.status) === newStatus
-      );
-      if (!match) {
-        setPapFilter('all');
+  const handleToggleStatus = (cat: Exclude<DisbursementStatusCategory, 'all'>) => {
+    setStatusFilter((prev) => {
+      const next = prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat];
+      if (next.length > 0 && papFilter !== 'all') {
+        const match = records.some((r) => {
+          const rCat = getStatusCategory(r.status);
+          return r.ppaCode === papFilter && rCat !== 'all' && next.includes(rCat);
+        });
+        if (!match) {
+          setPapFilter('all');
+        }
       }
-    }
+      return next;
+    });
   };
 
   useEffect(() => {
@@ -375,8 +397,11 @@ export default function DisbursementClient({
     if (papFilter !== 'all') {
       list = list.filter((r) => r.ppaCode === papFilter);
     }
-    if (statusFilter !== 'all') {
-      list = list.filter((r) => getStatusCategory(r.status) === statusFilter);
+    if (statusFilter.length > 0) {
+      list = list.filter((r) => {
+        const cat = getStatusCategory(r.status);
+        return cat !== 'all' && statusFilter.includes(cat);
+      });
     }
     if (endUserFilter !== 'all') {
       if (endUserFilter === '__unassigned__') {
@@ -428,7 +453,7 @@ export default function DisbursementClient({
   }, [records, papFilter, statusFilter, endUserFilter, deferredSearch, sortField, sortDirection, getDisplayPayee]);
 
   const displayTotals = useMemo(() => {
-    if (papFilter === 'all' && statusFilter === 'all' && endUserFilter === 'all' && !deferredSearch.trim()) {
+    if (papFilter === 'all' && statusFilter.length === 0 && endUserFilter === 'all' && !deferredSearch.trim()) {
       return totals;
     }
     return {
@@ -545,28 +570,28 @@ export default function DisbursementClient({
         </div>
 
         {/* Selectors */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           {/* Fund Category */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#f8fafc', padding: '6px 12px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
-            <label htmlFor="disbursement-category" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#334155', cursor: 'pointer' }}>
-              <Filter size={14} style={{ color: '#166534' }} />
-              <span>Fund Category:</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#f8fafc', padding: '5px 10px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+            <label htmlFor="disbursement-category" style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: '#334155', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              <Filter size={13} style={{ color: '#166534' }} />
+              <span>Fund:</span>
             </label>
             <select
               id="disbursement-category"
               value={selectedView}
               onChange={(e) => handleViewChange(e.target.value as DisbursementView)}
               style={{
-                fontSize: 13,
+                fontSize: 12.5,
                 fontWeight: 600,
-                padding: '6px 12px',
+                padding: '5px 8px',
                 borderRadius: 6,
                 border: '1px solid #cbd5e1',
                 background: '#ffffff',
                 color: '#0f172a',
                 cursor: 'pointer',
                 outline: 'none',
-                minWidth: 180,
+                minWidth: 130,
               }}
             >
               <option value="current">Current ({initialCurrentData?.records?.length || 0})</option>
@@ -576,25 +601,26 @@ export default function DisbursementClient({
           </div>
 
           {/* PAP Filter */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#f8fafc', padding: '6px 12px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
-            <label htmlFor="disbursement-pap-filter" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#334155', cursor: 'pointer' }}>
-              <span>PAP Code:</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#f8fafc', padding: '5px 10px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+            <label htmlFor="disbursement-pap-filter" style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: '#334155', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              <span>PAP:</span>
             </label>
             <select
               id="disbursement-pap-filter"
               value={papFilter}
               onChange={(e) => handlePapChange(e.target.value)}
               style={{
-                fontSize: 13,
+                fontSize: 12.5,
                 fontWeight: 600,
-                padding: '6px 12px',
+                padding: '5px 8px',
                 borderRadius: 6,
                 border: '1px solid #cbd5e1',
                 background: '#ffffff',
                 color: '#0f172a',
                 cursor: 'pointer',
                 outline: 'none',
-                minWidth: 220,
+                minWidth: 135,
+                maxWidth: 185,
               }}
             >
               <option value="all">All ({papCounts.all || 0})</option>
@@ -610,38 +636,121 @@ export default function DisbursementClient({
             </select>
           </div>
 
-          {/* Status Filter */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#f8fafc', padding: '6px 12px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
-            <label htmlFor="disbursement-status-filter" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#334155', cursor: 'pointer' }}>
-              <ListFilter size={14} style={{ color: '#166534' }} />
+          {/* Multi-Select Status Checkbox Filter */}
+          <div ref={statusMenuRef} style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 6, background: '#f8fafc', padding: '5px 10px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: '#334155', whiteSpace: 'nowrap' }}>
+              <ListFilter size={13} style={{ color: '#166534' }} />
               <span>Status:</span>
-            </label>
-            <select
+            </span>
+            <button
+              type="button"
               id="disbursement-status-filter"
-              value={statusFilter}
-              onChange={(e) => handleStatusChange(e.target.value as DisbursementStatusCategory | 'all')}
+              onClick={() => setStatusMenuOpen((prev) => !prev)}
+              aria-expanded={statusMenuOpen}
               style={{
-                fontSize: 13,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 6,
+                fontSize: 12.5,
                 fontWeight: 600,
-                padding: '6px 12px',
+                padding: '5px 10px',
                 borderRadius: 6,
-                border: '1px solid #cbd5e1',
-                background: '#ffffff',
-                color: '#0f172a',
+                border: statusFilter.length > 0 ? '1px solid #166534' : '1px solid #cbd5e1',
+                background: statusFilter.length > 0 ? '#f0fdf4' : '#ffffff',
+                color: statusFilter.length > 0 ? '#166534' : '#0f172a',
                 cursor: 'pointer',
                 outline: 'none',
-                minWidth: 200,
+                minWidth: 155,
+                maxWidth: 210,
               }}
             >
-              {STATUS_GROUPS.map((group) => {
-                const count = statusCounts[group.id] || 0;
-                return (
-                  <option key={group.id} value={group.id}>
-                    {group.label} ({count})
-                  </option>
-                );
-              })}
-            </select>
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {statusFilter.length === 0
+                  ? `All Statuses (${statusCounts.all || 0})`
+                  : statusFilter.length === 1
+                    ? `${STATUS_GROUPS.find((g) => g.id === statusFilter[0])?.label} (${statusCounts[statusFilter[0]] || 0})`
+                    : `${statusFilter.length} Statuses Selected (${statusFilter.reduce((s, id) => s + (statusCounts[id] || 0), 0)})`}
+              </span>
+              <ChevronDown size={14} style={{ flexShrink: 0, transform: statusMenuOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }} />
+            </button>
+
+            {statusMenuOpen && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 6px)',
+                  right: 0,
+                  zIndex: 50,
+                  width: 280,
+                  maxWidth: '90vw',
+                  background: '#ffffff',
+                  border: '1px solid #cbd5e1',
+                  borderRadius: 10,
+                  boxShadow: '0 10px 25px rgba(15, 23, 42, 0.12)',
+                  padding: 8,
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 8px 8px', borderBottom: '1px solid #f1f5f9', marginBottom: 4 }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                    Select Statuses
+                  </span>
+                  {statusFilter.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setStatusFilter([])}
+                      style={{
+                        border: 'none',
+                        background: 'transparent',
+                        color: '#166534',
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        padding: 0,
+                      }}
+                    >
+                      Clear ({statusFilter.length})
+                    </button>
+                  )}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 2, maxHeight: 280, overflowY: 'auto' }}>
+                  {STATUS_GROUPS.filter((g) => g.id !== 'all').map((group) => {
+                    const catId = group.id as Exclude<DisbursementStatusCategory, 'all'>;
+                    const checked = statusFilter.includes(catId);
+                    const count = statusCounts[group.id] || 0;
+                    return (
+                      <label
+                        key={group.id}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 8,
+                          padding: '6px 8px',
+                          borderRadius: 6,
+                          cursor: 'pointer',
+                          background: checked ? '#f0fdf4' : 'transparent',
+                          fontSize: 12.5,
+                          color: '#0f172a',
+                          fontWeight: checked ? 600 : 500,
+                        }}
+                      >
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => handleToggleStatus(catId)}
+                            style={{ width: 15, height: 15, accentColor: '#166534', cursor: 'pointer' }}
+                          />
+                          <span>{group.label}</span>
+                        </span>
+                        <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>({count})</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -675,9 +784,13 @@ export default function DisbursementClient({
               {formatCurrency(displayTotals.totalObligation)}
             </div>
             <div style={{ fontSize: 11, color: '#64748b', marginTop: 4 }}>
-              {statusFilter !== 'all' ? (
+              {statusFilter.length > 0 ? (
                 <span style={{ color: '#166534', fontWeight: 600 }}>
-                  Filtered: {STATUS_GROUPS.find((g) => g.id === statusFilter)?.label} ({filteredRecords.length} records)
+                  Filtered:{' '}
+                  {statusFilter.length <= 2
+                    ? statusFilter.map((id) => STATUS_GROUPS.find((g) => g.id === id)?.label).join(', ')
+                    : `${statusFilter.length} statuses`}{' '}
+                  ({filteredRecords.length} records)
                 </span>
               ) : filteredRecords.length === records.length ? (
                 `${records.length} Payee records captured`
@@ -1031,7 +1144,7 @@ export default function DisbursementClient({
                           <span
                             onClick={() => {
                               const cat = getStatusCategory(item.status);
-                              handleStatusChange(statusFilter === cat ? 'all' : cat);
+                              if (cat !== 'all') handleToggleStatus(cat);
                             }}
                             style={{
                               display: 'inline-block',
@@ -1056,10 +1169,12 @@ export default function DisbursementClient({
                                     : item.status.toUpperCase().includes('ACCOUNTING')
                                       ? '#1d4ed8'
                                       : '#b45309',
-                              border:
-                                statusFilter === getStatusCategory(item.status)
+                              border: (() => {
+                                const cat = getStatusCategory(item.status);
+                                return cat !== 'all' && statusFilter.includes(cat)
                                   ? '1.5px solid currentColor'
-                                  : '1px solid rgba(0,0,0,0.06)',
+                                  : '1px solid rgba(0,0,0,0.06)';
+                              })(),
                               maxWidth: 220,
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
