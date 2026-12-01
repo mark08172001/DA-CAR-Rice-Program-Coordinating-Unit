@@ -1079,9 +1079,9 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 fontSize: 12,
                 fontWeight: 600,
                 borderRadius: 6,
-                border: '1px solid #cbd5e1',
-                background: '#ffffff',
-                color: '#0f172a',
+                border: selectedProvince !== 'All Provinces' ? '1px solid #166534' : '1px solid #cbd5e1',
+                background: selectedProvince !== 'All Provinces' ? '#f0fdf4' : '#ffffff',
+                color: selectedProvince !== 'All Provinces' ? '#166534' : '#0f172a',
                 cursor: 'pointer',
               }}
             >
@@ -1104,9 +1104,9 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 fontSize: 12,
                 fontWeight: 600,
                 borderRadius: 6,
-                border: '1px solid #cbd5e1',
-                background: '#ffffff',
-                color: '#0f172a',
+                border: selectedCategory !== 'All Categories' ? '1px solid #166534' : '1px solid #cbd5e1',
+                background: selectedCategory !== 'All Categories' ? '#f0fdf4' : '#ffffff',
+                color: selectedCategory !== 'All Categories' ? '#166534' : '#0f172a',
                 cursor: 'pointer',
               }}
             >
@@ -1129,9 +1129,9 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 fontSize: 12,
                 fontWeight: 600,
                 borderRadius: 6,
-                border: '1px solid #cbd5e1',
-                background: '#ffffff',
-                color: '#0f172a',
+                border: selectedFundSource !== 'All Fund Sources' ? '1px solid #166534' : '1px solid #cbd5e1',
+                background: selectedFundSource !== 'All Fund Sources' ? '#f0fdf4' : '#ffffff',
+                color: selectedFundSource !== 'All Fund Sources' ? '#166534' : '#0f172a',
                 cursor: 'pointer',
               }}
             >
@@ -1154,9 +1154,9 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 fontSize: 12,
                 fontWeight: 600,
                 borderRadius: 6,
-                border: '1px solid #cbd5e1',
-                background: '#ffffff',
-                color: '#0f172a',
+                border: selectedSeason !== 'All Seasons' ? '1px solid #166534' : '1px solid #cbd5e1',
+                background: selectedSeason !== 'All Seasons' ? '#f0fdf4' : '#ffffff',
+                color: selectedSeason !== 'All Seasons' ? '#166534' : '#0f172a',
                 cursor: 'pointer',
               }}
             >

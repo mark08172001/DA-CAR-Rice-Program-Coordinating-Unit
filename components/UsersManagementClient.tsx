@@ -377,6 +377,11 @@ export default function UsersManagementClient({
             onChange={(e) => setRoleFilter(e.target.value)}
             className="filter-select"
             aria-label="Filter by role"
+            style={
+              roleFilter !== 'ALL'
+                ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534', fontWeight: 600 }
+                : undefined
+            }
           >
             <option value="ALL">All Roles</option>
             <option value="SUPER_ADMIN">Super Admin</option>
@@ -390,6 +395,11 @@ export default function UsersManagementClient({
             onChange={(e) => setStatusFilter(e.target.value)}
             className="filter-select"
             aria-label="Filter by status"
+            style={
+              statusFilter !== 'ALL'
+                ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534', fontWeight: 600 }
+                : undefined
+            }
           >
             <option value="ALL">All Statuses</option>
             <option value="PENDING_APPROVAL">Pending Approval</option>

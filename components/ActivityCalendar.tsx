@@ -802,6 +802,11 @@ export default function ActivityCalendar({
                 onChange={(e) => { setSelectedProvince(e.target.value); setSelectedDate(null); }}
                 className="calendar-province-select"
                 aria-label="Filter by Cordillera Province"
+                style={
+                  selectedProvince !== 'All Provinces'
+                    ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534', fontWeight: 600 }
+                    : undefined
+                }
               >
                 {PROVINCES.map((p) => (
                   <option key={p} value={p}>{p}</option>

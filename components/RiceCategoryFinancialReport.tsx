@@ -754,6 +754,11 @@ export default function RiceCategoryFinancialReport({
                 value={selectedFund}
                 onChange={(e) => setSelectedFund(e.target.value)}
                 className="fund-selector-select"
+                style={
+                  selectedFund
+                    ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534', fontWeight: 700 }
+                    : undefined
+                }
               >
                 <option value="">All Funds Summed</option>
                 {availableFunds.map((f) => (
@@ -948,6 +953,11 @@ export default function RiceCategoryFinancialReport({
               value={selectedRc}
               onChange={(e) => setSelectedRc(e.target.value)}
               className="rc-filter-select"
+              style={
+                selectedRc
+                  ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534', fontWeight: 700 }
+                  : undefined
+              }
             >
               <option value="">All Responsibility Centers ({availableRcs.length})</option>
               {availableRcs.map((rc) => (

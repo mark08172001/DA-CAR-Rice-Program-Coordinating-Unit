@@ -638,8 +638,9 @@ export default function DeliverySitesClient({ initialData }: Props) {
                   fontSize: 11.5,
                   fontWeight: 600,
                   borderRadius: 6,
-                  border: '1px solid #cbd5e1',
-                  background: '#ffffff',
+                  border: selectedProvince !== 'All Provinces' ? '1px solid #166534' : '1px solid #cbd5e1',
+                  background: selectedProvince !== 'All Provinces' ? '#f0fdf4' : '#ffffff',
+                  color: selectedProvince !== 'All Provinces' ? '#166534' : '#0f172a',
                 }}
               >
                 <option value="All Provinces">All Provinces</option>
@@ -661,8 +662,9 @@ export default function DeliverySitesClient({ initialData }: Props) {
                   fontSize: 11.5,
                   fontWeight: 600,
                   borderRadius: 6,
-                  border: '1px solid #cbd5e1',
-                  background: '#ffffff',
+                  border: selectedFundSource !== 'All Fund Sources' ? '1px solid #166534' : '1px solid #cbd5e1',
+                  background: selectedFundSource !== 'All Fund Sources' ? '#f0fdf4' : '#ffffff',
+                  color: selectedFundSource !== 'All Fund Sources' ? '#166534' : '#0f172a',
                 }}
               >
                 <option value="All Fund Sources">All Fund Sources</option>
@@ -684,8 +686,9 @@ export default function DeliverySitesClient({ initialData }: Props) {
                   fontSize: 11.5,
                   fontWeight: 600,
                   borderRadius: 6,
-                  border: '1px solid #cbd5e1',
-                  background: '#ffffff',
+                  border: selectedSeason !== 'All Seasons' ? '1px solid #166534' : '1px solid #cbd5e1',
+                  background: selectedSeason !== 'All Seasons' ? '#f0fdf4' : '#ffffff',
+                  color: selectedSeason !== 'All Seasons' ? '#166534' : '#0f172a',
                 }}
               >
                 <option value="All Seasons">All Seasons</option>
@@ -704,8 +707,9 @@ export default function DeliverySitesClient({ initialData }: Props) {
                   fontSize: 11.5,
                   fontWeight: 600,
                   borderRadius: 6,
-                  border: '1px solid #cbd5e1',
-                  background: '#ffffff',
+                  border: selectedCategory !== 'All Categories' ? '1px solid #166534' : '1px solid #cbd5e1',
+                  background: selectedCategory !== 'All Categories' ? '#f0fdf4' : '#ffffff',
+                  color: selectedCategory !== 'All Categories' ? '#166534' : '#0f172a',
                 }}
               >
                 <option value="All Categories">All Categories</option>
@@ -1067,7 +1071,15 @@ export default function DeliverySitesClient({ initialData }: Props) {
                 <select
                   value={dropsProvince}
                   onChange={(e) => setDropsProvince(e.target.value as ProvinceName)}
-                  style={{ padding: '6px 8px', fontSize: 12, fontWeight: 600, borderRadius: 6, border: '1px solid #cbd5e1', background: '#ffffff' }}
+                  style={{
+                    padding: '6px 8px',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    borderRadius: 6,
+                    border: dropsProvince !== 'All Provinces' ? '1px solid #166534' : '1px solid #cbd5e1',
+                    background: dropsProvince !== 'All Provinces' ? '#f0fdf4' : '#ffffff',
+                    color: dropsProvince !== 'All Provinces' ? '#166534' : '#0f172a',
+                  }}
                 >
                   <option value="All Provinces">All Provinces</option>
                   {PROVINCE_LIST.map((p) => (
@@ -1078,7 +1090,15 @@ export default function DeliverySitesClient({ initialData }: Props) {
                 <select
                   value={dropsFundSource}
                   onChange={(e) => setDropsFundSource(e.target.value as FundSourceName)}
-                  style={{ padding: '6px 8px', fontSize: 12, fontWeight: 600, borderRadius: 6, border: '1px solid #cbd5e1', background: '#ffffff' }}
+                  style={{
+                    padding: '6px 8px',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    borderRadius: 6,
+                    border: dropsFundSource !== 'All Fund Sources' ? '1px solid #166534' : '1px solid #cbd5e1',
+                    background: dropsFundSource !== 'All Fund Sources' ? '#f0fdf4' : '#ffffff',
+                    color: dropsFundSource !== 'All Fund Sources' ? '#166534' : '#0f172a',
+                  }}
                 >
                   <option value="All Fund Sources">All Fund Sources</option>
                   {allFundSources.map((fs) => (
@@ -1089,7 +1109,15 @@ export default function DeliverySitesClient({ initialData }: Props) {
                 <select
                   value={dropsSeason}
                   onChange={(e) => setDropsSeason(e.target.value as SeasonName)}
-                  style={{ padding: '6px 8px', fontSize: 12, fontWeight: 600, borderRadius: 6, border: '1px solid #cbd5e1', background: '#ffffff' }}
+                  style={{
+                    padding: '6px 8px',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    borderRadius: 6,
+                    border: dropsSeason !== 'All Seasons' ? '1px solid #166534' : '1px solid #cbd5e1',
+                    background: dropsSeason !== 'All Seasons' ? '#f0fdf4' : '#ffffff',
+                    color: dropsSeason !== 'All Seasons' ? '#166534' : '#0f172a',
+                  }}
                 >
                   <option value="All Seasons">All Seasons</option>
                   {SEASON_LIST.map((s) => (
@@ -1100,7 +1128,15 @@ export default function DeliverySitesClient({ initialData }: Props) {
                 <select
                   value={dropsCategory}
                   onChange={(e) => setDropsCategory(e.target.value as InputCategoryName)}
-                  style={{ padding: '6px 8px', fontSize: 12, fontWeight: 600, borderRadius: 6, border: '1px solid #cbd5e1', background: '#ffffff' }}
+                  style={{
+                    padding: '6px 8px',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    borderRadius: 6,
+                    border: dropsCategory !== 'All Categories' ? '1px solid #166534' : '1px solid #cbd5e1',
+                    background: dropsCategory !== 'All Categories' ? '#f0fdf4' : '#ffffff',
+                    color: dropsCategory !== 'All Categories' ? '#166534' : '#0f172a',
+                  }}
                 >
                   <option value="All Categories">All Categories</option>
                   {CATEGORIES.map((c) => (

@@ -794,6 +794,11 @@ export default function FarmersClient({
                 setCurrentPage(1);
                 fetchPage(1, activeSearch, e.target.value, selectedMunicipality, sortField, sortAscending);
               }}
+              style={
+                selectedProvince
+                  ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534', fontWeight: 600 }
+                  : undefined
+              }
             >
               <option value="">All Provinces</option>
               <option value="ABRA">ABRA</option>

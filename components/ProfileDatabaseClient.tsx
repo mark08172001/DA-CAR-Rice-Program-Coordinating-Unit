@@ -393,6 +393,11 @@ export default function ProfileDatabaseClient({
               id="filter-role"
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
+              style={
+                roleFilter !== 'ALL'
+                  ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534', fontWeight: 600 }
+                  : undefined
+              }
             >
               <option value="ALL">All Roles</option>
               <option value="SUPER_ADMIN">Super Admin</option>
@@ -408,6 +413,11 @@ export default function ProfileDatabaseClient({
               id="filter-status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
+              style={
+                statusFilter !== 'ALL'
+                  ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534', fontWeight: 600 }
+                  : undefined
+              }
             >
               <option value="ALL">All Statuses</option>
               <option value="PENDING_APPROVAL">Pending Approval</option>

@@ -553,6 +553,11 @@ export default function EarmarkedRegistryTable({
               setExpandedRc(null);
             }}
             className="rc-filter-select"
+            style={
+              selectedObjectCode !== 'ALL'
+                ? { borderColor: '#166534', backgroundColor: '#f0fdf4', color: '#166534' }
+                : undefined
+            }
           >
             {categoryObjectCodes.length > 1 && (
               <option value="ALL">All Object Codes ({categoryObjectCodes.length})</option>
