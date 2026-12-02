@@ -62,6 +62,8 @@ export interface DeliverySiteItem {
   product: string;
   category: Exclude<InputCategoryName, 'All Categories'>;
   quantity: number;
+  unitPrice?: number;
+  amount?: number;
   unit: string;
   municipality: string;
   province: Exclude<ProvinceName, 'All Provinces'>;
@@ -330,6 +332,7 @@ function parseSummaryOfSuppliesCSV(csvText: string, fetchedAt: string): SummaryO
   let currentSupplier = '';
   let currentProduct = '';
   let currentUnit = 'units';
+  let currentUnitPrice = 0;
 
   // Data starts after the 3 header rows (index 3 -> sheet row 2 relative to data)
   for (let i = 3; i < rows.length; i++) {
@@ -379,6 +382,9 @@ function parseSummaryOfSuppliesCSV(csvText: string, fetchedAt: string): SummaryO
     } else if (rawNtpUnit) {
       currentUnit = rawNtpUnit.toLowerCase();
     }
+    if (unitPrice > 0) {
+      currentUnitPrice = unitPrice;
+    }
 
     const category = classifyCategory(currentProduct);
 
@@ -419,6 +425,8 @@ function parseSummaryOfSuppliesCSV(csvText: string, fetchedAt: string): SummaryO
         product: currentProduct || 'Unspecified Product',
         category,
         quantity: siteQty,
+        unitPrice: currentUnitPrice,
+        amount: siteQty * currentUnitPrice,
         unit: rawSiteUnit || currentUnit || 'units',
         municipality,
         province,

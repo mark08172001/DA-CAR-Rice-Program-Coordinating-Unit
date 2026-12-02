@@ -200,6 +200,7 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
   const [selectedPapKey, setSelectedPapKey] = useState<
     'All' | 'regWS2026' | 'regDS2026_2027' | 'mfWS2026' | 'mfDS2026_2027'
   >('All');
+  const [chartMetric, setChartMetric] = useState<'units' | 'amount'>('units');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const deferredSearch = useDeferredValue(searchQuery);
 
@@ -309,7 +310,27 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
     return { contractAmount, ntpQty, siteUnits, suppliers, provinces };
   }, [filteredContracts, filteredDeliveries, selectedPapKey]);
 
-  // Chart: Units Delivered by Province
+  // Resolve unit price for each delivery row (from sheet or matched contract block)
+  const unitPriceLookup = useMemo(() => {
+    const exactMap = new Map<string, number>();
+    const blockMap = new Map<string, number>();
+    contracts.forEach((c) => {
+      if (c.unitPrice > 0) {
+        exactMap.set(`${c.fundSource}||${c.ibNo}||${c.supplier}||${c.product}`, c.unitPrice);
+        const bKey = `${c.fundSource}||${c.ibNo}||${c.supplier}`;
+        if (!blockMap.has(bKey)) blockMap.set(bKey, c.unitPrice);
+      }
+    });
+    return { exactMap, blockMap };
+  }, [contracts]);
+
+  const getDeliveryUnitPrice = (d: (typeof deliveries)[number]) =>
+    d.unitPrice ||
+    unitPriceLookup.exactMap.get(`${d.fundSource}||${d.ibNo}||${d.supplier}||${d.product}`) ||
+    unitPriceLookup.blockMap.get(`${d.fundSource}||${d.ibNo}||${d.supplier}`) ||
+    0;
+
+  // Chart: Units & Amount Delivered by Province
   const provinceChartData = useMemo(() => {
     return PROVINCE_LIST.map((prov) => {
       const rows = filteredDeliveries.filter((d) => d.province === prov);
@@ -322,48 +343,69 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
         'Soil Ameliorant': 0,
         'Inbred / Seed Reserve': 0,
       };
+      let totalUnits = 0;
+      let totalAmount = 0;
       rows.forEach((r) => {
         const qty = selectedPapKey === 'All' ? r.quantity : r[selectedPapKey] || 0;
-        cats[r.category] = (cats[r.category] || 0) + qty;
+        const amt = qty * getDeliveryUnitPrice(r);
+        const val = chartMetric === 'amount' ? amt : qty;
+        cats[r.category] = (cats[r.category] || 0) + val;
+        totalUnits += qty;
+        totalAmount += amt;
       });
       return {
         province: prov,
-        total: rows.reduce(
-          (s, r) => s + (selectedPapKey === 'All' ? r.quantity : r[selectedPapKey] || 0),
-          0
-        ),
+        total: chartMetric === 'amount' ? totalAmount : totalUnits,
+        totalUnits,
+        totalAmount,
         ...cats,
       };
     });
-  }, [filteredDeliveries, selectedPapKey]);
+  }, [filteredDeliveries, selectedPapKey, chartMetric, unitPriceLookup]);
 
-  // Quantity Distribution by P/A/P (Columns N-Q, computed from baseFilteredDeliveries)
+  // Quantity & Amount Distribution by P/A/P (Columns N-Q, computed from baseFilteredDeliveries)
   const papDistributionBreakdown = useMemo(() => {
     let regWS = 0;
     let regDS = 0;
     let mfWS = 0;
     let mfDS = 0;
+    let regWSAmount = 0;
+    let regDSAmount = 0;
+    let mfWSAmount = 0;
+    let mfDSAmount = 0;
     baseFilteredDeliveries.forEach((d) => {
-      regWS += d.regWS2026 || 0;
-      regDS += d.regDS2026_2027 || 0;
-      mfWS += d.mfWS2026 || 0;
-      mfDS += d.mfDS2026_2027 || 0;
+      const up = getDeliveryUnitPrice(d);
+      const qRegWS = d.regWS2026 || 0;
+      const qRegDS = d.regDS2026_2027 || 0;
+      const qMfWS = d.mfWS2026 || 0;
+      const qMfDS = d.mfDS2026_2027 || 0;
+      regWS += qRegWS;
+      regDS += qRegDS;
+      mfWS += qMfWS;
+      mfDS += qMfDS;
+      regWSAmount += qRegWS * up;
+      regDSAmount += qRegDS * up;
+      mfWSAmount += qMfWS * up;
+      mfDSAmount += qMfDS * up;
     });
     const totalPap = regWS + regDS + mfWS + mfDS;
+    const totalPapAmount = regWSAmount + regDSAmount + mfWSAmount + mfDSAmount;
     const items = [
-      { key: 'regWS2026' as const, label: 'Regular WS 2026', units: regWS, color: '#166534' },
-      { key: 'regDS2026_2027' as const, label: 'Regular DS 2026-2027', units: regDS, color: '#d97706' },
-      { key: 'mfWS2026' as const, label: 'Model Farm WS 2026', units: mfWS, color: '#0d9488' },
-      { key: 'mfDS2026_2027' as const, label: 'Model Farm DS 2026-2027', units: mfDS, color: '#0284c7' },
+      { key: 'regWS2026' as const, label: 'Regular WS 2026', units: regWS, amount: regWSAmount, color: '#166534' },
+      { key: 'regDS2026_2027' as const, label: 'Regular DS 2026-2027', units: regDS, amount: regDSAmount, color: '#d97706' },
+      { key: 'mfWS2026' as const, label: 'Model Farm WS 2026', units: mfWS, amount: mfWSAmount, color: '#0d9488' },
+      { key: 'mfDS2026_2027' as const, label: 'Model Farm DS 2026-2027', units: mfDS, amount: mfDSAmount, color: '#0284c7' },
     ];
     return {
       totalPap,
+      totalPapAmount,
       items: items.map((it) => ({
         ...it,
         sharePct: totalPap > 0 ? (it.units / totalPap) * 100 : 0,
+        amountSharePct: totalPapAmount > 0 ? (it.amount / totalPapAmount) * 100 : 0,
       })),
     };
-  }, [baseFilteredDeliveries]);
+  }, [baseFilteredDeliveries, unitPriceLookup]);
 
   // Sorted Table Rows
   const sortedDeliveries = useMemo(() => {
@@ -432,6 +474,14 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
           gap: 20px;
           margin-bottom: 24px;
         }
+        .sos-province-summary-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+          margin-top: 14px;
+          padding-top: 14px;
+          border-top: 1px solid #f1f5f9;
+        }
         @media (max-width: 1024px) {
           .sos-clean-kpi-grid { grid-template-columns: 1fr; }
           .sos-clean-charts-grid { grid-template-columns: 1fr; }
@@ -439,6 +489,7 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
         @media (max-width: 640px) {
           .sos-clean-kpi-grid { gap: 10px; margin-bottom: 16px; }
           .sos-clean-charts-grid { gap: 14px; margin-bottom: 16px; }
+          .sos-province-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
           .sos-chart-card { padding: 14px !important; }
           .sos-filter-bar-inner { padding: 12px 14px !important; }
           .sos-filter-group { width: 100%; }
@@ -577,13 +628,48 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 8 }}>
             <div>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: '#0f172a', margin: 0 }}>
-                Units Delivered by Province
+                {chartMetric === 'amount' ? 'Amount Delivered by Province' : 'Units Delivered by Province'}
               </h3>
               <p style={{ fontSize: 12, color: '#64748b', margin: '2px 0 0' }}>
                 Click any colored bar segment or legend item to filter
               </p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  background: '#f1f5f9',
+                  borderRadius: 6,
+                  padding: 2,
+                  gap: 2,
+                }}
+              >
+                {[
+                  { id: 'units', label: 'Units' },
+                  { id: 'amount', label: 'Amount (₱)' },
+                ].map((m) => {
+                  const active = chartMetric === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setChartMetric(m.id as 'units' | 'amount')}
+                      style={{
+                        padding: '4px 10px',
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        borderRadius: 5,
+                        border: 'none',
+                        background: active ? '#166534' : 'transparent',
+                        color: active ? '#ffffff' : '#475569',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {m.label}
+                    </button>
+                  );
+                })}
+              </div>
               {selectedProvince !== 'All Provinces' && (
                 <button
                   onClick={() => {
@@ -658,9 +744,19 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 />
                 <YAxis
                   tick={{ fontSize: isMobile ? 10 : 11, fill: '#64748b' }}
-                  width={isMobile ? 42 : 52}
+                  width={isMobile ? 48 : 58}
                   axisLine={false}
-                  tickFormatter={(v: number) => (v >= 1000 ? `${(v / 1000).toFixed(0)}k` : String(v))}
+                  tickFormatter={(v: number) =>
+                    chartMetric === 'amount'
+                      ? v >= 1_000_000
+                        ? `₱${(v / 1_000_000).toFixed(0)}M`
+                        : v >= 1000
+                          ? `₱${(v / 1000).toFixed(0)}k`
+                          : `₱${v}`
+                      : v >= 1000
+                        ? `${(v / 1000).toFixed(0)}k`
+                        : String(v)
+                  }
                 />
                 <Tooltip
                   allowEscapeViewBox={{ x: false, y: true }}
@@ -671,7 +767,12 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                     fontSize: 12,
                     boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
                   }}
-                  formatter={(value: any, name: any) => [formatNumber(Number(value || 0)) + ' units', String(name)]}
+                  formatter={(value: any, name: any) => [
+                    chartMetric === 'amount'
+                      ? formatCurrency(Number(value || 0))
+                      : `${formatNumber(Number(value || 0))} units`,
+                    String(name),
+                  ]}
                 />
                 <Legend
                   layout={isMobile ? 'horizontal' : 'vertical'}
@@ -785,6 +886,49 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
               </BarChart>
             </ResponsiveContainer>
           </div>
+
+          {/* Amount & Units Summary per Province */}
+          <div className="sos-province-summary-grid">
+            {provinceChartData.map((p) => {
+              const isSelected = selectedProvince === p.province;
+              return (
+                <button
+                  key={p.province}
+                  type="button"
+                  onClick={() => {
+                    setSelectedProvince((prev) => (prev === p.province ? 'All Provinces' : p.province));
+                    setPage(1);
+                  }}
+                  title={`${p.province}: ${formatNumber(p.totalUnits)} units · ${formatCurrency(p.totalAmount)}`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 8,
+                    textAlign: 'left',
+                    padding: '9px 12px',
+                    borderRadius: 8,
+                    border: isSelected ? '1px solid #166534' : '1px solid #e2e8f0',
+                    background: isSelected ? '#f0fdf4' : '#f8fafc',
+                    cursor: 'pointer',
+                    transition: 'border-color 0.15s ease, background-color 0.15s ease',
+                  }}
+                >
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 11.5, fontWeight: 700, color: isSelected ? '#166534' : '#334155', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {p.province === 'Mountain Province' ? 'Mt. Province' : p.province}
+                    </div>
+                    <div style={{ fontSize: 10.5, color: '#64748b', marginTop: 1 }}>
+                      {formatNumber(p.totalUnits)} units
+                    </div>
+                  </div>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: isSelected ? '#166534' : '#0f172a', flexShrink: 0 }}>
+                    {formatCompactCurrency(p.totalAmount)}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Right: Quantity Distribution by P/A/P (Seamless Donut Chart) */}
@@ -804,10 +948,10 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
             <div>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: '#0f172a', margin: 0 }}>
-                Quantity Distribution by P/A/P
+                {chartMetric === 'amount' ? 'Amount Distribution by P/A/P' : 'Quantity Distribution by P/A/P'}
               </h3>
               <p style={{ fontSize: 12, color: '#64748b', margin: '2px 0 0' }}>
-                {formatNumber(papDistributionBreakdown.totalPap)} total P/A/P units • Click to filter
+                {formatNumber(papDistributionBreakdown.totalPap)} units · {formatCompactCurrency(papDistributionBreakdown.totalPapAmount)} • Click to filter
               </p>
             </div>
             {selectedPapKey !== 'All' && (
@@ -852,8 +996,8 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
-                    data={papDistributionBreakdown.items.filter((i) => i.units > 0)}
-                    dataKey="units"
+                    data={papDistributionBreakdown.items.filter((i) => (chartMetric === 'amount' ? i.amount : i.units) > 0)}
+                    dataKey={chartMetric === 'amount' ? 'amount' : 'units'}
                     nameKey="label"
                     cx="50%"
                     cy="50%"
@@ -875,7 +1019,7 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                     style={{ cursor: 'pointer', outline: 'none' }}
                   >
                     {papDistributionBreakdown.items
-                      .filter((i) => i.units > 0)
+                      .filter((i) => (chartMetric === 'amount' ? i.amount : i.units) > 0)
                       .map((entry) => (
                         <Cell
                           key={entry.key}
@@ -887,7 +1031,11 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                       ))}
                   </Pie>
                   <Tooltip
-                    formatter={(value: any) => `${formatNumber(Number(value || 0))} units`}
+                    formatter={(value: any) =>
+                      chartMetric === 'amount'
+                        ? formatCurrency(Number(value || 0))
+                        : `${formatNumber(Number(value || 0))} units`
+                    }
                     contentStyle={{
                       backgroundColor: '#ffffff',
                       borderColor: '#e2e8f0',
@@ -950,10 +1098,15 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                       {item.label}
                     </span>
                   </div>
-                  <span style={{ fontWeight: 700, color: '#0f172a', flexShrink: 0 }}>
+                  <span
+                    title={`Exact Amount: ${formatCurrency(item.amount)}`}
+                    style={{ fontWeight: 700, color: '#0f172a', flexShrink: 0, textAlign: 'right' }}
+                  >
+                    <span style={{ color: '#166534' }}>{formatCompactCurrency(item.amount)}</span>
+                    <span style={{ color: '#94a3b8', fontWeight: 400 }}> · </span>
                     {formatNumber(item.units)} units{' '}
                     <span style={{ color: '#64748b', fontWeight: 500 }}>
-                      ({item.sharePct.toFixed(1)}%)
+                      ({(chartMetric === 'amount' ? item.amountSharePct : item.sharePct).toFixed(1)}%)
                     </span>
                   </span>
                 </div>
