@@ -1400,23 +1400,27 @@ export function ObligationRateAllotmentGraph({
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'flex-end',
-            gap: 10,
-            flexShrink: 0,
+            gap: 8,
+            flex: '1 1 280px',
+            maxWidth: '100%',
+            minWidth: 0,
             marginLeft: 'auto',
           }}
         >
           <div
             style={{
-              display: 'inline-flex',
+              display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
               backgroundColor: '#f8fafc',
               border: '1px solid #e2e8f0',
               borderRadius: 8,
               padding: 3,
-              gap: 2,
+              gap: 3,
+              maxWidth: '100%',
             }}
           >
-            <span style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b', padding: '0 8px' }}>
+            <span style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b', padding: '0 6px' }}>
               SCOPE:
             </span>
             {[
@@ -1431,7 +1435,7 @@ export function ObligationRateAllotmentGraph({
                   type="button"
                   onClick={() => setScopeFilter(tab.id as any)}
                   style={{
-                    padding: '4px 10px',
+                    padding: '4px 9px',
                     fontSize: 11.5,
                     fontWeight: isSel ? 700 : 500,
                     borderRadius: 6,
@@ -1441,6 +1445,7 @@ export function ObligationRateAllotmentGraph({
                     color: isSel ? '#ffffff' : '#475569',
                     transition: 'all 0.15s ease',
                     boxShadow: isSel ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   {tab.label}
@@ -1456,16 +1461,21 @@ export function ObligationRateAllotmentGraph({
                 alignItems: 'center',
                 gap: 6,
                 fontSize: 12,
-                color: '#475569',
+                fontWeight: 600,
+                color: '#334155',
                 cursor: 'pointer',
                 userSelect: 'none',
+                padding: '3px 8px',
+                borderRadius: 6,
+                background: includeTotalBenchmark ? '#f0fdf4' : 'transparent',
+                border: includeTotalBenchmark ? '1px solid #bbf7d0' : '1px solid transparent',
               }}
             >
               <input
                 type="checkbox"
                 checked={includeTotalBenchmark}
                 onChange={(e) => setIncludeTotalBenchmark(e.target.checked)}
-                style={{ cursor: 'pointer', accentColor: '#136c38' }}
+                style={{ cursor: 'pointer', accentColor: '#136c38', width: 14, height: 14 }}
               />
               <span>Total</span>
             </label>

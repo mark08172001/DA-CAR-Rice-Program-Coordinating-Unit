@@ -8,6 +8,7 @@ import {
 import { fetchPhysicalAccomplishmentData } from '@/utils/fetchPhysicalAccomplishmentSheet';
 import { fetchRiceObligationsFromGoogleSheet } from '@/utils/fetchRiceObligationsSheet';
 import { fetchDSDistributionData } from '@/utils/fetchDSDistributionSheet';
+import { fetchSummaryOfSuppliesSheet } from '@/utils/fetchSummaryOfSuppliesSheet';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -64,6 +65,95 @@ export async function GET() {
       dsData = await fetchDSDistributionData();
     } catch (e) {
       console.warn('Could not fetch DS distribution data:', e);
+    }
+
+    // 6. Fetch Summary of Supplies & CAR Delivery Sites
+    let suppliesSummary: any = null;
+    try {
+      const sos = await fetchSummaryOfSuppliesSheet(false);
+      const contracts = sos.contracts || [];
+      const deliveries = sos.deliveries || [];
+
+      const exactPriceMap = new Map<string, number>();
+      const blockPriceMap = new Map<string, number>();
+      for (const c of contracts) {
+        if (c.unitPrice > 0) {
+          exactPriceMap.set(`${c.fundSource}||${c.ibNo}||${c.supplier}||${c.product}`, c.unitPrice);
+          const bKey = `${c.fundSource}||${c.ibNo}||${c.supplier}`;
+          if (!blockPriceMap.has(bKey)) blockPriceMap.set(bKey, c.unitPrice);
+        }
+      }
+      const getUnitPrice = (d: any) =>
+        d.unitPrice ||
+        exactPriceMap.get(`${d.fundSource}||${d.ibNo}||${d.supplier}||${d.product}`) ||
+        blockPriceMap.get(`${d.fundSource}||${d.ibNo}||${d.supplier}`) ||
+        0;
+
+      const provinceNames = ['Abra', 'Apayao', 'Benguet', 'Ifugao', 'Kalinga', 'Mountain Province'];
+      const provinceBreakdown = provinceNames.map((prov) => {
+        const pRows = deliveries.filter((d) => d.province === prov);
+        const units = pRows.reduce((s, d) => s + (d.quantity || 0), 0);
+        const amount = pRows.reduce((s, d) => s + (d.amount || (d.quantity || 0) * getUnitPrice(d)), 0);
+        return { province: prov, units, amount, drops: pRows.length };
+      });
+
+      let regWS = 0, regDS = 0, mfWS = 0, mfDS = 0;
+      let regWSAmount = 0, regDSAmount = 0, mfWSAmount = 0, mfDSAmount = 0;
+      const siteMap = new Map<string, { municipality: string; province: string; dropCount: number; totalUnits: number; totalAmount: number }>();
+      const fundMap = new Map<string, { fundSource: string; units: number; amount: number }>();
+
+      for (const d of deliveries) {
+        const up = getUnitPrice(d);
+        const amt = d.amount || (d.quantity || 0) * up;
+        regWS += d.regWS2026 || 0;
+        regDS += d.regDS2026_2027 || 0;
+        mfWS += d.mfWS2026 || 0;
+        mfDS += d.mfDS2026_2027 || 0;
+        regWSAmount += (d.regWS2026 || 0) * up;
+        regDSAmount += (d.regDS2026_2027 || 0) * up;
+        mfWSAmount += (d.mfWS2026 || 0) * up;
+        mfDSAmount += (d.mfDS2026_2027 || 0) * up;
+
+        const sKey = `${d.province}|${d.municipality}`;
+        if (!siteMap.has(sKey)) {
+          siteMap.set(sKey, { municipality: d.municipality, province: d.province, dropCount: 0, totalUnits: 0, totalAmount: 0 });
+        }
+        const sEntry = siteMap.get(sKey)!;
+        sEntry.dropCount += 1;
+        sEntry.totalUnits += d.quantity || 0;
+        sEntry.totalAmount += amt;
+
+        if (!fundMap.has(d.fundSource)) {
+          fundMap.set(d.fundSource, { fundSource: d.fundSource, units: 0, amount: 0 });
+        }
+        const fEntry = fundMap.get(d.fundSource)!;
+        fEntry.units += d.quantity || 0;
+        fEntry.amount += amt;
+      }
+
+      const topSites = Array.from(siteMap.values()).sort((a, b) => b.totalUnits - a.totalUnits);
+      const fundSourceBreakdown = Array.from(fundMap.values()).sort((a, b) => b.units - a.units);
+
+      suppliesSummary = {
+        contractsCount: contracts.length,
+        totalContractAmount: contracts.reduce((s, c) => s + (c.amount || 0), 0),
+        totalNtpQty: contracts.reduce((s, c) => s + (c.ntpQty || 0), 0),
+        deliveriesCount: deliveries.length,
+        totalDeliveredUnits: deliveries.reduce((s, d) => s + (d.quantity || 0), 0),
+        totalDeliveredAmount: deliveries.reduce((s, d) => s + (d.amount || (d.quantity || 0) * getUnitPrice(d)), 0),
+        uniqueSitesCount: siteMap.size,
+        provinceBreakdown,
+        papBreakdown: [
+          { label: 'Regular WS 2026', units: regWS, amount: regWSAmount },
+          { label: 'Regular DS 2026-2027', units: regDS, amount: regDSAmount },
+          { label: 'Model Farm WS 2026', units: mfWS, amount: mfWSAmount },
+          { label: 'Model Farm DS 2026-2027', units: mfDS, amount: mfDSAmount },
+        ],
+        topSites: topSites.slice(0, 10),
+        fundSourceBreakdown: fundSourceBreakdown.slice(0, 8),
+      };
+    } catch (e) {
+      console.warn('Could not fetch Summary of Supplies data:', e);
     }
 
     // Calculate Financial Aggregates across core Rice categories (PSS, ESETS, RD, INS)
@@ -185,6 +275,7 @@ export async function GET() {
         varieties: dsData?.varieties?.slice(0, 8) || [],
         asOfDate: dsData?.asOfDate || null,
       },
+      summaryOfSupplies: suppliesSummary,
     });
   } catch (error: any) {
     console.error('Error compiling comprehensive report data:', error);
