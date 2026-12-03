@@ -14,6 +14,7 @@ import {
   Tooltip,
   ReferenceLine,
   Legend,
+  LabelList,
 } from 'recharts';
 import {
   TrendingUp,
@@ -885,7 +886,7 @@ export default function RiceTargetsDashboard({
               <BarChart
                 data={mfoData}
                 layout="vertical"
-                margin={{ top: 0, right: 16, left: 8, bottom: 0 }}
+                margin={{ top: 0, right: 48, left: 8, bottom: 0 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
                 <XAxis
@@ -899,7 +900,13 @@ export default function RiceTargetsDashboard({
                   tick={{ fontSize: 12, fill: '#102b21', fontWeight: 600 }}
                   width={64}
                 />
-                <Tooltip formatter={(val) => formatMetricValue(Number(val) || 0)} />
+                <Tooltip
+                  labelFormatter={(label) => {
+                    const match = mfoData.find((d) => d.mfo === label);
+                    return match ? `${label} (${match.rate.toFixed(1)}%)` : String(label);
+                  }}
+                  formatter={(val) => formatMetricValue(Number(val) || 0)}
+                />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Bar dataKey="target" name="Target" fill="#d4a937" radius={[0, 4, 4, 0]} />
                 <Bar
@@ -907,7 +914,14 @@ export default function RiceTargetsDashboard({
                   name="Accomplishment"
                   fill="#17392b"
                   radius={[0, 4, 4, 0]}
-                />
+                >
+                  <LabelList
+                    dataKey="rate"
+                    position="right"
+                    formatter={(v) => `${Number(v || 0).toFixed(1)}%`}
+                    style={{ fontSize: 11, fontWeight: 700, fill: '#17392b' }}
+                  />
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
