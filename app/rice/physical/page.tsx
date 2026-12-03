@@ -2,7 +2,8 @@ import { cookies } from 'next/headers';
 import { createClient } from '@/utils/supabase/server';
 import { getAuthoritativeUserAccess } from '@/utils/adminStore';
 import ModuleAccessGuard from '@/components/ModuleAccessGuard';
-import PhysicalDashboardClient from '@/components/PhysicalDashboardClient';
+import RiceTargetsDashboard from '@/components/RiceTargetsDashboard';
+import { fetchRiceCaptureSheet, type CaptureSheetRow } from '@/utils/fetchRiceCaptureSheet';
 
 export const metadata = {
   title: 'Physical Dashboard | DA-CAR | Rice Program Coordinating Unit',
@@ -52,10 +53,23 @@ export default async function RicePhysicalPage() {
     );
   }
 
+  let initialRows: CaptureSheetRow[] = [];
+  let initialFetchedAt = '';
+  try {
+    const sheetResult = await fetchRiceCaptureSheet();
+    initialRows = sheetResult.rows;
+    initialFetchedAt = sheetResult.fetchedAt;
+  } catch {
+    // Client-side 15s polling will retry automatically
+  }
+
   return (
     <section className="content-section" style={{ padding: '24px 0 60px', minHeight: '60vh' }}>
       <div className="page-container" style={{ width: 'min(1560px, calc(100% - 36px))' }}>
-        <PhysicalDashboardClient />
+        <RiceTargetsDashboard
+          initialData={initialRows}
+          initialFetchedAt={initialFetchedAt}
+        />
       </div>
     </section>
   );

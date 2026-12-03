@@ -151,14 +151,14 @@ function PillarBudgetCard({
       badgeLabel: 'Allotment vs Obligation',
     },
     ALLOTMENT: {
-      primaryColor: '#136c38',
-      lightBg: '#f6faf7',
-      borderColor: '#d7e4d8',
-      headerBorder: '#136c38',
-      badgeBg: '#eaf4ec',
-      badgeText: '#136c38',
-      ringBase: '#e2ece4',
-      ringFill: '#136c38',
+      primaryColor: '#17392b',
+      lightBg: '#f4f7f4',
+      borderColor: '#c5d6c3',
+      headerBorder: '#17392b',
+      badgeBg: '#e9f0e8',
+      badgeText: '#17392b',
+      ringBase: '#d8e3d7',
+      ringFill: '#17392b',
       badgeLabel: 'Approved Allotment Ceiling',
     },
     OBLIGATION: {
@@ -1119,7 +1119,7 @@ function AnimatedBenchmarkBarColumn({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: '#136c38',
+                color: '#17392b',
                 marginBottom: 4,
                 whiteSpace: 'nowrap',
               }}
@@ -1130,8 +1130,8 @@ function AnimatedBenchmarkBarColumn({
               style={{
                 width: '100%',
                 height: getColumnHeight(animCurrentRate),
-                backgroundColor: '#136c38',
-                border: '1px solid #0f522a',
+                backgroundColor: '#17392b',
+                border: '1px solid #102b21',
                 borderRadius: '4px 4px 0 0',
                 transition: 'height 0.15s linear',
               }}
@@ -1156,7 +1156,7 @@ function AnimatedBenchmarkBarColumn({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: '#a16207',
+                color: '#7a5c12',
                 marginBottom: 4,
                 whiteSpace: 'nowrap',
               }}
@@ -1167,8 +1167,8 @@ function AnimatedBenchmarkBarColumn({
               style={{
                 width: '100%',
                 height: getColumnHeight(animContinuingRate),
-                backgroundColor: '#eab308',
-                border: '1px solid #ca8a04',
+                backgroundColor: '#d4a937',
+                border: '1px solid #c29424',
                 borderRadius: '4px 4px 0 0',
                 transition: 'height 0.15s linear',
               }}
@@ -1193,7 +1193,7 @@ function AnimatedBenchmarkBarColumn({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: '#0284c7',
+                color: '#205039',
                 marginBottom: 4,
                 whiteSpace: 'nowrap',
               }}
@@ -1204,8 +1204,8 @@ function AnimatedBenchmarkBarColumn({
               style={{
                 width: '100%',
                 height: getColumnHeight(animTotalRate),
-                backgroundColor: '#0284c7',
-                border: '1px solid #0369a1',
+                backgroundColor: '#205039',
+                border: '1px solid #17392b',
                 borderRadius: '4px 4px 0 0',
                 transition: 'height 0.15s linear',
               }}
@@ -1441,7 +1441,7 @@ export function ObligationRateAllotmentGraph({
                     borderRadius: 6,
                     border: 'none',
                     cursor: 'pointer',
-                    backgroundColor: isSel ? '#136c38' : 'transparent',
+                    backgroundColor: isSel ? '#17392b' : 'transparent',
                     color: isSel ? '#ffffff' : '#475569',
                     transition: 'all 0.15s ease',
                     boxShadow: isSel ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
@@ -1467,15 +1467,15 @@ export function ObligationRateAllotmentGraph({
                 userSelect: 'none',
                 padding: '3px 8px',
                 borderRadius: 6,
-                background: includeTotalBenchmark ? '#f0fdf4' : 'transparent',
-                border: includeTotalBenchmark ? '1px solid #bbf7d0' : '1px solid transparent',
+                background: includeTotalBenchmark ? '#e9f0e8' : 'transparent',
+                border: includeTotalBenchmark ? '1px solid #c5d6c3' : '1px solid transparent',
               }}
             >
               <input
                 type="checkbox"
                 checked={includeTotalBenchmark}
                 onChange={(e) => setIncludeTotalBenchmark(e.target.checked)}
-                style={{ cursor: 'pointer', accentColor: '#136c38', width: 14, height: 14 }}
+                style={{ cursor: 'pointer', accentColor: '#17392b', width: 14, height: 14 }}
               />
               <span>Total</span>
             </label>
@@ -1506,11 +1506,11 @@ export function ObligationRateAllotmentGraph({
                     width: 12,
                     height: 12,
                     borderRadius: 3,
-                    backgroundColor: '#136c38',
-                    border: '1px solid #0f522a',
+                    backgroundColor: '#17392b',
+                    border: '1px solid #102b21',
                   }}
                 />
-                <span style={{ color: '#14532d', fontWeight: 700 }}>Current Appropriations (Col Q)</span>
+                <span style={{ color: '#102b21', fontWeight: 700 }}>Current Appropriations (Col Q)</span>
               </div>
             )}
             {(scopeFilter === 'COMPARE' || scopeFilter === 'CONTINUING') && (
@@ -1520,11 +1520,11 @@ export function ObligationRateAllotmentGraph({
                     width: 12,
                     height: 12,
                     borderRadius: 3,
-                    backgroundColor: '#eab308',
-                    border: '1px solid #ca8a04',
+                    backgroundColor: '#d4a937',
+                    border: '1px solid #c29424',
                   }}
                 />
-                <span style={{ color: '#854d0e', fontWeight: 700 }}>Continuing Appropriations (Col R)</span>
+                <span style={{ color: '#7a5c12', fontWeight: 700 }}>Continuing Appropriations (Col R)</span>
               </div>
             )}
             {scopeFilter === 'TOTAL' && (
@@ -1534,11 +1534,11 @@ export function ObligationRateAllotmentGraph({
                     width: 12,
                     height: 12,
                     borderRadius: 3,
-                    backgroundColor: '#0284c7',
-                    border: '1px solid #0369a1',
+                    backgroundColor: '#205039',
+                    border: '1px solid #17392b',
                   }}
                 />
-                <span style={{ color: '#075985', fontWeight: 700 }}>Total Utilization Rate (Col S)</span>
+                <span style={{ color: '#17392b', fontWeight: 700 }}>Total Utilization Rate (Col S)</span>
               </div>
             )}
           </div>

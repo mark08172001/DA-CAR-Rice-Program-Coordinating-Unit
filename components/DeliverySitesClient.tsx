@@ -358,15 +358,15 @@ export default function DeliverySitesClient({ initialData }: Props) {
     if (intensity >= 0.65) {
       const alpha = 0.62 + (intensity - 0.65) * 0.65;
       return {
-        background: `rgba(22, 101, 52, ${alpha.toFixed(2)})`,
+        background: `rgba(23, 57, 43, ${alpha.toFixed(2)})`,
         color: '#ffffff',
         fontWeight: 700,
       };
     }
     const alpha = 0.08 + intensity * 0.5;
     return {
-      background: `rgba(22, 163, 74, ${alpha.toFixed(2)})`,
-      color: '#0f291e',
+      background: `rgba(44, 104, 72, ${alpha.toFixed(2)})`,
+      color: '#102b21',
       fontWeight: intensity > 0.35 ? 700 : 600,
     };
   };
@@ -879,8 +879,8 @@ export default function DeliverySitesClient({ initialData }: Props) {
                     fontWeight: 700,
                     borderRadius: 6,
                     border: '1px solid',
-                    borderColor: active ? '#166534' : '#cbd5e1',
-                    background: active ? '#166534' : '#ffffff',
+                    borderColor: active ? '#17392b' : '#cbd5e1',
+                    background: active ? '#17392b' : '#ffffff',
                     color: active ? '#ffffff' : '#334155',
                     cursor: 'pointer',
                   }}

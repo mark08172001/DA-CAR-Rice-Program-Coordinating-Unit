@@ -52,12 +52,12 @@ const isWithinCAR = (site: MappedDeliverySite): boolean =>
   site.lng <= 121.85;
 
 const PROVINCE_COLORS: Record<string, string> = {
-  Abra: '#0284c7',
-  Apayao: '#16a34a',
-  Benguet: '#0d9488',
-  Ifugao: '#d97706',
-  Kalinga: '#14532d',
-  'Mountain Province': '#7c3aed',
+  Abra: '#205039',
+  Apayao: '#2c6848',
+  Benguet: '#4b6356',
+  Ifugao: '#c29424',
+  Kalinga: '#17392b',
+  'Mountain Province': '#8f6d24',
 };
 
 const formatNumber = (n: number) =>

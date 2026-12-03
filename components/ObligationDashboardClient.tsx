@@ -807,7 +807,7 @@ export default function ObligationDashboardClient({
                         <span
                           style={{
                             fontWeight: 700,
-                            color: row.pap === 'PSS' ? '#166534' : row.pap === 'ESETS' ? '#0284c7' : row.pap === 'RD' ? '#7c3aed' : '#d97706',
+                            color: row.pap === 'PSS' ? '#17392b' : row.pap === 'ESETS' ? '#205039' : row.pap === 'RD' ? '#4b6356' : '#c29424',
                           }}
                         >
                           {row.pap}

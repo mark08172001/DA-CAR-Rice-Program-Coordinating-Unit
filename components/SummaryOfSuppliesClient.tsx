@@ -33,24 +33,24 @@ import type {
 } from '@/utils/fetchSummaryOfSuppliesSheet';
 
 const CATEGORY_COLORS: Record<Exclude<InputCategoryName, 'All Categories'>, string> = {
-  'Inorganic Fertilizer': '#14532d',
-  'Hybrid Rice Seeds': '#d97706',
-  Biofertilizer: '#16a34a',
-  'Liquid / Foliar Fertilizer': '#0d9488',
-  'Wettable Powder / Protection': '#0284c7',
-  'Soil Ameliorant': '#eab308',
-  'Inbred / Seed Reserve': '#64748b',
+  'Inorganic Fertilizer': '#17392b',
+  'Hybrid Rice Seeds': '#d4a937',
+  Biofertilizer: '#205039',
+  'Liquid / Foliar Fertilizer': '#2c6848',
+  'Wettable Powder / Protection': '#4b6356',
+  'Soil Ameliorant': '#c29424',
+  'Inbred / Seed Reserve': '#7a8f82',
 };
 
 const DONUT_COLORS = [
-  '#fbbc04', // Golden Yellow
-  '#ea4335', // Coral Red
-  '#ff6d01', // Vivid Orange
-  '#7baaf7', // Soft Periwinkle Blue
-  '#46bdc6', // Teal Cyan
-  '#34a853', // Fresh Green
-  '#9334e6', // Violet
-  '#64748b', // Slate
+  '#17392b', // DA Deep Forest Green
+  '#d4a937', // DA Harvest Gold
+  '#205039', // DA Forest Mid
+  '#2c6848', // DA Leaf Green
+  '#c29424', // DA Deep Gold
+  '#4b6356', // DA Sage Slate
+  '#a33f32', // DA Earth
+  '#7a8f82', // DA Muted Sage
 ];
 
 const PROVINCE_LIST: Exclude<ProvinceName, 'All Provinces'>[] = [
@@ -391,10 +391,10 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
     const totalPap = regWS + regDS + mfWS + mfDS;
     const totalPapAmount = regWSAmount + regDSAmount + mfWSAmount + mfDSAmount;
     const items = [
-      { key: 'regWS2026' as const, label: 'Regular WS 2026', units: regWS, amount: regWSAmount, color: '#166534' },
-      { key: 'regDS2026_2027' as const, label: 'Regular DS 2026-2027', units: regDS, amount: regDSAmount, color: '#d97706' },
-      { key: 'mfWS2026' as const, label: 'Model Farm WS 2026', units: mfWS, amount: mfWSAmount, color: '#0d9488' },
-      { key: 'mfDS2026_2027' as const, label: 'Model Farm DS 2026-2027', units: mfDS, amount: mfDSAmount, color: '#0284c7' },
+      { key: 'regWS2026' as const, label: 'Regular WS 2026', units: regWS, amount: regWSAmount, color: '#17392b' },
+      { key: 'regDS2026_2027' as const, label: 'Regular DS 2026-2027', units: regDS, amount: regDSAmount, color: '#d4a937' },
+      { key: 'mfWS2026' as const, label: 'Model Farm WS 2026', units: mfWS, amount: mfWSAmount, color: '#205039' },
+      { key: 'mfDS2026_2027' as const, label: 'Model Farm DS 2026-2027', units: mfDS, amount: mfDSAmount, color: '#4b6356' },
     ];
     return {
       totalPap,

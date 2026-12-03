@@ -774,18 +774,18 @@ export default function DisbursementClient({
               borderRadius: 10,
               padding: '16px 20px',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-              borderTop: '3px solid #166534',
+              borderTop: '3px solid #17392b',
             }}
           >
             <div style={{ fontSize: 12, fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Total Obligation ({selectedView === 'current' ? 'Current' : selectedView === 'continuing' ? 'Continuing' : 'Unpaid Prior Years'})
             </div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: '#0f172a', marginTop: 4 }}>
+            <div style={{ fontSize: 22, fontWeight: 700, color: '#102b21', marginTop: 4 }}>
               {formatCurrency(displayTotals.totalObligation)}
             </div>
             <div style={{ fontSize: 11, color: '#64748b', marginTop: 4 }}>
               {statusFilter.length > 0 ? (
-                <span style={{ color: '#166534', fontWeight: 600 }}>
+                <span style={{ color: '#17392b', fontWeight: 600 }}>
                   Filtered:{' '}
                   {statusFilter.length <= 2
                     ? statusFilter.map((id) => STATUS_GROUPS.find((g) => g.id === id)?.label).join(', ')
@@ -808,13 +808,13 @@ export default function DisbursementClient({
               borderRadius: 10,
               padding: '16px 20px',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-              borderTop: '3px solid #2563eb',
+              borderTop: '3px solid #205039',
             }}
           >
             <div style={{ fontSize: 12, fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Paid
             </div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: '#2563eb', marginTop: 4 }}>
+            <div style={{ fontSize: 22, fontWeight: 700, color: '#17392b', marginTop: 4 }}>
               {formatCurrency(displayTotals.grossAmount)}
             </div>
             <div style={{ fontSize: 11, color: '#64748b', marginTop: 4 }}>
@@ -830,13 +830,13 @@ export default function DisbursementClient({
               borderRadius: 10,
               padding: '16px 20px',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-              borderTop: '3px solid #d97706',
+              borderTop: '3px solid #c29424',
             }}
           >
             <div style={{ fontSize: 12, fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Unpaid Obligation
             </div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: '#b45309', marginTop: 4 }}>
+            <div style={{ fontSize: 22, fontWeight: 700, color: '#8f6d24', marginTop: 4 }}>
               {formatCurrency(displayTotals.unpaidObligation)}
             </div>
             <div style={{ fontSize: 11, color: '#64748b', marginTop: 4 }}>
@@ -852,7 +852,7 @@ export default function DisbursementClient({
               borderRadius: 10,
               padding: '16px 20px',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-              borderTop: '3px solid #059669',
+              borderTop: '3px solid #2c6848',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
@@ -864,9 +864,9 @@ export default function DisbursementClient({
                   style={{
                     fontSize: 10.5,
                     fontWeight: 600,
-                    color: '#0369a1',
-                    background: '#f0f9ff',
-                    border: '1px solid #bae6fd',
+                    color: '#17392b',
+                    background: '#e9f0e8',
+                    border: '1px solid #c5d6c3',
                     padding: '2px 7px',
                     borderRadius: 4,
                     whiteSpace: 'nowrap',
@@ -889,7 +889,7 @@ export default function DisbursementClient({
               }}
             >
               <div>
-                <div style={{ fontSize: 22, fontWeight: 700, color: '#059669' }}>
+                <div style={{ fontSize: 22, fontWeight: 700, color: '#17392b' }}>
                   {displayTotals.totalObligation > 0
                     ? `${((displayTotals.grossAmount / displayTotals.totalObligation) * 100).toFixed(2)}%`
                     : '0.00%'}
@@ -900,7 +900,7 @@ export default function DisbursementClient({
               </div>
 
               <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: 12 }}>
-                <div style={{ fontSize: 22, fontWeight: 700, color: '#0284c7' }}>
+                <div style={{ fontSize: 22, fontWeight: 700, color: '#7a5c12' }}>
                   {activeAllotment > 0
                     ? `${((displayTotals.grossAmount / activeAllotment) * 100).toFixed(2)}%`
                     : '0.00%'}

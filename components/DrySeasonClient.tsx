@@ -795,12 +795,12 @@ export default function DrySeasonClient({ initialData }: Props) {
             <span style={{ fontSize: 11.5, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Remaining Balance
             </span>
-            <Layers size={17} style={{ color: '#0284c7' }} />
+            <Layers size={17} style={{ color: '#c29424' }} />
           </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#0369a1' }}>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#7a5c12' }}>
             {data.grandTotal.totalBalance.toLocaleString()} <span style={{ fontSize: 13, fontWeight: 500, color: '#64748b' }}>ha</span>
           </div>
-          <span style={{ fontSize: 11.5, color: '#0284c7', fontWeight: 600, marginTop: 4, display: 'block' }}>
+          <span style={{ fontSize: 11.5, color: '#8f6d24', fontWeight: 600, marginTop: 4, display: 'block' }}>
             Remaining operational balance to accomplish
           </span>
         </article>
