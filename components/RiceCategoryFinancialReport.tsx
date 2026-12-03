@@ -664,15 +664,15 @@ export default function RiceCategoryFinancialReport({
     return fullRc;
   };
 
-  // Bar chart metrics array
+  // Bar chart metrics array (Department of Agriculture Forest Green & Harvest Gold palette)
   const barChartData = [
-    { label: 'ALLOCATION', value: stats.allocation, color: '#fde68a', border: '#f59e0b' },
-    { label: 'OBLIGATION', value: stats.obligation, color: '#bbf7d0', border: '#22c55e' },
-    { label: 'UNOBLIGATED', value: stats.unobligated, color: '#fed7aa', border: '#f97316' },
-    { label: 'EARMARK', value: stats.earmark, color: '#cbd5e1', border: '#64748b' },
-    { label: 'UNALLOCATED', value: stats.unallocated, color: '#fecaca', border: '#ef4444' },
-    { label: 'DISBURSEMENT', value: stats.disbursement, color: '#bae6fd', border: '#0ea5e9' },
-    { label: 'UNPAID', value: stats.unpaid, color: '#e9d5ff', border: '#a855f7' },
+    { label: 'ALLOCATION', value: stats.allocation, color: '#c9dcc7', border: '#17392b' },
+    { label: 'OBLIGATION', value: stats.obligation, color: '#d4e8d2', border: '#205039' },
+    { label: 'UNOBLIGATED', value: stats.unobligated, color: '#f5e6bd', border: '#c29424' },
+    { label: 'EARMARK', value: stats.earmark, color: '#dce5df', border: '#4b6356' },
+    { label: 'UNALLOCATED', value: stats.unallocated, color: '#eed6cf', border: '#a33f32' },
+    { label: 'DISBURSEMENT', value: stats.disbursement, color: '#cce3dc', border: '#2c6848' },
+    { label: 'UNPAID', value: stats.unpaid, color: '#f8f0d9', border: '#d4a937' },
   ];
 
   // Dynamic maximum value for Bar Chart ceiling
@@ -1237,12 +1237,12 @@ export default function RiceCategoryFinancialReport({
                   <div className="executive-kpi-card kpi-allotment">
                     <div className="kpi-head-row">
                       <div className="kpi-label-group">
-                        <Coins size={15} style={{ color: '#d97706' }} />
+                        <Coins size={15} style={{ color: '#b58922' }} />
                         <span>Total Allotment</span>
                       </div>
                       <span className="kpi-pill-badge amber">100% Budget</span>
                     </div>
-                    <div className="kpi-amount-display">
+                    <div className="kpi-amount-display" style={{ color: '#102b21' }}>
                       {formatShortMoney(mfoOverviewData.grandTotal.allocation)}
                     </div>
                     <div
@@ -1259,20 +1259,20 @@ export default function RiceCategoryFinancialReport({
                   <div className="executive-kpi-card kpi-obligation">
                     <div className="kpi-head-row">
                       <div className="kpi-label-group">
-                        <TrendingUp size={15} style={{ color: '#16a34a' }} />
+                        <TrendingUp size={15} style={{ color: '#17392b' }} />
                         <span>Total Obligation</span>
                       </div>
                       <span className={`kpi-pill-badge ${mfoOverviewData.grandTotal.obligationRate >= 80 ? 'green' : 'amber'}`}>
                         {mfoOverviewData.grandTotal.obligationRate.toFixed(2)}%
                       </span>
                     </div>
-                    <div className="kpi-amount-display" style={{ color: '#15803d' }}>
+                    <div className="kpi-amount-display" style={{ color: '#17392b' }}>
                       {formatShortMoney(mfoOverviewData.grandTotal.obligation)}
                     </div>
                     <div className="kpi-meter-track">
                       <div
                         className="kpi-meter-fill green"
-                        style={{ width: `${Math.min(100, mfoOverviewData.grandTotal.obligationRate)}%` }}
+                        style={{ width: `${Math.min(100, mfoOverviewData.grandTotal.obligationRate)}%`, background: '#205039' }}
                       />
                     </div>
                     <div className="kpi-footnote">
@@ -1284,20 +1284,20 @@ export default function RiceCategoryFinancialReport({
                   <div className="executive-kpi-card kpi-disbursement">
                     <div className="kpi-head-row">
                       <div className="kpi-label-group">
-                        <CreditCard size={15} style={{ color: '#0284c7' }} />
+                        <CreditCard size={15} style={{ color: '#17392b' }} />
                         <span>Total Disbursement</span>
                       </div>
-                      <span className="kpi-pill-badge blue">
+                      <span className="kpi-pill-badge green">
                         {mfoOverviewData.grandTotal.disbursementRate.toFixed(2)}%
                       </span>
                     </div>
-                    <div className="kpi-amount-display" style={{ color: '#0369a1' }}>
+                    <div className="kpi-amount-display" style={{ color: '#17392b' }}>
                       {formatShortMoney(mfoOverviewData.grandTotal.disbursement)}
                     </div>
                     <div className="kpi-meter-track">
                       <div
-                        className="kpi-meter-fill blue"
-                        style={{ width: `${Math.min(100, mfoOverviewData.grandTotal.disbursementRate)}%` }}
+                        className="kpi-meter-fill green"
+                        style={{ width: `${Math.min(100, mfoOverviewData.grandTotal.disbursementRate)}%`, background: '#d4a937' }}
                       />
                     </div>
                     <div className="kpi-footnote">
@@ -1309,11 +1309,11 @@ export default function RiceCategoryFinancialReport({
                   <div className="executive-kpi-card kpi-balance">
                     <div className="kpi-head-row">
                       <div className="kpi-label-group">
-                        <Layers size={15} style={{ color: '#7c3aed' }} />
+                        <Layers size={15} style={{ color: '#17392b' }} />
                         <span>Remaining Balances</span>
                       </div>
                     </div>
-                    <div className="kpi-amount-display">
+                    <div className="kpi-amount-display" style={{ color: '#102b21' }}>
                       {formatShortMoney(mfoOverviewData.grandTotal.unobligated)}
                     </div>
                     <div className="kpi-footnote" style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
@@ -1379,9 +1379,9 @@ export default function RiceCategoryFinancialReport({
                                   <span
                                     className="program-badge-chip"
                                     style={{
-                                      backgroundColor: m.badgeBg,
-                                      color: m.badgeColor,
-                                      borderColor: m.badgeBorder,
+                                      backgroundColor: '#e9f0e8',
+                                      color: '#17392b',
+                                      borderColor: '#c5d6c3',
                                     }}
                                   >
                                     {m.shortCode}
@@ -1403,7 +1403,7 @@ export default function RiceCategoryFinancialReport({
                                   {m.obligationRate.toFixed(2)}%
                                 </span>
                               </td>
-                              <td className="table-num" style={{ textAlign: 'right', fontWeight: 600, color: '#0284c7' }}>
+                              <td className="table-num" style={{ textAlign: 'right', fontWeight: 600, color: '#17392b' }}>
                                 {formatMoney(m.disbursement)}
                               </td>
                               <td style={{ textAlign: 'center', padding: '12px 10px' }}>
@@ -1455,7 +1455,7 @@ export default function RiceCategoryFinancialReport({
                             <span
                               className="status-rate-pill met"
                               style={{
-                                background: mfoOverviewData.grandTotal.obligationRate >= 80 ? '#15803d' : '#b45309',
+                                background: '#17392b',
                                 color: '#ffffff',
                                 borderColor: 'transparent',
                                 fontWeight: 800,
@@ -1464,15 +1464,15 @@ export default function RiceCategoryFinancialReport({
                               {mfoOverviewData.grandTotal.obligationRate.toFixed(2)}%
                             </span>
                           </td>
-                          <td className="table-num" style={{ textAlign: 'right', color: '#0284c7', fontWeight: 800 }}>
+                          <td className="table-num" style={{ textAlign: 'right', color: '#17392b', fontWeight: 800 }}>
                             {formatMoney(mfoOverviewData.grandTotal.disbursement)}
                           </td>
                           <td style={{ textAlign: 'center', padding: '14px 10px' }}>
                             <span
                               className="status-rate-pill disb"
                               style={{
-                                background: '#0284c7',
-                                color: '#ffffff',
+                                background: '#d4a937',
+                                color: '#102b21',
                                 borderColor: 'transparent',
                                 fontWeight: 800,
                               }}

@@ -309,7 +309,7 @@ export default function PortalSidebar({
       aria-label="Portal Navigation"
     >
       {/* Sidebar Header Brand */}
-      <div className="sidebar-brand-box">
+      <div className="sidebar-brand-box" style={{ position: 'relative', zIndex: 2 }}>
         <Link href="/" className="sidebar-brand" onClick={onClose} title="DA-CAR | Rice Program Coordinating Unit">
           <span className="sidebar-seal-wrapper">
             <div className="sidebar-wheat-badge">
@@ -323,8 +323,7 @@ export default function PortalSidebar({
             </div>
           </span>
           <div className="sidebar-brand-text">
-            <span className="sidebar-republic">REPUBLIC OF THE PHILIPPINES</span>
-            <strong>DA-CAR</strong>
+            <strong>DA-RFO-CAR</strong>
             <span className="sidebar-portal-tag">Rice Program Coordinating Unit</span>
           </div>
         </Link>
@@ -362,7 +361,7 @@ export default function PortalSidebar({
 
 
       {/* Navigation Links (Clean Flat List) */}
-      <div className="sidebar-modules-scroll">
+      <div className="sidebar-modules-scroll" style={{ position: 'relative', zIndex: 2 }}>
         <nav className="module-nav-list" aria-label="Portal Navigation" style={{ padding: '6px 6px 14px' }}>
           {visibleNavItems.map((item, idx) => {
             const IconComponent = item.icon;
@@ -622,7 +621,7 @@ export default function PortalSidebar({
       </div>
 
       {/* Sidebar Footer User / Auth Module */}
-      <div className="sidebar-user-footer">
+      <div className="sidebar-user-footer" style={{ position: 'relative', zIndex: 1 }}>
         {user ? (
           <div className="sidebar-user-card" title={effectiveCollapsed ? `${displayName} (${roleName})` : undefined}>
             <div className="sidebar-user-info">
@@ -694,6 +693,40 @@ export default function PortalSidebar({
           </div>
         )}
       </div>
+
+      {/* Cordillera Rice Terraces & Golden Palay Background */}
+      {!effectiveCollapsed && (
+        <div
+          aria-hidden="true"
+          style={{
+            pointerEvents: 'none',
+            userSelect: 'none',
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 430,
+            overflow: 'hidden',
+            zIndex: 0,
+            maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 100%)',
+            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 100%)',
+          }}
+        >
+          <img
+            src="/sidebar-rice-terraces.jpg"
+            alt=""
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center bottom',
+              display: 'block',
+              opacity: 0.85,
+              filter: 'brightness(1.22) contrast(1.08)',
+            }}
+          />
+        </div>
+      )}
     </aside>
   );
 }
