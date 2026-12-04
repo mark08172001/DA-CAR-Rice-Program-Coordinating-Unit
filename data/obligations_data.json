@@ -1,6 +1,6 @@
 [
   {
-    "id": "51b57615-e7f4-4d14-a44f-85c435c6c734",
+    "id": "44ef9b08-de6d-49f8-a464-654174dc1604",
     "sheet_name": "Main Registry",
     "row_order": 1,
     "fund": "1101101",
@@ -18,11 +18,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.854Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.466Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "141bf971-7577-4027-be5f-430447fd5ff7",
+    "id": "57c89578-cd14-459a-97a6-12a4a2852c7f",
     "sheet_name": "Main Registry",
     "row_order": 2,
     "fund": "1101101",
@@ -40,11 +40,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.856Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.468Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "e7bc3818-c814-4fa1-a95c-dd25cb89405f",
+    "id": "9604abcb-606d-45fc-abef-9e1f6f92bcf9",
     "sheet_name": "Main Registry",
     "row_order": 3,
     "fund": "1101101",
@@ -62,11 +62,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.858Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.470Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "5551a987-1cf1-48bf-8f6e-07a3fce0e469",
+    "id": "20f14fd7-c3dc-487e-8d1d-eb80fb990eb7",
     "sheet_name": "Main Registry",
     "row_order": 4,
     "fund": "1101101",
@@ -84,11 +84,11 @@
     "unallocated_allotment": 0,
     "disbursement": 200000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.860Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.472Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "c4505a6a-ef42-444d-b026-9d0541411fe8",
+    "id": "53a70c23-29bd-4d82-8d0a-5629aef65116",
     "sheet_name": "Main Registry",
     "row_order": 5,
     "fund": "1101101",
@@ -106,11 +106,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.863Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.474Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "88e93c0d-77de-403e-9a53-ed8dd829f673",
+    "id": "a39d02e4-b66a-42da-990a-91c29ca24f72",
     "sheet_name": "Main Registry",
     "row_order": 6,
     "fund": "1101101",
@@ -128,11 +128,11 @@
     "unallocated_allotment": 0,
     "disbursement": 150000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.865Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.476Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "e8dc1fa7-3590-40a7-af57-4f92eba03300",
+    "id": "82461ba8-4d5a-40d6-b553-eaa561fff8d2",
     "sheet_name": "Main Registry",
     "row_order": 7,
     "fund": "1101101",
@@ -150,11 +150,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.867Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.478Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "e649f1ce-41da-4ffc-b351-5e7a0e435830",
+    "id": "b20523fe-2c78-43a1-ac02-b3cfa7b4188a",
     "sheet_name": "Main Registry",
     "row_order": 8,
     "fund": "1101101",
@@ -172,11 +172,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.869Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.480Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "c01176a8-3765-4ab8-8b19-2a4924a2158a",
+    "id": "79a70c83-68c8-47a4-9002-87c0dec069e7",
     "sheet_name": "Main Registry",
     "row_order": 9,
     "fund": "1101101",
@@ -194,11 +194,11 @@
     "unallocated_allotment": 0,
     "disbursement": 350000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.871Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.482Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "067aeebb-92d8-439e-9d2b-f71128fac132",
+    "id": "f08181cb-2320-4251-b419-7e2dc900205d",
     "sheet_name": "Main Registry",
     "row_order": 10,
     "fund": "1101101",
@@ -216,11 +216,11 @@
     "unallocated_allotment": 2910.5,
     "disbursement": 97089.5,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.873Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.484Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "104a043b-3208-4cd9-981a-4fd14912763d",
+    "id": "0bccf4aa-838c-40ee-9bd8-1062e0e2da52",
     "sheet_name": "Main Registry",
     "row_order": 11,
     "fund": "1101101",
@@ -238,11 +238,11 @@
     "unallocated_allotment": 0,
     "disbursement": 174734.94,
     "unpaid": 125265.06,
-    "created_at": "2026-12-04T06:41:43.875Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.486Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "1c7a0ab2-3994-46e7-865e-0c224777b051",
+    "id": "905a6745-7a28-420c-af57-9dd75ca34c65",
     "sheet_name": "Main Registry",
     "row_order": 12,
     "fund": "1101101",
@@ -260,11 +260,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.877Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.488Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "4a756872-c95b-4deb-9ab0-cc895164a367",
+    "id": "49258095-6e56-4784-8e3f-1c5127cdefad",
     "sheet_name": "Main Registry",
     "row_order": 13,
     "fund": "1101101",
@@ -282,11 +282,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.879Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.490Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "03bc54c7-1b2e-4465-9164-40b27c815943",
+    "id": "6c7ba6ba-0acf-4a93-88a7-5009f0e9e657",
     "sheet_name": "Main Registry",
     "row_order": 14,
     "fund": "1101101",
@@ -304,11 +304,11 @@
     "unallocated_allotment": 2910.5,
     "disbursement": 371824.44,
     "unpaid": 125265.06,
-    "created_at": "2026-12-04T06:41:43.881Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.492Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "f2c415aa-6c2f-449c-a80d-8cdf660cfc85",
+    "id": "d0958bc7-8bd9-42a6-bb1b-459b327172a4",
     "sheet_name": "Main Registry",
     "row_order": 15,
     "fund": "1101101",
@@ -326,11 +326,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.883Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.494Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "3c5129e5-9e77-4734-9556-2c245ad748ba",
+    "id": "cff24ea0-cea1-4603-9d8d-a0d4de04efea",
     "sheet_name": "Main Registry",
     "row_order": 16,
     "fund": "1101101",
@@ -348,11 +348,11 @@
     "unallocated_allotment": 0,
     "disbursement": 150000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.886Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.496Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "8ddf7dbe-53f7-4552-8289-d704a1929060",
+    "id": "d00a64a3-f5e3-4ffd-a6a5-81b57c935c7d",
     "sheet_name": "Main Registry",
     "row_order": 17,
     "fund": "1101101",
@@ -370,11 +370,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.888Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.499Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "cde6932a-9cb5-4a04-9a2c-dcae821c1574",
+    "id": "de550ce3-9025-4f64-b8c1-bbba2d6220b4",
     "sheet_name": "Main Registry",
     "row_order": 18,
     "fund": "1101101",
@@ -392,11 +392,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.890Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.501Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "25d62dc9-2dc3-4559-bac6-0a512c3d2524",
+    "id": "c354d60b-266d-40b4-84e1-7a9e9e9e7610",
     "sheet_name": "Main Registry",
     "row_order": 19,
     "fund": "1101101",
@@ -414,11 +414,11 @@
     "unallocated_allotment": 0,
     "disbursement": 350000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.892Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.503Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "13866f71-3969-4f42-8b6f-d7522a14f8b9",
+    "id": "72fc1fe0-ea3e-4431-ad3e-9009241c628a",
     "sheet_name": "Main Registry",
     "row_order": 20,
     "fund": "1101101",
@@ -436,11 +436,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.894Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.505Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "81496677-cb52-41e7-891a-090dc554b664",
+    "id": "73fe63d0-dac9-4a9e-aaf6-010758189611",
     "sheet_name": "Main Registry",
     "row_order": 21,
     "fund": "1101101",
@@ -458,11 +458,11 @@
     "unallocated_allotment": 0,
     "disbursement": 148615.92,
     "unpaid": 1384.08,
-    "created_at": "2026-12-04T06:41:43.896Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.507Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "72d70c1f-cf6a-467d-9940-9490e019f141",
+    "id": "ad90fdec-57c1-4d1a-b152-e260d33e65b1",
     "sheet_name": "Main Registry",
     "row_order": 22,
     "fund": "1101101",
@@ -480,11 +480,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.898Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.509Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "900e464e-afb5-4c3a-b2e9-c0fdab5e5195",
+    "id": "7742b528-b659-4106-a232-58d91a5e09fd",
     "sheet_name": "Main Registry",
     "row_order": 23,
     "fund": "1101101",
@@ -502,11 +502,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.900Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.511Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "119bfbd8-dc65-4d55-9ab5-703d79aa59bd",
+    "id": "ce665f2c-d8bb-479e-8eb8-bce7ff3279f0",
     "sheet_name": "Main Registry",
     "row_order": 24,
     "fund": "1101101",
@@ -524,11 +524,11 @@
     "unallocated_allotment": 0,
     "disbursement": 348615.92,
     "unpaid": 1384.08,
-    "created_at": "2026-12-04T06:41:43.902Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.513Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "f85211d2-9826-4740-b559-26a4a3260536",
+    "id": "475584c3-ce23-4dc7-af89-1c7da8d5733f",
     "sheet_name": "Main Registry",
     "row_order": 25,
     "fund": "1101101",
@@ -546,11 +546,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.904Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.515Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "7019ca27-1471-4311-bfe4-97ca4384e31f",
+    "id": "bd8e86d1-dc69-4edb-86fb-8ab3e81604a1",
     "sheet_name": "Main Registry",
     "row_order": 26,
     "fund": "1101101",
@@ -568,11 +568,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.906Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.517Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "ca5d0698-7a3e-49ae-95fe-e8d184cf9263",
+    "id": "09bdd7bd-02e7-4ec3-b213-03cd2dfbfbf5",
     "sheet_name": "Main Registry",
     "row_order": 27,
     "fund": "1101101",
@@ -590,11 +590,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.908Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.519Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "9e5e618f-9fba-4ee6-b590-5b2c481f3f1d",
+    "id": "956e8225-c809-426f-8395-2d9619cc52e2",
     "sheet_name": "Main Registry",
     "row_order": 28,
     "fund": "1101101",
@@ -612,11 +612,11 @@
     "unallocated_allotment": 0,
     "disbursement": 200000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.911Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.521Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "b0e5cfea-7f13-4673-8236-58df1f897cb4",
+    "id": "9028dc70-7432-42ef-a5b1-e73c78b2ff39",
     "sheet_name": "Main Registry",
     "row_order": 29,
     "fund": "1101101",
@@ -634,11 +634,11 @@
     "unallocated_allotment": 620,
     "disbursement": 79380,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.913Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.523Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "5eecf857-4a11-4999-bd2a-af7e346bb042",
+    "id": "29356b3e-2ea7-472d-8034-9b99b23f2f92",
     "sheet_name": "Main Registry",
     "row_order": 30,
     "fund": "1101101",
@@ -656,11 +656,11 @@
     "unallocated_allotment": -136500,
     "disbursement": 136500,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.915Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.525Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "4f3912fa-d953-44a6-ad32-0a11d2c8c366",
+    "id": "879b7064-0da6-45b8-9362-c18e1712f825",
     "sheet_name": "Main Registry",
     "row_order": 31,
     "fund": "1101101",
@@ -678,11 +678,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.917Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.527Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "fd8c2921-7f4d-4570-a8a9-855b0ac4cebb",
+    "id": "0b8face9-a5ee-4d6c-858f-e5af5c19e201",
     "sheet_name": "Main Registry",
     "row_order": 32,
     "fund": "1101101",
@@ -700,11 +700,11 @@
     "unallocated_allotment": 100000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.919Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.529Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "0f48735b-d3eb-438f-924a-2e309ac2cd66",
+    "id": "a4a72f9e-0c01-476a-9090-abd1825cda59",
     "sheet_name": "Main Registry",
     "row_order": 33,
     "fund": "1101101",
@@ -722,11 +722,11 @@
     "unallocated_allotment": 0,
     "disbursement": 1300,
     "unpaid": 198700,
-    "created_at": "2026-12-04T06:41:43.921Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.531Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "d0cceb47-6655-4fb0-872f-d0f666d3819d",
+    "id": "4b81fbbd-ec24-4106-a7a3-98af906697c3",
     "sheet_name": "Main Registry",
     "row_order": 34,
     "fund": "1101101",
@@ -744,11 +744,11 @@
     "unallocated_allotment": 679,
     "disbursement": 0,
     "unpaid": 156270,
-    "created_at": "2026-12-04T06:41:43.923Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.533Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "eee0199c-4320-40b9-8d97-eb8f1435033a",
+    "id": "b1dfe33e-0ee6-4a99-9779-3a9e7e82ba16",
     "sheet_name": "Main Registry",
     "row_order": 35,
     "fund": "1101101",
@@ -766,11 +766,11 @@
     "unallocated_allotment": 152800,
     "disbursement": 47200,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.925Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.535Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "afbaaaa0-4012-4ba7-95f0-13f1d40d465f",
+    "id": "15299933-77ab-401c-845c-2e8852352a06",
     "sheet_name": "Main Registry",
     "row_order": 36,
     "fund": "1101101",
@@ -788,11 +788,11 @@
     "unallocated_allotment": -318051,
     "disbursement": 0,
     "unpaid": 318051,
-    "created_at": "2026-12-04T06:41:43.927Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.537Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "9a771035-9107-43cd-8a06-900a2628c56d",
+    "id": "181003eb-b657-406e-85e3-0770d842ca1b",
     "sheet_name": "Main Registry",
     "row_order": 37,
     "fund": "1101101",
@@ -810,11 +810,11 @@
     "unallocated_allotment": 2655.1,
     "disbursement": 2124563.21,
     "unpaid": 130781.69,
-    "created_at": "2026-12-04T06:41:43.929Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.539Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "367ef79c-c61b-4535-8ab4-767a08f11645",
+    "id": "c4b1bcdb-6eb6-4362-93d6-59b176d75f0e",
     "sheet_name": "Main Registry",
     "row_order": 38,
     "fund": "1101101",
@@ -832,11 +832,11 @@
     "unallocated_allotment": 70527,
     "disbursement": 101161.5,
     "unpaid": 28311.5,
-    "created_at": "2026-12-04T06:41:43.931Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.541Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "a9218eec-2ace-4492-94a7-964c63f9c811",
+    "id": "bd166e33-44c2-40eb-8372-28fbd545878f",
     "sheet_name": "Main Registry",
     "row_order": 39,
     "fund": "1101101",
@@ -854,11 +854,11 @@
     "unallocated_allotment": 10093.3,
     "disbursement": 77406.7,
     "unpaid": 12500,
-    "created_at": "2026-12-04T06:41:43.933Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.543Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "84b8293b-1f1a-49d6-a7c3-3a929e8bd006",
+    "id": "d4dc904c-7760-4bb1-9992-eb118d873f7b",
     "sheet_name": "Main Registry",
     "row_order": 40,
     "fund": "1101101",
@@ -876,11 +876,11 @@
     "unallocated_allotment": 0,
     "disbursement": 43000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.935Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.545Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "5a8b2764-dcaf-4a85-bfc8-f39727e0e7f1",
+    "id": "1518dd67-5455-4415-9805-012783567b42",
     "sheet_name": "Main Registry",
     "row_order": 41,
     "fund": "1101101",
@@ -898,11 +898,11 @@
     "unallocated_allotment": 118051,
     "disbursement": 0,
     "unpaid": 40000,
-    "created_at": "2026-12-04T06:41:43.937Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.547Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "5b8a3868-2553-465a-9e2f-4c76b1dec97b",
+    "id": "7a5fcfaa-2b15-4ef7-8aa5-8293edcf4585",
     "sheet_name": "Main Registry",
     "row_order": 42,
     "fund": "1101101",
@@ -920,11 +920,11 @@
     "unallocated_allotment": 100000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.939Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.549Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "56b57a27-4158-46cb-90f4-13f4d4e68bb6",
+    "id": "a9bf0463-b950-48e7-b3aa-e4d5a93a0c6b",
     "sheet_name": "Main Registry",
     "row_order": 43,
     "fund": "1101101",
@@ -942,11 +942,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.942Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.551Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "3b4aee34-c708-49ca-b489-215d23c88db4",
+    "id": "c2ed4c11-23f2-4603-8835-0f749df11217",
     "sheet_name": "Main Registry",
     "row_order": 44,
     "fund": "1101101",
@@ -964,11 +964,11 @@
     "unallocated_allotment": 100874.4,
     "disbursement": 2610511.41,
     "unpaid": 884614.19,
-    "created_at": "2026-12-04T06:41:43.944Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.553Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "690fc278-8196-4e01-b076-95a04c6861d9",
+    "id": "bcd474cb-08f3-49ad-8754-59378704ba94",
     "sheet_name": "Main Registry",
     "row_order": 45,
     "fund": "1101101",
@@ -986,11 +986,11 @@
     "unallocated_allotment": 0,
     "disbursement": 97000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.946Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.555Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "ead042dc-7491-44cd-9a5f-7e562aabee0d",
+    "id": "f55a5133-ae85-4547-8637-f187f8fe3e17",
     "sheet_name": "Main Registry",
     "row_order": 46,
     "fund": "1101101",
@@ -1008,11 +1008,11 @@
     "unallocated_allotment": 8865.51,
     "disbursement": 250000,
     "unpaid": -8865.51,
-    "created_at": "2026-12-04T06:41:43.948Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.557Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "7d843680-dd15-47f7-b331-c8898e536795",
+    "id": "801ca63e-b286-42d6-9189-94a0bcf8734a",
     "sheet_name": "Main Registry",
     "row_order": 47,
     "fund": "1101101",
@@ -1030,11 +1030,11 @@
     "unallocated_allotment": 0,
     "disbursement": 30000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.950Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.559Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "b140f200-410e-472c-816b-c38fa9bb34f5",
+    "id": "e0faae52-f895-40e2-b932-9e0b37ee1859",
     "sheet_name": "Main Registry",
     "row_order": 48,
     "fund": "1101101",
@@ -1052,11 +1052,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.952Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.561Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "14059915-d8f6-42ae-9e0c-7b72ff3e0759",
+    "id": "3b372157-c7e6-4f0a-927b-fb5d98006145",
     "sheet_name": "Main Registry",
     "row_order": 49,
     "fund": "1101101",
@@ -1074,11 +1074,11 @@
     "unallocated_allotment": 8865.51,
     "disbursement": 377000,
     "unpaid": -8865.51,
-    "created_at": "2026-12-04T06:41:43.954Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.564Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "b2d50a8c-89bf-4e15-8597-bd5a222ae9a7",
+    "id": "902393f3-2f76-4f25-8180-61daf9f1d448",
     "sheet_name": "Main Registry",
     "row_order": 50,
     "fund": "1101101",
@@ -1096,11 +1096,11 @@
     "unallocated_allotment": 0,
     "disbursement": 23000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.970Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.566Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "9002e3a0-e225-4507-86b8-cbe9af9b4bae",
+    "id": "774ac146-cff7-490a-8275-4b4031bc07fe",
     "sheet_name": "Main Registry",
     "row_order": 51,
     "fund": "1101101",
@@ -1118,11 +1118,11 @@
     "unallocated_allotment": 0,
     "disbursement": 28230.35,
     "unpaid": 21769.65,
-    "created_at": "2026-12-04T06:41:43.972Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.568Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "c9211177-41f7-4e6b-86ca-9aa98a9e9c86",
+    "id": "f806e192-66c3-48ef-86ad-b2c55fd72c94",
     "sheet_name": "Main Registry",
     "row_order": 52,
     "fund": "1101101",
@@ -1140,11 +1140,11 @@
     "unallocated_allotment": 0,
     "disbursement": 44750,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.974Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.570Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "f75621e6-6ec5-4640-b932-890f67afd25e",
+    "id": "2e97e493-8507-48bb-a9b2-56ed2bf47eba",
     "sheet_name": "Main Registry",
     "row_order": 53,
     "fund": "1101101",
@@ -1162,11 +1162,11 @@
     "unallocated_allotment": 0,
     "disbursement": 5250,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.977Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.572Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "d1bc0dbd-5517-4da8-a137-19fad8f3d523",
+    "id": "70938698-bc87-48d2-b15e-63a13f2dcc81",
     "sheet_name": "Main Registry",
     "row_order": 54,
     "fund": "1101101",
@@ -1184,11 +1184,11 @@
     "unallocated_allotment": 0,
     "disbursement": 101230.35,
     "unpaid": 21769.65,
-    "created_at": "2026-12-04T06:41:43.979Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.574Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "980b9821-05a6-4469-8623-3e2533628af1",
+    "id": "1eac0bca-cf7d-4225-af2a-32c8cfa74784",
     "sheet_name": "Main Registry",
     "row_order": 55,
     "fund": "1101101",
@@ -1206,11 +1206,11 @@
     "unallocated_allotment": 300000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:43.981Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.576Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "4c55e1d1-d467-4dc9-b97f-4a14f85a7c86",
+    "id": "271264c9-24c4-4723-ba14-d21b34fc82bc",
     "sheet_name": "Main Registry",
     "row_order": 56,
     "fund": "1101101",
@@ -1228,11 +1228,11 @@
     "unallocated_allotment": -82016,
     "disbursement": 0,
     "unpaid": 82016,
-    "created_at": "2026-12-04T06:41:43.983Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.578Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "63477522-dee7-4989-99b2-ba89bab07716",
+    "id": "6db2e884-8dc3-4960-941a-b172a8eac787",
     "sheet_name": "Main Registry",
     "row_order": 57,
     "fund": "1101101",
@@ -1250,11 +1250,11 @@
     "unallocated_allotment": -217980,
     "disbursement": 0,
     "unpaid": 217980,
-    "created_at": "2026-12-04T06:41:43.985Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.580Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "1bd3282e-7c97-4e48-bfea-7d347fcc3b14",
+    "id": "feadc652-59fd-4dbe-a765-55e540ba1fa8",
     "sheet_name": "Main Registry",
     "row_order": 58,
     "fund": "1101101",
@@ -1272,11 +1272,11 @@
     "unallocated_allotment": 4,
     "disbursement": 0,
     "unpaid": 299996,
-    "created_at": "2026-12-04T06:41:43.988Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.582Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "82a230f0-93de-4368-8db4-acde4a0e45e8",
+    "id": "0066ab08-4e06-4760-aa71-6a72e6082141",
     "sheet_name": "Main Registry",
     "row_order": 59,
     "fund": "1101101",
@@ -1294,11 +1294,11 @@
     "unallocated_allotment": -346034.22,
     "disbursement": 3004123.35,
     "unpaid": -854123.35,
-    "created_at": "2026-12-04T06:41:43.990Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.584Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "9e18050b-bf53-4386-ae01-da530f38873d",
+    "id": "e7614b8a-069d-424b-9ec7-94a1a74cc8e0",
     "sheet_name": "Main Registry",
     "row_order": 60,
     "fund": "1101101",
@@ -1316,11 +1316,11 @@
     "unallocated_allotment": -99933,
     "disbursement": 0,
     "unpaid": 99933,
-    "created_at": "2026-12-04T06:41:43.992Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.586Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "02ad0d36-6783-406c-8289-bb3fcabd0dbb",
+    "id": "dd7c898a-0a8d-4291-b9b0-fe29c7eac938",
     "sheet_name": "Main Registry",
     "row_order": 61,
     "fund": "1101101",
@@ -1338,11 +1338,11 @@
     "unallocated_allotment": 67474.92,
     "disbursement": 1720075.06,
     "unpaid": 126450.02,
-    "created_at": "2026-12-04T06:41:43.994Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.588Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "8040c12f-6630-45f5-b5fc-4adaf0abf1b0",
+    "id": "0f034717-691e-4ab8-bb52-389c97c1f05b",
     "sheet_name": "Main Registry",
     "row_order": 62,
     "fund": "1101101",
@@ -1360,11 +1360,11 @@
     "unallocated_allotment": -58000,
     "disbursement": 952863.05,
     "unpaid": 47136.95,
-    "created_at": "2026-12-04T06:41:43.996Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.590Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "4ae845e4-19a2-470a-a296-2220c4edc3b9",
+    "id": "fa0c4c2f-bd17-4a69-ad76-dfdfa6b37602",
     "sheet_name": "Main Registry",
     "row_order": 63,
     "fund": "1101101",
@@ -1382,11 +1382,11 @@
     "unallocated_allotment": 0,
     "disbursement": 94300,
     "unpaid": 5700,
-    "created_at": "2026-12-04T06:41:43.998Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.592Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "7524efdc-a353-4939-b809-4fc66706b1fb",
+    "id": "c756dff7-c7f6-4938-9085-bc4f6f144620",
     "sheet_name": "Main Registry",
     "row_order": 64,
     "fund": "1101101",
@@ -1404,11 +1404,11 @@
     "unallocated_allotment": 100000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.000Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.594Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "de2e1a02-1e42-45ab-81a0-cfa23bcce7d8",
+    "id": "67d89971-a7be-4a13-9487-f59f3dcc8792",
     "sheet_name": "Main Registry",
     "row_order": 65,
     "fund": "1101101",
@@ -1426,11 +1426,11 @@
     "unallocated_allotment": -336492.3,
     "disbursement": 5771361.46,
     "unpaid": -574903.38,
-    "created_at": "2026-12-04T06:41:44.002Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.596Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "2629e398-fc0a-4c66-a1f4-70682b524518",
+    "id": "f66b8ea9-8e04-407d-8de4-ff5ba3e38e92",
     "sheet_name": "Main Registry",
     "row_order": 66,
     "fund": "1101101",
@@ -1448,11 +1448,11 @@
     "unallocated_allotment": 0,
     "disbursement": 150000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.004Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.598Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "2e667a00-97b6-4a7a-bcd5-cb4714dc4993",
+    "id": "70d86e62-eaec-4f5b-857f-ff6cfa17c57f",
     "sheet_name": "Main Registry",
     "row_order": 67,
     "fund": "1101101",
@@ -1470,11 +1470,11 @@
     "unallocated_allotment": 177.51,
     "disbursement": 1026804.28,
     "unpaid": 53018.21,
-    "created_at": "2026-12-04T06:41:44.006Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.600Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "2189c35b-99c6-4619-8dcc-040555efae79",
+    "id": "03ace5dd-d8dd-4543-aba1-15fef57c8e5b",
     "sheet_name": "Main Registry",
     "row_order": 68,
     "fund": "1101101",
@@ -1492,11 +1492,11 @@
     "unallocated_allotment": 50000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.008Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.602Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "9fa22152-eebf-45ce-aaab-ef05c09f38ef",
+    "id": "504b3f48-1854-4fe6-bffc-1dac57af6a0f",
     "sheet_name": "Main Registry",
     "row_order": 69,
     "fund": "1101101",
@@ -1514,11 +1514,11 @@
     "unallocated_allotment": 0,
     "disbursement": 63821.91,
     "unpaid": 36178.09,
-    "created_at": "2026-12-04T06:41:44.010Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.604Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "40b7e322-2888-4b7d-b08b-b514f181819f",
+    "id": "7caa8c3e-e3f4-47b7-8b3b-79b31927c605",
     "sheet_name": "Main Registry",
     "row_order": 70,
     "fund": "1101101",
@@ -1536,11 +1536,11 @@
     "unallocated_allotment": 150000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.012Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.606Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "19f44b98-cc08-458f-b5a2-2d042719656e",
+    "id": "c0cddacb-06f1-48b1-9324-72a84f806a2b",
     "sheet_name": "Main Registry",
     "row_order": 71,
     "fund": "1101101",
@@ -1558,11 +1558,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.014Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.608Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "ee842ce4-82d6-493f-af15-da608d1e8e8c",
+    "id": "e3799089-3caf-4499-b837-b0f3c270f25a",
     "sheet_name": "Main Registry",
     "row_order": 72,
     "fund": "1101101",
@@ -1580,11 +1580,11 @@
     "unallocated_allotment": 200177.51,
     "disbursement": 1240626.19,
     "unpaid": 89196.3,
-    "created_at": "2026-12-04T06:41:44.016Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.610Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "046a8a55-e27d-4a37-9af1-39ae9eb90d6c",
+    "id": "4006b75b-1879-42a9-8997-5132d42fe208",
     "sheet_name": "Main Registry",
     "row_order": 73,
     "fund": "1101101",
@@ -1602,11 +1602,11 @@
     "unallocated_allotment": 56334.27,
     "disbursement": 93665.73,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.018Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.612Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "309b6802-8676-4f27-8047-ddd11e0bf826",
+    "id": "3c67fd3f-42b4-4a9f-9236-36d5feeec132",
     "sheet_name": "Main Registry",
     "row_order": 74,
     "fund": "1101101",
@@ -1624,11 +1624,11 @@
     "unallocated_allotment": 56334.27,
     "disbursement": 93665.73,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.021Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.614Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "d1689ef4-3caf-4b0c-aaa0-944e4c4c5cfa",
+    "id": "450fb87d-f02c-4a0d-93e5-bccc10c9c629",
     "sheet_name": "Main Registry",
     "row_order": 75,
     "fund": "1101101",
@@ -1646,11 +1646,11 @@
     "unallocated_allotment": 65198,
     "disbursement": 471536.48,
     "unpaid": 81265.52,
-    "created_at": "2026-12-04T06:41:44.023Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.616Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "8802eef5-e525-4353-ad4f-2b0aa306e525",
+    "id": "518e878d-c947-43b4-a54c-d836451cc899",
     "sheet_name": "Main Registry",
     "row_order": 76,
     "fund": "1101101",
@@ -1668,11 +1668,11 @@
     "unallocated_allotment": 65198,
     "disbursement": 471536.48,
     "unpaid": 81265.52,
-    "created_at": "2026-12-04T06:41:44.025Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.618Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "5411e23a-510a-4d2a-8d05-10c6bf9020d5",
+    "id": "0d69e46e-99d7-47bb-803f-145faf5c203b",
     "sheet_name": "Main Registry",
     "row_order": 77,
     "fund": "1101101",
@@ -1690,11 +1690,11 @@
     "unallocated_allotment": 0,
     "disbursement": 41690.54,
     "unpaid": 58309.46,
-    "created_at": "2026-12-04T06:41:44.027Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.620Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "4f3b4d54-411c-4f79-803c-7735cab3f028",
+    "id": "39705dc2-4d54-4e91-a5a2-d4b37f3fdc58",
     "sheet_name": "Main Registry",
     "row_order": 78,
     "fund": "1101101",
@@ -1712,11 +1712,11 @@
     "unallocated_allotment": 0,
     "disbursement": 41690.54,
     "unpaid": 58309.46,
-    "created_at": "2026-12-04T06:41:44.029Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.622Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "93c8c6c9-23f4-4b0a-839f-0d11f29d3139",
+    "id": "1f848368-53b3-4a9b-a571-3fa92da49a13",
     "sheet_name": "Main Registry",
     "row_order": 79,
     "fund": "1101101",
@@ -1734,11 +1734,11 @@
     "unallocated_allotment": 6074.87,
     "disbursement": 100000,
     "unpaid": -6074.87,
-    "created_at": "2026-12-04T06:41:44.031Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.624Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "ca0e9f8b-8cc4-466f-a861-326904831a89",
+    "id": "db3ec38d-9574-4c84-b8c8-7ce480d0e179",
     "sheet_name": "Main Registry",
     "row_order": 80,
     "fund": "1101101",
@@ -1756,11 +1756,11 @@
     "unallocated_allotment": 6074.87,
     "disbursement": 100000,
     "unpaid": -6074.87,
-    "created_at": "2026-12-04T06:41:44.033Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.626Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "ccb7e385-5823-409d-9fcc-c5e049ab2ca3",
+    "id": "af4c2eaf-d41d-4890-ace8-cd51a9881ece",
     "sheet_name": "Main Registry",
     "row_order": 81,
     "fund": "1101101",
@@ -1778,11 +1778,11 @@
     "unallocated_allotment": 0,
     "disbursement": 173630.36,
     "unpaid": 6369.64,
-    "created_at": "2026-12-04T06:41:44.035Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.629Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "96f50b21-d79e-4d3d-90b1-3a959e6c52d8",
+    "id": "940a0693-5cca-455c-9662-7d433fe435fb",
     "sheet_name": "Main Registry",
     "row_order": 82,
     "fund": "1101101",
@@ -1800,11 +1800,11 @@
     "unallocated_allotment": 0,
     "disbursement": 173630.36,
     "unpaid": 6369.64,
-    "created_at": "2026-12-04T06:41:44.037Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.631Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "35573310-fa03-4e03-9e85-6ab01c0dd90d",
+    "id": "a6cf8c35-4da8-4070-92df-7a40bed3a1f1",
     "sheet_name": "Main Registry",
     "row_order": 83,
     "fund": "1101101",
@@ -1822,11 +1822,11 @@
     "unallocated_allotment": 0,
     "disbursement": 2368299.24,
     "unpaid": 131700.76,
-    "created_at": "2026-12-04T06:41:44.039Z",
-    "updated_at": "2026-12-04T06:41:43.892Z"
+    "created_at": "2026-12-04T07:48:25.633Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "a5838011-1563-4aa5-8e2d-ddb5a158d265",
+    "id": "2a57f61f-920c-4670-9141-c22b38aa901d",
     "sheet_name": "Main Registry",
     "row_order": 84,
     "fund": "1101101",
@@ -1844,11 +1844,11 @@
     "unallocated_allotment": 0,
     "disbursement": 2368299.24,
     "unpaid": 131700.76,
-    "created_at": "2026-12-04T06:41:44.042Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.635Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "ce0f0342-138a-41bf-992d-98cd209b3348",
+    "id": "8c6e795a-7096-4f42-b785-2be8102e441d",
     "sheet_name": "Main Registry",
     "row_order": 85,
     "fund": "1101101",
@@ -1866,11 +1866,11 @@
     "unallocated_allotment": 637000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.044Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.637Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "5c85c05d-b5c4-44ba-ab5c-ec38285e55bc",
+    "id": "9f438124-e589-45a2-a60c-16dc0a71df5f",
     "sheet_name": "Main Registry",
     "row_order": 86,
     "fund": "1101101",
@@ -1888,11 +1888,11 @@
     "unallocated_allotment": -637000,
     "disbursement": 0,
     "unpaid": 637000,
-    "created_at": "2026-12-04T06:41:44.046Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.639Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "8831a09e-c70c-4876-8b04-92b43d36f459",
+    "id": "d478275c-6217-45cc-965f-f90ba5e60223",
     "sheet_name": "Main Registry",
     "row_order": 87,
     "fund": "1101101",
@@ -1910,11 +1910,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 637000,
-    "created_at": "2026-12-04T06:41:44.048Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.641Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "f14dbd2e-b26b-484a-8d4a-14e76f7517d6",
+    "id": "5503a94f-b697-42f3-a6ee-6d8ae12cbbc4",
     "sheet_name": "Main Registry",
     "row_order": 88,
     "fund": "1101101",
@@ -1932,11 +1932,11 @@
     "unallocated_allotment": 103946.76,
     "disbursement": 15169992.12,
     "unpaid": 1747026.9,
-    "created_at": "2026-12-04T06:41:44.050Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.643Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "16bfe9b0-26df-4f4a-a2cd-9d4fdf3d313d",
+    "id": "da6a80f1-a87e-4ee2-96e2-410b199b7bbd",
     "sheet_name": "Main Registry",
     "row_order": 89,
     "fund": "1101101",
@@ -1954,11 +1954,11 @@
     "unallocated_allotment": 103946.76,
     "disbursement": 15169992.12,
     "unpaid": 1747026.9,
-    "created_at": "2026-12-04T06:41:44.052Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.645Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "7cfe2a93-96c4-4e9a-b4a1-68bf34f40cff",
+    "id": "36a9727b-6759-474d-909f-6da8c3387103",
     "sheet_name": "Main Registry",
     "row_order": 90,
     "fund": "1101101",
@@ -1976,11 +1976,11 @@
     "unallocated_allotment": 103946.76,
     "disbursement": 15169992.12,
     "unpaid": 1747026.9,
-    "created_at": "2026-12-04T06:41:44.054Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.647Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "604ac56b-223f-42b8-bc06-7fa49190e8a5",
+    "id": "61669492-be94-4a65-a809-d2d45cd3e2c9",
     "sheet_name": "Main Registry",
     "row_order": 91,
     "fund": "1101101",
@@ -1998,11 +1998,11 @@
     "unallocated_allotment": 0,
     "disbursement": 247048348.73,
     "unpaid": 257106996.77,
-    "created_at": "2026-12-04T06:41:44.056Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.649Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "149346cc-0942-4b45-98d5-f05fbb1a0fdd",
+    "id": "a90e228f-f834-446c-ac63-d8a53604c96b",
     "sheet_name": "Main Registry",
     "row_order": 92,
     "fund": "1101101",
@@ -2020,11 +2020,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.058Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.651Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "e167c402-56a7-410d-877a-5089a5b16dac",
+    "id": "b62e0e4e-5fd9-4921-9afc-c63678f65a1a",
     "sheet_name": "Main Registry",
     "row_order": 93,
     "fund": "1101101",
@@ -2042,11 +2042,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.060Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.653Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "8dc7642a-e3ed-48d3-921f-c685f7905e11",
+    "id": "7be9d100-8a42-4e58-879b-6f0ab7d2d44b",
     "sheet_name": "Main Registry",
     "row_order": 94,
     "fund": "1101101",
@@ -2064,11 +2064,11 @@
     "unallocated_allotment": 0,
     "disbursement": 247048348.73,
     "unpaid": 257106996.77,
-    "created_at": "2026-12-04T06:41:44.063Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.655Z",
+    "updated_at": "2026-12-04T07:48:25.489Z"
   },
   {
-    "id": "a9f15d78-bb3a-4d0a-9400-fb688476e53f",
+    "id": "124fbe1f-5828-47bb-8723-d7b41e4bdbf4",
     "sheet_name": "Main Registry",
     "row_order": 95,
     "fund": "1101101",
@@ -2086,11 +2086,11 @@
     "unallocated_allotment": 0,
     "disbursement": 247048348.73,
     "unpaid": 257106996.77,
-    "created_at": "2026-12-04T06:41:44.065Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.657Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "34fafe2c-ce40-4adb-834c-e6a419f7d101",
+    "id": "9580f798-4fa9-447e-8be0-4f7e62ae9adb",
     "sheet_name": "Main Registry",
     "row_order": 96,
     "fund": "1101101",
@@ -2108,11 +2108,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.067Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.659Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "a3c3257f-9d85-43c9-8216-5155568d135d",
+    "id": "009238ee-d43b-43b9-b719-6db8bf4d21ba",
     "sheet_name": "Main Registry",
     "row_order": 97,
     "fund": "1101101",
@@ -2130,11 +2130,11 @@
     "unallocated_allotment": 54000,
     "disbursement": 0,
     "unpaid": 6946000,
-    "created_at": "2026-12-04T06:41:44.069Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.661Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "efd02309-cfcd-49e9-a6bb-af19613c2c9c",
+    "id": "67e7c5ba-85ca-4ecd-bfa1-a4068c9021dc",
     "sheet_name": "Main Registry",
     "row_order": 98,
     "fund": "1101101",
@@ -2152,11 +2152,11 @@
     "unallocated_allotment": 54000,
     "disbursement": 0,
     "unpaid": 6946000,
-    "created_at": "2026-12-04T06:41:44.071Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.663Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9aa2b65d-5f88-4714-9326-ad735c33eb67",
+    "id": "01e4dc85-9022-406f-adec-9523cb815a07",
     "sheet_name": "Main Registry",
     "row_order": 99,
     "fund": "1101101",
@@ -2174,11 +2174,11 @@
     "unallocated_allotment": 54000,
     "disbursement": 0,
     "unpaid": 6946000,
-    "created_at": "2026-12-04T06:41:44.073Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.665Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e3f31561-98f0-40fa-96f4-159333fdd350",
+    "id": "9282521f-1f80-4c14-84b8-84fe9c94c540",
     "sheet_name": "Main Registry",
     "row_order": 100,
     "fund": "1101101",
@@ -2196,11 +2196,11 @@
     "unallocated_allotment": 54000,
     "disbursement": 247048348.73,
     "unpaid": 264052996.77,
-    "created_at": "2026-12-04T06:41:44.075Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.667Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "38a10e20-e689-45ff-9816-92364bc4e85e",
+    "id": "799b0b90-53db-4a67-9419-99c51c9c2b4e",
     "sheet_name": "Main Registry",
     "row_order": 101,
     "fund": "1101101",
@@ -2218,11 +2218,11 @@
     "unallocated_allotment": 54000,
     "disbursement": 247048348.73,
     "unpaid": 264052996.77,
-    "created_at": "2026-12-04T06:41:44.077Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.669Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1178149a-5879-4a5c-9bcc-439a1d6f95fe",
+    "id": "a6655e5d-a2f4-4556-8152-ce7e342ba9f2",
     "sheet_name": "Main Registry",
     "row_order": 102,
     "fund": "1101101",
@@ -2240,11 +2240,11 @@
     "unallocated_allotment": 0,
     "disbursement": 25880,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.079Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.671Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9847847b-ef49-4dc6-82e8-5a987c0b9a79",
+    "id": "8c179df8-29ba-45e6-9af6-3f7060fd15bc",
     "sheet_name": "Main Registry",
     "row_order": 103,
     "fund": "1101101",
@@ -2262,11 +2262,11 @@
     "unallocated_allotment": 0,
     "disbursement": 15120,
     "unpaid": 12000,
-    "created_at": "2026-12-04T06:41:44.081Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.673Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "27c9f3d8-5c6c-48bf-8f9f-b0a8b88be91c",
+    "id": "70d579a0-4e29-4188-bb6b-823c6d6420b3",
     "sheet_name": "Main Registry",
     "row_order": 104,
     "fund": "1101101",
@@ -2284,11 +2284,11 @@
     "unallocated_allotment": 0,
     "disbursement": 41000,
     "unpaid": 12000,
-    "created_at": "2026-12-04T06:41:44.084Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.675Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "5123312e-5ad0-407a-9004-c5c27f3e78c0",
+    "id": "558c9974-03b5-437f-a0b6-102d0124a592",
     "sheet_name": "Main Registry",
     "row_order": 105,
     "fund": "1101101",
@@ -2306,11 +2306,11 @@
     "unallocated_allotment": 0,
     "disbursement": 161000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.086Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.677Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "093546a8-b069-45df-870c-1bf0279f10ad",
+    "id": "e03a5cb8-4977-499e-b643-d8f9ccf781a3",
     "sheet_name": "Main Registry",
     "row_order": 106,
     "fund": "1101101",
@@ -2328,11 +2328,11 @@
     "unallocated_allotment": 0,
     "disbursement": 161000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.088Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.680Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "b7db0e20-39b5-4659-ac61-a1f2019e9e66",
+    "id": "f45fe274-d542-4d66-b802-05c07a798199",
     "sheet_name": "Main Registry",
     "row_order": 107,
     "fund": "1101101",
@@ -2350,11 +2350,11 @@
     "unallocated_allotment": 0,
     "disbursement": 68855.19,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.090Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.682Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e50eec34-24bd-4a64-b571-3bd51c63985d",
+    "id": "29bde2a4-984e-4863-850c-816693c595ec",
     "sheet_name": "Main Registry",
     "row_order": 108,
     "fund": "1101101",
@@ -2372,11 +2372,11 @@
     "unallocated_allotment": 0,
     "disbursement": 150000,
     "unpaid": 348200,
-    "created_at": "2026-12-04T06:41:44.092Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.684Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e7aa20ce-5b4a-4ebd-bfd4-143fba46268b",
+    "id": "1a958951-d644-42e7-8e00-bbf4002edde9",
     "sheet_name": "Main Registry",
     "row_order": 109,
     "fund": "1101101",
@@ -2394,11 +2394,11 @@
     "unallocated_allotment": 0,
     "disbursement": 218855.19,
     "unpaid": 348200,
-    "created_at": "2026-12-04T06:41:44.094Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.686Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "b2665914-6a3a-45ad-8bee-e6284e5480cc",
+    "id": "10ffc36d-f60e-4883-af39-82d3314582dd",
     "sheet_name": "Main Registry",
     "row_order": 110,
     "fund": "1101101",
@@ -2416,11 +2416,11 @@
     "unallocated_allotment": 0,
     "disbursement": 157860,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.096Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.688Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9d63aa7b-68c8-4a58-8ea7-b1ff90b1746c",
+    "id": "1b083606-269c-4205-9e7b-48aa05f92655",
     "sheet_name": "Main Registry",
     "row_order": 111,
     "fund": "1101101",
@@ -2438,11 +2438,11 @@
     "unallocated_allotment": 0,
     "disbursement": 160654.91,
     "unpaid": 345.09,
-    "created_at": "2026-12-04T06:41:44.098Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.690Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0307c79c-1ff0-4fd6-b610-074bb577def2",
+    "id": "b5663b0f-176a-4bca-920e-08e71f1ed6d3",
     "sheet_name": "Main Registry",
     "row_order": 112,
     "fund": "1101101",
@@ -2460,11 +2460,11 @@
     "unallocated_allotment": 0,
     "disbursement": 206200,
     "unpaid": 302940,
-    "created_at": "2026-12-04T06:41:44.100Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.692Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ef3e9fd3-a68a-4c0e-ab74-526ebb5f2b5c",
+    "id": "f78164d0-8a9b-484a-97fe-6648ff39125f",
     "sheet_name": "Main Registry",
     "row_order": 113,
     "fund": "1101101",
@@ -2482,11 +2482,11 @@
     "unallocated_allotment": 0,
     "disbursement": 524714.91,
     "unpaid": 303285.09,
-    "created_at": "2026-12-04T06:41:44.102Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.694Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "39d5b8d4-6f2e-46a6-9be5-97f0dc4d8eee",
+    "id": "d832a3b9-ec6c-4b52-835d-2be33cdcf286",
     "sheet_name": "Main Registry",
     "row_order": 114,
     "fund": "1101101",
@@ -2504,11 +2504,11 @@
     "unallocated_allotment": 0,
     "disbursement": 1920,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.104Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.696Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "fb3c001d-cc00-4299-82c2-400bbcea47a5",
+    "id": "022be7c4-144e-45b0-b810-04077420c41f",
     "sheet_name": "Main Registry",
     "row_order": 115,
     "fund": "1101101",
@@ -2526,11 +2526,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 98080,
-    "created_at": "2026-12-04T06:41:44.106Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.698Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "7957b01f-8782-4902-aee1-6dca2f711721",
+    "id": "deed32eb-d8bf-4dc2-8753-df1fa6f3d3a9",
     "sheet_name": "Main Registry",
     "row_order": 116,
     "fund": "1101101",
@@ -2548,11 +2548,11 @@
     "unallocated_allotment": 0,
     "disbursement": 1920,
     "unpaid": 98080,
-    "created_at": "2026-12-04T06:41:44.109Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.700Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1ac6a559-8d37-41ca-8d6d-e927671a5026",
+    "id": "0180a070-4e20-4e6c-87af-bb71ed68ca9d",
     "sheet_name": "Main Registry",
     "row_order": 117,
     "fund": "1101101",
@@ -2570,11 +2570,11 @@
     "unallocated_allotment": 29789.81,
     "disbursement": 3176639.39,
     "unpaid": 340289.8,
-    "created_at": "2026-12-04T06:41:44.111Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.702Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "6a2c95ad-8b3e-4e30-9115-9810964669ea",
+    "id": "acd75c6a-05ae-4920-9389-35f5b64f520f",
     "sheet_name": "Main Registry",
     "row_order": 118,
     "fund": "1101101",
@@ -2592,11 +2592,11 @@
     "unallocated_allotment": 596388.51,
     "disbursement": 6512235.1,
     "unpaid": 19765791.9,
-    "created_at": "2026-12-04T06:41:44.113Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.704Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "03128efd-d891-4403-91b7-b0616f486536",
+    "id": "60e358a6-4178-4a8f-a0f1-e3ae0ca1e3be",
     "sheet_name": "Main Registry",
     "row_order": 119,
     "fund": "1101101",
@@ -2614,11 +2614,11 @@
     "unallocated_allotment": 82700,
     "disbursement": 0,
     "unpaid": 222100,
-    "created_at": "2026-12-04T06:41:44.115Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.706Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d384e580-5bc7-4843-bcf9-47a662999273",
+    "id": "7d0a5b90-2e68-4b29-be6c-ffe31419754f",
     "sheet_name": "Main Registry",
     "row_order": 120,
     "fund": "1101101",
@@ -2636,11 +2636,11 @@
     "unallocated_allotment": 158076.25,
     "disbursement": 541981,
     "unpaid": 279942.75,
-    "created_at": "2026-12-04T06:41:44.117Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.708Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9a887b2a-e1bb-405f-9372-c6361b9ce759",
+    "id": "116afcac-e470-4f1a-966a-e45d2fdf7b53",
     "sheet_name": "Main Registry",
     "row_order": 121,
     "fund": "1101101",
@@ -2658,11 +2658,11 @@
     "unallocated_allotment": 0,
     "disbursement": 2982290,
     "unpaid": 5608703.8,
-    "created_at": "2026-12-04T06:41:44.119Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.710Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0dae59d5-faee-4619-87f4-0d142452bf1a",
+    "id": "37c12e38-3d58-49ea-8f96-6a3472024579",
     "sheet_name": "Main Registry",
     "row_order": 122,
     "fund": "1101101",
@@ -2680,11 +2680,11 @@
     "unallocated_allotment": 22784.7,
     "disbursement": 145958,
     "unpaid": 202387,
-    "created_at": "2026-12-04T06:41:44.121Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.712Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "5c7923b0-7e60-4de2-85ab-9e24dfce6f37",
+    "id": "20917446-fc90-4c30-a3cb-70a84efac62d",
     "sheet_name": "Main Registry",
     "row_order": 123,
     "fund": "1101101",
@@ -2702,11 +2702,11 @@
     "unallocated_allotment": 452000,
     "disbursement": 0,
     "unpaid": 388000,
-    "created_at": "2026-12-04T06:41:44.123Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.714Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "3717cc92-7bc4-4d6f-9314-501893d22d65",
+    "id": "80bb45c9-2afc-46b7-953d-0d560a3307bf",
     "sheet_name": "Main Registry",
     "row_order": 124,
     "fund": "1101101",
@@ -2724,11 +2724,11 @@
     "unallocated_allotment": 11145,
     "disbursement": 29850,
     "unpaid": 566421,
-    "created_at": "2026-12-04T06:41:44.125Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.716Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "94e7242e-ee6e-4ef6-a11f-5a62a25ffe7c",
+    "id": "aea301fc-bb36-4058-bf19-17e883c2630a",
     "sheet_name": "Main Registry",
     "row_order": 125,
     "fund": "1101101",
@@ -2746,11 +2746,11 @@
     "unallocated_allotment": 48403,
     "disbursement": 175812,
     "unpaid": 375040,
-    "created_at": "2026-12-04T06:41:44.127Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.718Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "f817f0c6-550a-4c9d-bfa0-e5cc31fac517",
+    "id": "9a895983-4ffb-4f7f-afd9-113663d43d70",
     "sheet_name": "Main Registry",
     "row_order": 126,
     "fund": "1101101",
@@ -2768,11 +2768,11 @@
     "unallocated_allotment": 297853,
     "disbursement": 38147,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.129Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.720Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "c94c7b87-0063-4e8a-8628-1fda735150af",
+    "id": "9e175248-864c-426f-9b88-dae947c531d0",
     "sheet_name": "Main Registry",
     "row_order": 127,
     "fund": "1101101",
@@ -2790,11 +2790,11 @@
     "unallocated_allotment": 257035.74,
     "disbursement": 7710612.58,
     "unpaid": 3998643.8,
-    "created_at": "2026-12-04T06:41:44.131Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.722Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ebd05b94-b321-472e-b61f-f4821dfa5388",
+    "id": "6bccd653-bc88-4b3c-9150-9ceb12f3912b",
     "sheet_name": "Main Registry",
     "row_order": 128,
     "fund": "1101101",
@@ -2812,11 +2812,11 @@
     "unallocated_allotment": 23291,
     "disbursement": 105709,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.133Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.724Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "a72d2383-5e6c-47da-8f26-5e3c6fd3cd9e",
+    "id": "af5b9e3e-c00a-4fb2-a2b3-8a29109526e5",
     "sheet_name": "Main Registry",
     "row_order": 129,
     "fund": "1101101",
@@ -2834,11 +2834,11 @@
     "unallocated_allotment": 0,
     "disbursement": 677780,
     "unpaid": 913010,
-    "created_at": "2026-12-04T06:41:44.135Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.726Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "28870c8f-75d3-4167-bfb8-5d6d8d8464a8",
+    "id": "87eb93be-e6cd-4d45-9564-88bc2655ef7c",
     "sheet_name": "Main Registry",
     "row_order": 130,
     "fund": "1101101",
@@ -2856,11 +2856,11 @@
     "unallocated_allotment": 87848.18,
     "disbursement": 12151.82,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.137Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.728Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "8c777ed3-0260-456c-bc3b-b54e265e1dde",
+    "id": "997f8dea-bf03-4dbf-b057-073234181cee",
     "sheet_name": "Main Registry",
     "row_order": 131,
     "fund": "1101101",
@@ -2878,11 +2878,11 @@
     "unallocated_allotment": -476000,
     "disbursement": 4195,
     "unpaid": 693758,
-    "created_at": "2026-12-04T06:41:44.140Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.730Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d753274a-8f6d-4af5-82d9-40fc61d8d248",
+    "id": "d926e8b4-b68a-4eb4-b258-78d9df13fb38",
     "sheet_name": "Main Registry",
     "row_order": 132,
     "fund": "1101101",
@@ -2900,11 +2900,11 @@
     "unallocated_allotment": 1591315.19,
     "disbursement": 22113360.89,
     "unpaid": 33354088.05,
-    "created_at": "2026-12-04T06:41:44.142Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.732Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "cd3fa457-9b5a-4ad5-b088-1c7345d24c56",
+    "id": "e61d0876-806d-4dad-9ca8-2a35f2bd829c",
     "sheet_name": "Main Registry",
     "row_order": 133,
     "fund": "1101101",
@@ -2922,11 +2922,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.144Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.734Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "b6f67f62-52f5-4f15-8fe9-e4d5f2e27b84",
+    "id": "10b20ff3-c846-48a3-a277-2ceb23af9231",
     "sheet_name": "Main Registry",
     "row_order": 134,
     "fund": "1101101",
@@ -2944,11 +2944,11 @@
     "unallocated_allotment": 13897,
     "disbursement": 57123,
     "unpaid": 28980,
-    "created_at": "2026-12-04T06:41:44.146Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.736Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1ffbf61f-fb4b-4823-bbee-e2dbaa12a63e",
+    "id": "0362061c-2e45-44bc-8d72-dfd218444472",
     "sheet_name": "Main Registry",
     "row_order": 135,
     "fund": "1101101",
@@ -2966,11 +2966,11 @@
     "unallocated_allotment": 0,
     "disbursement": 46799.2,
     "unpaid": 65200.8,
-    "created_at": "2026-12-04T06:41:44.148Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.738Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "a66c6f38-62ff-4976-9d6a-6a74f64c9455",
+    "id": "051c603d-7dcc-4fd3-8180-efec6eb9e74b",
     "sheet_name": "Main Registry",
     "row_order": 136,
     "fund": "1101101",
@@ -2988,11 +2988,11 @@
     "unallocated_allotment": 13897,
     "disbursement": 203922.2,
     "unpaid": 94180.8,
-    "created_at": "2026-12-04T06:41:44.150Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.740Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "f133a2e2-134e-47ad-94b1-b480f6109088",
+    "id": "1a6eea2c-04e1-4715-a902-eb13d4021cee",
     "sheet_name": "Main Registry",
     "row_order": 137,
     "fund": "1101101",
@@ -3010,11 +3010,11 @@
     "unallocated_allotment": 7566,
     "disbursement": 11280,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.152Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.742Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d1e63d15-dfaf-4159-b778-bdee95020c8a",
+    "id": "70be827a-79ac-44db-8825-dcfe64a955f8",
     "sheet_name": "Main Registry",
     "row_order": 138,
     "fund": "1101101",
@@ -3032,11 +3032,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 7341,
-    "created_at": "2026-12-04T06:41:44.154Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.744Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ba0ad06d-0d01-4562-bdb1-7cae9e954ae6",
+    "id": "fa190f16-bea8-481f-8dce-c2504dbb9c5d",
     "sheet_name": "Main Registry",
     "row_order": 139,
     "fund": "1101101",
@@ -3054,11 +3054,11 @@
     "unallocated_allotment": 0,
     "disbursement": 181154,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.156Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.746Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ceb97e9a-5efd-4473-b3e2-b0f4ed182e1b",
+    "id": "1f852f7f-1e21-45bd-b229-936b9396a4aa",
     "sheet_name": "Main Registry",
     "row_order": 140,
     "fund": "1101101",
@@ -3076,11 +3076,11 @@
     "unallocated_allotment": 0,
     "disbursement": 27940,
     "unpaid": 260740,
-    "created_at": "2026-12-04T06:41:44.158Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.749Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "5b6bbe74-cbcb-49c8-9cab-a6d0562db78c",
+    "id": "9177283f-6c03-431a-8f7d-54c49e4cfb57",
     "sheet_name": "Main Registry",
     "row_order": 141,
     "fund": "1101101",
@@ -3098,11 +3098,11 @@
     "unallocated_allotment": 7566,
     "disbursement": 220374,
     "unpaid": 268081,
-    "created_at": "2026-12-04T06:41:44.160Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.751Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "8cd0e484-64e9-4430-80a1-24151ebe3413",
+    "id": "e1051a99-9a45-403b-9be3-9b0f337b171d",
     "sheet_name": "Main Registry",
     "row_order": 142,
     "fund": "1101101",
@@ -3120,11 +3120,11 @@
     "unallocated_allotment": 0,
     "disbursement": 90680,
     "unpaid": 295125,
-    "created_at": "2026-12-04T06:41:44.163Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.753Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "c4dc3ae6-39d7-4166-8095-521a46f9feac",
+    "id": "fac8b710-a2b0-4935-b7ca-3603e2b4d499",
     "sheet_name": "Main Registry",
     "row_order": 143,
     "fund": "1101101",
@@ -3142,11 +3142,11 @@
     "unallocated_allotment": 0,
     "disbursement": 100000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.165Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.755Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ec23e9f9-2dfe-4ad1-af2c-5d98bc65222d",
+    "id": "851242ad-93b3-41eb-acd5-5e53e3d9a96c",
     "sheet_name": "Main Registry",
     "row_order": 144,
     "fund": "1101101",
@@ -3164,11 +3164,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 1000000,
-    "created_at": "2026-12-04T06:41:44.167Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.757Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "f17d0c52-c310-4e18-9734-fe330ee532ad",
+    "id": "c5e2de10-cb72-47db-8af0-a2d98d99061c",
     "sheet_name": "Main Registry",
     "row_order": 145,
     "fund": "1101101",
@@ -3186,11 +3186,11 @@
     "unallocated_allotment": -169260.95,
     "disbursement": 487272.22,
     "unpaid": 212727.78,
-    "created_at": "2026-12-04T06:41:44.169Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.759Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "05687a29-a661-491b-9585-8f811d6d983c",
+    "id": "89a7b817-a5b2-4c38-aafa-6065f15de811",
     "sheet_name": "Main Registry",
     "row_order": 146,
     "fund": "1101101",
@@ -3208,11 +3208,11 @@
     "unallocated_allotment": 40695,
     "disbursement": 456765,
     "unpaid": 16735,
-    "created_at": "2026-12-04T06:41:44.171Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.761Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "37a4351c-a9df-42aa-9ef9-fe8637598432",
+    "id": "bb920fcc-6efd-4f9a-9a54-658e9c97b509",
     "sheet_name": "Main Registry",
     "row_order": 147,
     "fund": "1101101",
@@ -3230,11 +3230,11 @@
     "unallocated_allotment": -128565.95,
     "disbursement": 1134717.22,
     "unpaid": 1524587.78,
-    "created_at": "2026-12-04T06:41:44.173Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.763Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "71ecf227-a742-4119-80f0-4b7e849e5155",
+    "id": "9ff08160-9137-42d3-8159-c33996587e89",
     "sheet_name": "Main Registry",
     "row_order": 148,
     "fund": "1101101",
@@ -3252,11 +3252,11 @@
     "unallocated_allotment": 0,
     "disbursement": 250000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.175Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.765Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0789ad97-a954-4c80-9222-4ed7a5bc1626",
+    "id": "f8c29aa0-b13b-4c98-a252-4b80646bf51c",
     "sheet_name": "Main Registry",
     "row_order": 149,
     "fund": "1101101",
@@ -3274,11 +3274,11 @@
     "unallocated_allotment": 0,
     "disbursement": 949200,
     "unpaid": 455706,
-    "created_at": "2026-12-04T06:41:44.177Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.767Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9db1f6da-9b5d-4b12-b13c-0a359b67805f",
+    "id": "08ce5aa1-cc9b-484e-88f2-659711eeb0c5",
     "sheet_name": "Main Registry",
     "row_order": 150,
     "fund": "1101101",
@@ -3296,11 +3296,11 @@
     "unallocated_allotment": 163715,
     "disbursement": 199105,
     "unpaid": 37180,
-    "created_at": "2026-12-04T06:41:44.179Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.769Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "eed777f2-a9f7-4c3b-a690-2b1aba506487",
+    "id": "647450c1-2556-49a9-9c9d-b2f82c74820a",
     "sheet_name": "Main Registry",
     "row_order": 151,
     "fund": "1101101",
@@ -3318,11 +3318,11 @@
     "unallocated_allotment": 0,
     "disbursement": 354000,
     "unpaid": 424800,
-    "created_at": "2026-12-04T06:41:44.181Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.771Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "44f9916f-40dc-497c-9000-d6c6171c5eba",
+    "id": "efd7ec5f-078a-437e-bf99-c3f5e7c5b837",
     "sheet_name": "Main Registry",
     "row_order": 152,
     "fund": "1101101",
@@ -3340,11 +3340,11 @@
     "unallocated_allotment": 0,
     "disbursement": 2600,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.183Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.773Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e21255e9-83b5-4ef0-b8f0-ab8f0b74c3c4",
+    "id": "00b4135c-99cf-43fb-8da0-0bd1f0d335ac",
     "sheet_name": "Main Registry",
     "row_order": 153,
     "fund": "1101101",
@@ -3362,11 +3362,11 @@
     "unallocated_allotment": 163715,
     "disbursement": 1754905,
     "unpaid": 917686,
-    "created_at": "2026-12-04T06:41:44.185Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.775Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "98cfce65-79c6-4842-a7a4-5a16accba8ee",
+    "id": "a0ae67d7-9b67-490e-be46-84f060dc5720",
     "sheet_name": "Main Registry",
     "row_order": 154,
     "fund": "1101101",
@@ -3384,11 +3384,11 @@
     "unallocated_allotment": 0,
     "disbursement": 147424.32,
     "unpaid": 211575.68,
-    "created_at": "2026-12-04T06:41:44.187Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.777Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2fb80e39-8a3d-4bda-a062-6246e977dc85",
+    "id": "bee3e79d-250c-476d-9738-52d652ef5271",
     "sheet_name": "Main Registry",
     "row_order": 155,
     "fund": "1101101",
@@ -3406,11 +3406,11 @@
     "unallocated_allotment": 0,
     "disbursement": 147424.32,
     "unpaid": 211575.68,
-    "created_at": "2026-12-04T06:41:44.189Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.779Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0f853709-d735-43b6-9e3d-8f7e74d48085",
+    "id": "09758c56-5351-449a-b45e-232599fb05c0",
     "sheet_name": "Main Registry",
     "row_order": 156,
     "fund": "1101101",
@@ -3428,11 +3428,11 @@
     "unallocated_allotment": 0,
     "disbursement": 380648.14,
     "unpaid": 22351.86,
-    "created_at": "2026-12-04T06:41:44.191Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.781Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "47e1aa5e-2b97-4350-8875-9b12c01eea60",
+    "id": "e6c6c590-9007-4706-b5b0-989c81b1f428",
     "sheet_name": "Main Registry",
     "row_order": 157,
     "fund": "1101101",
@@ -3450,11 +3450,11 @@
     "unallocated_allotment": 0,
     "disbursement": 380648.14,
     "unpaid": 22351.86,
-    "created_at": "2026-12-04T06:41:44.193Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.783Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "19eab2c8-7e7f-4eca-80a9-f0ba80d4b6c3",
+    "id": "526d713a-aa26-4c14-8d6b-4c0ba793c297",
     "sheet_name": "Main Registry",
     "row_order": 158,
     "fund": "1101101",
@@ -3472,11 +3472,11 @@
     "unallocated_allotment": 0,
     "disbursement": 298990,
     "unpaid": 3841689,
-    "created_at": "2026-12-04T06:41:44.195Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.785Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "f2bd933e-24af-4445-81c8-6f11bf027ffc",
+    "id": "cc9e777b-cd49-46c1-b08b-39035c8b7be5",
     "sheet_name": "Main Registry",
     "row_order": 159,
     "fund": "1101101",
@@ -3494,11 +3494,11 @@
     "unallocated_allotment": 0,
     "disbursement": 54000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.197Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.787Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "098d07de-7a81-448b-8dbd-c77b5c659e66",
+    "id": "fe918695-5d2a-4816-9632-0bdde325304f",
     "sheet_name": "Main Registry",
     "row_order": 160,
     "fund": "1101101",
@@ -3516,11 +3516,11 @@
     "unallocated_allotment": 0,
     "disbursement": 352990,
     "unpaid": 3841689,
-    "created_at": "2026-12-04T06:41:44.199Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.789Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "68a52e28-19c0-4d6f-8239-b824b187b578",
+    "id": "98bceaed-41d1-4c34-80ce-08e4ae8a0e55",
     "sheet_name": "Main Registry",
     "row_order": 161,
     "fund": "1101101",
@@ -3538,11 +3538,11 @@
     "unallocated_allotment": 469576.8,
     "disbursement": 539173.2,
     "unpaid": 18620,
-    "created_at": "2026-12-04T06:41:44.201Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.791Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d37ec9ea-0192-4ff5-9395-67c41cde5940",
+    "id": "45ba4c3c-4602-4c3f-a1d7-899ac85cdd04",
     "sheet_name": "Main Registry",
     "row_order": 162,
     "fund": "1101101",
@@ -3560,11 +3560,11 @@
     "unallocated_allotment": 207500,
     "disbursement": 136000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.203Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.793Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "3883ce15-83c7-4a7a-be7d-b08cb1d343ac",
+    "id": "043aff93-31e1-482e-a470-1e8ebe2c1a94",
     "sheet_name": "Main Registry",
     "row_order": 163,
     "fund": "1101101",
@@ -3582,11 +3582,11 @@
     "unallocated_allotment": 3475,
     "disbursement": 76525,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.205Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.795Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ce8dcf05-1b39-4294-954f-08265af9a561",
+    "id": "a35c7622-8339-4b1b-accc-cf9cc2cd2938",
     "sheet_name": "Main Registry",
     "row_order": 164,
     "fund": "1101101",
@@ -3604,11 +3604,11 @@
     "unallocated_allotment": 0,
     "disbursement": 50000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.207Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.797Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "684e1cd6-0dce-404a-ac02-c3477e2d28ba",
+    "id": "0a0c95e0-97d2-4d8a-a8af-078f584ff1dc",
     "sheet_name": "Main Registry",
     "row_order": 165,
     "fund": "1101101",
@@ -3626,11 +3626,11 @@
     "unallocated_allotment": 0,
     "disbursement": 643000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.209Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.799Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "25479432-bf58-4ba3-be16-5e253b2ba982",
+    "id": "2368c810-b1b1-41c9-8c83-ae1a229a250d",
     "sheet_name": "Main Registry",
     "row_order": 166,
     "fund": "1101101",
@@ -3648,11 +3648,11 @@
     "unallocated_allotment": 32136.5,
     "disbursement": 21064,
     "unpaid": 46799.5,
-    "created_at": "2026-12-04T06:41:44.211Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.801Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e176b7e0-59b6-4413-ab6f-8d134487dc3a",
+    "id": "4eb108f2-88a5-4044-a5e8-ecfd5ff0452c",
     "sheet_name": "Main Registry",
     "row_order": 167,
     "fund": "1101101",
@@ -3670,11 +3670,11 @@
     "unallocated_allotment": 41800,
     "disbursement": 0,
     "unpaid": 158200,
-    "created_at": "2026-12-04T06:41:44.214Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.803Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ddec5e23-b124-4c1e-a8ec-c55030b5d8f6",
+    "id": "6b621230-2a1a-4f34-8222-cf5288dc5ab2",
     "sheet_name": "Main Registry",
     "row_order": 168,
     "fund": "1101101",
@@ -3692,11 +3692,11 @@
     "unallocated_allotment": 0,
     "disbursement": 467809.82,
     "unpaid": 32190.18,
-    "created_at": "2026-12-04T06:41:44.216Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.805Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d527afe8-4eba-454e-b968-ad36b7403cbc",
+    "id": "edfdac70-1727-427e-ac8b-43ceb0e8b64b",
     "sheet_name": "Main Registry",
     "row_order": 169,
     "fund": "1101101",
@@ -3714,11 +3714,11 @@
     "unallocated_allotment": 18010,
     "disbursement": 1073860,
     "unpaid": 760760,
-    "created_at": "2026-12-04T06:41:44.218Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.807Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "8da4ee2d-069d-4f13-807d-a5a4280e15d6",
+    "id": "805adf60-7cc3-4904-96dd-1572cc3514b1",
     "sheet_name": "Main Registry",
     "row_order": 170,
     "fund": "1101101",
@@ -3736,11 +3736,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.220Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.809Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "21163a10-bc1b-4888-996b-192987cf735d",
+    "id": "471818c6-cc76-4862-bc42-92325227b2a2",
     "sheet_name": "Main Registry",
     "row_order": 171,
     "fund": "1101101",
@@ -3758,11 +3758,11 @@
     "unallocated_allotment": 772498.3,
     "disbursement": 3007432.02,
     "unpaid": 1016569.68,
-    "created_at": "2026-12-04T06:41:44.222Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.811Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9f9a82b9-77cf-485d-a794-0fe889fe31d8",
+    "id": "d4c63f34-d5fc-456b-8104-38b44da60085",
     "sheet_name": "Main Registry",
     "row_order": 172,
     "fund": "1101101",
@@ -3780,11 +3780,11 @@
     "unallocated_allotment": 0,
     "disbursement": 899600,
     "unpaid": 400,
-    "created_at": "2026-12-04T06:41:44.224Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.813Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "391d58aa-89e5-4d98-bbc7-6b268a18605f",
+    "id": "9d2834c1-2025-4d87-aedf-ff621b96d499",
     "sheet_name": "Main Registry",
     "row_order": 173,
     "fund": "1101101",
@@ -3802,11 +3802,11 @@
     "unallocated_allotment": 0,
     "disbursement": 646919,
     "unpaid": 68105,
-    "created_at": "2026-12-04T06:41:44.226Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.816Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "7d2b8369-7a29-4c88-854c-19f6dd4671ab",
+    "id": "4523b94e-929b-4a48-ba3d-e1494b6fe02f",
     "sheet_name": "Main Registry",
     "row_order": 174,
     "fund": "1101101",
@@ -3824,11 +3824,11 @@
     "unallocated_allotment": 0,
     "disbursement": 767014.17,
     "unpaid": 78985.83,
-    "created_at": "2026-12-04T06:41:44.228Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.818Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "154ab097-bd27-4af1-be65-82e4cc56ea32",
+    "id": "ee7dd3bd-5e75-4b5d-9a20-a8e2046f8d68",
     "sheet_name": "Main Registry",
     "row_order": 175,
     "fund": "1101101",
@@ -3846,11 +3846,11 @@
     "unallocated_allotment": 100100,
     "disbursement": 310900,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.230Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.820Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "b51f5e22-70ac-4c85-9faf-eb74140c37de",
+    "id": "25c2fd0f-6fc2-4587-a207-5d3597c648b3",
     "sheet_name": "Main Registry",
     "row_order": 176,
     "fund": "1101101",
@@ -3868,11 +3868,11 @@
     "unallocated_allotment": 162725.88,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.232Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.822Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "087b6b34-37ba-40f9-9d78-636a2102b484",
+    "id": "1019b5fb-e7bd-4375-ad09-dbb4aa82187b",
     "sheet_name": "Main Registry",
     "row_order": 177,
     "fund": "1101101",
@@ -3890,11 +3890,11 @@
     "unallocated_allotment": 262825.88,
     "disbursement": 2624433.17,
     "unpaid": 147490.83,
-    "created_at": "2026-12-04T06:41:44.234Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.824Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "41dc4e08-7349-4d7b-a6ea-79bdeb3878d4",
+    "id": "908c02dc-3df2-4d3e-96f9-e6b5b5305c49",
     "sheet_name": "Main Registry",
     "row_order": 178,
     "fund": "1101101",
@@ -3912,11 +3912,11 @@
     "unallocated_allotment": 399186.9,
     "disbursement": 91053.1,
     "unpaid": 9760,
-    "created_at": "2026-12-04T06:41:44.236Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.826Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "288795b4-c560-40ae-8a30-4bd90b3a9835",
+    "id": "7b2ddcb0-6bc6-40f9-9d83-3bf56d2ffb6d",
     "sheet_name": "Main Registry",
     "row_order": 179,
     "fund": "1101101",
@@ -3934,11 +3934,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.238Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.828Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d052f90a-b9e0-46a7-a642-113f1b4d5c9d",
+    "id": "de4ee66e-cf52-4b1d-b6de-94077f92fb6b",
     "sheet_name": "Main Registry",
     "row_order": 180,
     "fund": "1101101",
@@ -3956,11 +3956,11 @@
     "unallocated_allotment": 399186.9,
     "disbursement": 91053.1,
     "unpaid": 9760,
-    "created_at": "2026-12-04T06:41:44.240Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.830Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "f4c169ef-ac1c-46d8-bd0a-5b84b20b3f18",
+    "id": "ae83ac53-2a15-4846-af0f-3d46cc2f756a",
     "sheet_name": "Main Registry",
     "row_order": 181,
     "fund": "1101101",
@@ -3978,11 +3978,11 @@
     "unallocated_allotment": 100000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.242Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.832Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "eef10d29-73c4-4333-a62c-ecc741e58cec",
+    "id": "d173adf6-677a-4ecb-b7fc-ea59073d2613",
     "sheet_name": "Main Registry",
     "row_order": 182,
     "fund": "1101101",
@@ -4000,11 +4000,11 @@
     "unallocated_allotment": 100000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.245Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.834Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "5b56440d-1202-45de-b0f5-1ec6877b1154",
+    "id": "c5a8d4ef-17ec-45f2-8c08-216014fed832",
     "sheet_name": "Main Registry",
     "row_order": 183,
     "fund": "1101101",
@@ -4022,11 +4022,11 @@
     "unallocated_allotment": 3182438.32,
     "disbursement": 32978750.16,
     "unpaid": 42169625.77,
-    "created_at": "2026-12-04T06:41:44.247Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.836Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "74e84480-f08f-4fc2-9511-b0792050a401",
+    "id": "4cfdbaab-1bfa-476e-9425-3d69fdc7a9aa",
     "sheet_name": "Main Registry",
     "row_order": 184,
     "fund": "1101101",
@@ -4044,11 +4044,11 @@
     "unallocated_allotment": 3182438.32,
     "disbursement": 32978750.16,
     "unpaid": 42169625.77,
-    "created_at": "2026-12-04T06:41:44.249Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.838Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "3135864b-0c37-47b7-9ba5-236aae0cf7a3",
+    "id": "67693cc0-b38d-49eb-9ec7-e879b3b065c5",
     "sheet_name": "Main Registry",
     "row_order": 185,
     "fund": "1101101",
@@ -4066,11 +4066,11 @@
     "unallocated_allotment": 3182438.32,
     "disbursement": 32978750.16,
     "unpaid": 42169625.77,
-    "created_at": "2026-12-04T06:41:44.251Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.840Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "285b425b-da86-4588-b0d1-db39f59f7144",
+    "id": "9b47e4d5-3edc-496b-9437-50e6d8883da7",
     "sheet_name": "Main Registry",
     "row_order": 186,
     "fund": "1101101",
@@ -4088,11 +4088,11 @@
     "unallocated_allotment": -229538.5,
     "disbursement": 1389984.5,
     "unpaid": 40241.5,
-    "created_at": "2026-12-04T06:41:44.253Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.842Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1d2d59b9-a7fa-4757-97a4-36e596c735de",
+    "id": "0e1c9356-be1b-4ab9-8cc5-ae6e87648e7c",
     "sheet_name": "Main Registry",
     "row_order": 187,
     "fund": "1101101",
@@ -4110,11 +4110,11 @@
     "unallocated_allotment": 37985,
     "disbursement": 229130,
     "unpaid": 32885,
-    "created_at": "2026-12-04T06:41:44.255Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.844Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "6cae7121-049f-4195-b400-660536ef6887",
+    "id": "661237d4-4ea7-4d3e-a79e-7d73d71cb167",
     "sheet_name": "Main Registry",
     "row_order": 188,
     "fund": "1101101",
@@ -4132,11 +4132,11 @@
     "unallocated_allotment": 27442,
     "disbursement": 124339,
     "unpaid": 167829,
-    "created_at": "2026-12-04T06:41:44.257Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.846Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "088dd79d-e341-4d5d-8076-02b2f1a9c5b9",
+    "id": "f0c4eb05-6f92-4224-817b-6e6159031d05",
     "sheet_name": "Main Registry",
     "row_order": 189,
     "fund": "1101101",
@@ -4154,11 +4154,11 @@
     "unallocated_allotment": 537010,
     "disbursement": 0,
     "unpaid": 635800,
-    "created_at": "2026-12-04T06:41:44.259Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.848Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "87058243-2cb5-4861-aa53-c45e5de7077b",
+    "id": "5c400dd5-87c1-4a83-ac67-1047d30ccc5f",
     "sheet_name": "Main Registry",
     "row_order": 190,
     "fund": "1101101",
@@ -4176,11 +4176,11 @@
     "unallocated_allotment": -75000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.261Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.850Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "7e30e054-0993-47dc-aa3e-ddec5c8a73df",
+    "id": "969264d1-e603-4ee7-9853-22489f5c0a20",
     "sheet_name": "Main Registry",
     "row_order": 191,
     "fund": "1101101",
@@ -4198,11 +4198,11 @@
     "unallocated_allotment": 3,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.263Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.852Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "f7b7660c-561e-48be-97c2-611d917771c6",
+    "id": "9480cebc-5798-4d32-9780-742642e7e2db",
     "sheet_name": "Main Registry",
     "row_order": 192,
     "fund": "1101101",
@@ -4220,11 +4220,11 @@
     "unallocated_allotment": 30288.5,
     "disbursement": 127271.5,
     "unpaid": 287440,
-    "created_at": "2026-12-04T06:41:44.265Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.854Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1bbc6b23-428d-4707-b2d7-1779b5f2562f",
+    "id": "ca1f05c0-8875-4b1a-a51f-c6083f04d2b3",
     "sheet_name": "Main Registry",
     "row_order": 193,
     "fund": "1101101",
@@ -4242,11 +4242,11 @@
     "unallocated_allotment": 26600,
     "disbursement": 6900,
     "unpaid": 7500,
-    "created_at": "2026-12-04T06:41:44.267Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.856Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "402b874d-6d86-4f24-843b-d623de7426f4",
+    "id": "d33e3405-6fff-4188-8d06-df8cffda48b6",
     "sheet_name": "Main Registry",
     "row_order": 194,
     "fund": "1101101",
@@ -4264,11 +4264,11 @@
     "unallocated_allotment": 55039.64,
     "disbursement": 3714176.22,
     "unpaid": 894784.14,
-    "created_at": "2026-12-04T06:41:44.269Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.858Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "fb2d6aaa-6116-4078-a3b2-df8594a02a45",
+    "id": "a184d741-cbfc-4998-927a-3f31bc1e7ffd",
     "sheet_name": "Main Registry",
     "row_order": 195,
     "fund": "1101101",
@@ -4286,11 +4286,11 @@
     "unallocated_allotment": -81712,
     "disbursement": 3500,
     "unpaid": 78212,
-    "created_at": "2026-12-04T06:41:44.271Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.860Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "5ec9705e-b9df-495a-94c2-b3956ce279f0",
+    "id": "92d9da6b-6339-4fa5-86fd-ed6bb275ead5",
     "sheet_name": "Main Registry",
     "row_order": 196,
     "fund": "1101101",
@@ -4308,11 +4308,11 @@
     "unallocated_allotment": -17765,
     "disbursement": 474625,
     "unpaid": 537822.5,
-    "created_at": "2026-12-04T06:41:44.273Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.862Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "bd76fcfb-5154-4d75-ab6c-b06198e5a7b6",
+    "id": "7317e0ce-8115-41b5-84b7-facd26e4fd67",
     "sheet_name": "Main Registry",
     "row_order": 197,
     "fund": "1101101",
@@ -4330,11 +4330,11 @@
     "unallocated_allotment": 146080,
     "disbursement": 96230,
     "unpaid": 232900,
-    "created_at": "2026-12-04T06:41:44.276Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.864Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1f531510-d1cb-4408-9513-bc1c4c4e0f2f",
+    "id": "188e6df8-6299-4d09-938e-24f4cc3533bc",
     "sheet_name": "Main Registry",
     "row_order": 198,
     "fund": "1101101",
@@ -4352,11 +4352,11 @@
     "unallocated_allotment": 120175,
     "disbursement": 639350,
     "unpaid": 942915,
-    "created_at": "2026-12-04T06:41:44.278Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.866Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "12db0155-3b51-4b25-8a3b-606f5a6f5da3",
+    "id": "5db4b76e-5adf-4219-a210-dadda4e58386",
     "sheet_name": "Main Registry",
     "row_order": 199,
     "fund": "1101101",
@@ -4374,11 +4374,11 @@
     "unallocated_allotment": 230000,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.280Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.868Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "71436445-54f9-481d-a06d-7842c9770ae0",
+    "id": "8939871e-82a8-446c-8d69-3c379a181406",
     "sheet_name": "Main Registry",
     "row_order": 200,
     "fund": "1101101",
@@ -4396,11 +4396,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.282Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.870Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "cb05f580-a4ee-4426-b1d1-91482032ab2e",
+    "id": "980e874c-3608-4c0d-9951-caa746ab30ac",
     "sheet_name": "Main Registry",
     "row_order": 201,
     "fund": "1101101",
@@ -4418,11 +4418,11 @@
     "unallocated_allotment": 806607.64,
     "disbursement": 6805506.22,
     "unpaid": 3858329.14,
-    "created_at": "2026-12-04T06:41:44.284Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.872Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9c291a4e-d4f3-4ded-ac7b-d88fa312284b",
+    "id": "97ff5e47-e553-4550-a437-91dd944123e6",
     "sheet_name": "Main Registry",
     "row_order": 202,
     "fund": "1101101",
@@ -4440,11 +4440,11 @@
     "unallocated_allotment": 806607.64,
     "disbursement": 6805506.22,
     "unpaid": 3858329.14,
-    "created_at": "2026-12-04T06:41:44.286Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.874Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "3383e6e5-10ea-4962-8e92-4fe28601439b",
+    "id": "4b7f7b0e-9a40-4a17-b7cc-24c0026452cd",
     "sheet_name": "Main Registry",
     "row_order": 203,
     "fund": "1101101",
@@ -4462,11 +4462,11 @@
     "unallocated_allotment": 68000,
     "disbursement": 0,
     "unpaid": 438950,
-    "created_at": "2026-12-04T06:41:44.288Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.877Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d66236f4-8124-4c11-9797-e5eab6b5404e",
+    "id": "781aa715-0f2f-46bb-b226-5c51b261c2f8",
     "sheet_name": "Main Registry",
     "row_order": 204,
     "fund": "1101101",
@@ -4484,11 +4484,11 @@
     "unallocated_allotment": 0,
     "disbursement": 450000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.290Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.879Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "04b7dff4-2d4a-495a-af50-6168a13005bb",
+    "id": "33de6bca-d239-40e7-83e4-f81cf4dea1ae",
     "sheet_name": "Main Registry",
     "row_order": 205,
     "fund": "1101101",
@@ -4506,11 +4506,11 @@
     "unallocated_allotment": 68000,
     "disbursement": 450000,
     "unpaid": 438950,
-    "created_at": "2026-12-04T06:41:44.292Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.881Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "8224f0c6-4f5b-4425-96c9-030333c4d94b",
+    "id": "666a00e4-b428-4285-a8a3-e09d0723b925",
     "sheet_name": "Main Registry",
     "row_order": 206,
     "fund": "1101101",
@@ -4528,11 +4528,11 @@
     "unallocated_allotment": 68000,
     "disbursement": 450000,
     "unpaid": 438950,
-    "created_at": "2026-12-04T06:41:44.294Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.883Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "c93e4e00-8b92-42da-bc66-3e437ce71e17",
+    "id": "5cc1037c-776f-49f8-970f-d8689863b859",
     "sheet_name": "Main Registry",
     "row_order": 207,
     "fund": "1101101",
@@ -4550,11 +4550,11 @@
     "unallocated_allotment": 874607.64,
     "disbursement": 7255506.22,
     "unpaid": 4297279.14,
-    "created_at": "2026-12-04T06:41:44.296Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.885Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "53aea47c-d725-4508-b971-7be481f57414",
+    "id": "58726849-1ad7-40fa-baee-0913dc20e8bd",
     "sheet_name": "Main Registry",
     "row_order": 208,
     "fund": "1101101",
@@ -4572,11 +4572,11 @@
     "unallocated_allotment": 874607.64,
     "disbursement": 7255506.22,
     "unpaid": 4297279.14,
-    "created_at": "2026-12-04T06:41:44.298Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.887Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "7a1454e0-fbae-4fa3-9c23-f00d982e7d9e",
+    "id": "a93d5f5f-d942-4801-87e7-5608b41feb44",
     "sheet_name": "Main Registry",
     "row_order": 209,
     "fund": "1101101",
@@ -4594,11 +4594,11 @@
     "unallocated_allotment": 1459540.13,
     "disbursement": 7900200,
     "unpaid": 12446461.63,
-    "created_at": "2026-12-04T06:41:44.300Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.902Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1223b2d5-4ce7-453d-8eb2-74b03ff27372",
+    "id": "ee9125bc-9da8-48c7-ba88-3114d8fdd64e",
     "sheet_name": "Main Registry",
     "row_order": 210,
     "fund": "1101101",
@@ -4616,11 +4616,11 @@
     "unallocated_allotment": 1459540.13,
     "disbursement": 7900200,
     "unpaid": 12446461.63,
-    "created_at": "2026-12-04T06:41:44.303Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.904Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "c69222ad-0b6c-4098-a330-16a8da16c312",
+    "id": "80ede201-f6eb-4fa5-b018-fc7953501906",
     "sheet_name": "Main Registry",
     "row_order": 211,
     "fund": "1101101",
@@ -4638,11 +4638,11 @@
     "unallocated_allotment": 1459540.13,
     "disbursement": 7900200,
     "unpaid": 12446461.63,
-    "created_at": "2026-12-04T06:41:44.305Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.906Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "35ad7c48-cd59-450d-b32a-7198021bd656",
+    "id": "4d601f57-a124-4846-9840-f75ac48fd12b",
     "sheet_name": "Main Registry",
     "row_order": 212,
     "fund": "1101101",
@@ -4660,11 +4660,11 @@
     "unallocated_allotment": 1459540.13,
     "disbursement": 7900200,
     "unpaid": 12446461.63,
-    "created_at": "2026-12-04T06:41:44.307Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.908Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0a06b795-dfae-4623-97d0-7d780d68fde2",
+    "id": "452da665-87f5-42b9-949b-961f3ad553a9",
     "sheet_name": "Main Registry",
     "row_order": 213,
     "fund": "1101101",
@@ -4682,11 +4682,11 @@
     "unallocated_allotment": 1459540.13,
     "disbursement": 7900200,
     "unpaid": 12446461.63,
-    "created_at": "2026-12-04T06:41:44.309Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.910Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "8191da1b-60d8-414f-83e7-9b6208477efe",
+    "id": "aef9f730-1cdd-473e-ac5c-39c897364c7b",
     "sheet_name": "Main Registry",
     "row_order": 214,
     "fund": "1102101",
@@ -4704,11 +4704,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.311Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.912Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "4e58cced-e2c9-403c-9b1d-77dd9acf1797",
+    "id": "bd70ff00-e295-45de-b948-22dee790cf61",
     "sheet_name": "Main Registry",
     "row_order": 215,
     "fund": "1102101",
@@ -4726,11 +4726,11 @@
     "unallocated_allotment": 0,
     "disbursement": 294349.49,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.313Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.914Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "aee29598-1a57-4d20-9f3a-2e682a1cecb1",
+    "id": "e382d2f9-45bf-4524-abbc-8e140a52eb18",
     "sheet_name": "Main Registry",
     "row_order": 216,
     "fund": "1102101",
@@ -4748,11 +4748,11 @@
     "unallocated_allotment": 0,
     "disbursement": 294349.49,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.315Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.916Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "08eb8a63-dfa9-4733-a101-c32c9406a525",
+    "id": "c95b2e08-3afe-4866-bf49-bf14840ac047",
     "sheet_name": "Main Registry",
     "row_order": 217,
     "fund": "1102101",
@@ -4770,11 +4770,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.317Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.918Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2ad6f774-2492-445f-bf05-4150fecac47b",
+    "id": "a8559cb2-9e16-4ca8-a981-c535b64f0b8b",
     "sheet_name": "Main Registry",
     "row_order": 218,
     "fund": "1102101",
@@ -4792,11 +4792,11 @@
     "unallocated_allotment": 0,
     "disbursement": 124640.61,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.319Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.920Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "06f8bbd2-9888-4d01-9b10-3c4f0600d01c",
+    "id": "a1474b34-0ada-471c-9605-c56f8025a998",
     "sheet_name": "Main Registry",
     "row_order": 219,
     "fund": "1102101",
@@ -4814,11 +4814,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.322Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.922Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "fa06a5c4-b4ce-4ee2-b7ab-68635c588da6",
+    "id": "89c08906-7189-4aa0-8197-acc7f1127667",
     "sheet_name": "Main Registry",
     "row_order": 220,
     "fund": "1102101",
@@ -4836,11 +4836,11 @@
     "unallocated_allotment": 0,
     "disbursement": 124640.61,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.324Z",
-    "updated_at": "2026-12-04T06:41:43.893Z"
+    "created_at": "2026-12-04T07:48:25.924Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "28973213-18d1-431e-ada6-e1b452f07b4a",
+    "id": "a5186c59-6b54-4700-837d-6660f279cc53",
     "sheet_name": "Main Registry",
     "row_order": 221,
     "fund": "1102101",
@@ -4858,11 +4858,11 @@
     "unallocated_allotment": 0,
     "disbursement": 418990.1,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.326Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.926Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "6477c61e-2b4e-42d1-ae1b-27f5e5c39295",
+    "id": "23f4d2f1-0877-42cc-9668-865fc23a8d72",
     "sheet_name": "Main Registry",
     "row_order": 222,
     "fund": "1102101",
@@ -4880,11 +4880,11 @@
     "unallocated_allotment": 0,
     "disbursement": 418990.1,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.328Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.928Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1f906414-079b-4515-ab46-91742dc2e86c",
+    "id": "2a77793c-0d68-49d5-8674-e751b1bcec7c",
     "sheet_name": "Main Registry",
     "row_order": 223,
     "fund": "1102101",
@@ -4902,11 +4902,11 @@
     "unallocated_allotment": 0,
     "disbursement": 418990.1,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.330Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.930Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "187f608b-4798-454d-899c-c83c64c42517",
+    "id": "acffef1e-7bbf-4b05-9feb-2a58ab816ad9",
     "sheet_name": "Main Registry",
     "row_order": 224,
     "fund": "1102101",
@@ -4924,11 +4924,11 @@
     "unallocated_allotment": 3728.8,
     "disbursement": 0,
     "unpaid": 47810271.2,
-    "created_at": "2026-12-04T06:41:44.332Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.932Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "27fba659-3999-4aba-8030-63f9e0b14b36",
+    "id": "f74b453f-e14e-4332-a841-cee98666fe0b",
     "sheet_name": "Main Registry",
     "row_order": 225,
     "fund": "1102101",
@@ -4946,11 +4946,11 @@
     "unallocated_allotment": 3728.8,
     "disbursement": 0,
     "unpaid": 47810271.2,
-    "created_at": "2026-12-04T06:41:44.334Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.934Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "50e4d34b-b3b1-4f43-a048-86be041c4a5c",
+    "id": "32c7e1df-b54e-4706-b182-c53d86c11da3",
     "sheet_name": "Main Registry",
     "row_order": 226,
     "fund": "1102101",
@@ -4968,11 +4968,11 @@
     "unallocated_allotment": 3728.8,
     "disbursement": 0,
     "unpaid": 47810271.2,
-    "created_at": "2026-12-04T06:41:44.336Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.936Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "06222011-f8d6-481c-af9a-89ce78c9a3bd",
+    "id": "62c85bec-da72-420a-b8ea-29b06624c916",
     "sheet_name": "Main Registry",
     "row_order": 227,
     "fund": "1102101",
@@ -4990,11 +4990,11 @@
     "unallocated_allotment": 3728.8,
     "disbursement": 0,
     "unpaid": 47810271.2,
-    "created_at": "2026-12-04T06:41:44.338Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.938Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "a791f8dc-a39b-41ba-9db6-aeedd5f3a4c9",
+    "id": "234c2eb7-7950-4678-84ca-c88f7027d5b6",
     "sheet_name": "Main Registry",
     "row_order": 228,
     "fund": "1102101",
@@ -5012,11 +5012,11 @@
     "unallocated_allotment": 0,
     "disbursement": 8586836,
     "unpaid": 95664,
-    "created_at": "2026-12-04T06:41:44.340Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.940Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "54442332-ee47-4dda-888d-e2de91d5cc65",
+    "id": "b0338418-1ac7-4389-b180-5ad40528036b",
     "sheet_name": "Main Registry",
     "row_order": 229,
     "fund": "1102101",
@@ -5034,11 +5034,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 102,
-    "created_at": "2026-12-04T06:41:44.342Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.943Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "7ccf95a2-1748-4405-a999-29755609b3ef",
+    "id": "a26a090a-6e61-475b-92c1-fb315ad03679",
     "sheet_name": "Main Registry",
     "row_order": 230,
     "fund": "1102101",
@@ -5056,11 +5056,11 @@
     "unallocated_allotment": 0,
     "disbursement": 8586836,
     "unpaid": 95766,
-    "created_at": "2026-12-04T06:41:44.344Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.945Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0f8c02c3-7f7f-4537-92ab-0af0312b9967",
+    "id": "ece3b850-6e1e-4a5c-898d-4fb14e5d15e0",
     "sheet_name": "Main Registry",
     "row_order": 231,
     "fund": "1102101",
@@ -5078,11 +5078,11 @@
     "unallocated_allotment": 0,
     "disbursement": 8586836,
     "unpaid": 95766,
-    "created_at": "2026-12-04T06:41:44.346Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.947Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "db7abb20-dff2-4cf5-aeef-431ec2a5d4ff",
+    "id": "69e59ee8-a901-49ed-9c4e-cbed69feed5c",
     "sheet_name": "Main Registry",
     "row_order": 232,
     "fund": "1102101",
@@ -5100,11 +5100,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.348Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.949Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d25ed625-c368-4c29-93ba-94c4486a65ba",
+    "id": "577cde58-88dd-4627-a99f-7b50b96d5b74",
     "sheet_name": "Main Registry",
     "row_order": 233,
     "fund": "1102101",
@@ -5122,11 +5122,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.350Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.951Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "bd2ff0ba-21ed-4112-aee5-6263030f109d",
+    "id": "90c55886-cd15-4bfd-8f6e-ea78bac2ee15",
     "sheet_name": "Main Registry",
     "row_order": 234,
     "fund": "1102101",
@@ -5144,11 +5144,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.352Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.953Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d1520087-2b94-4ae3-a840-57b15ea2b393",
+    "id": "2d6583bc-1de0-4910-a15a-b3761a9a43ed",
     "sheet_name": "Main Registry",
     "row_order": 235,
     "fund": "1102101",
@@ -5166,11 +5166,11 @@
     "unallocated_allotment": 0,
     "disbursement": 8586836,
     "unpaid": 95766,
-    "created_at": "2026-12-04T06:41:44.354Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.955Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ea467292-c014-4d3f-91c1-9f0f3e67f96d",
+    "id": "e0a7b704-98a4-4cec-b035-6ffa4ea865ab",
     "sheet_name": "Main Registry",
     "row_order": 236,
     "fund": "1102101",
@@ -5188,11 +5188,11 @@
     "unallocated_allotment": 3728.8,
     "disbursement": 8586836,
     "unpaid": 47906037.2,
-    "created_at": "2026-12-04T06:41:44.357Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.957Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "4dba2297-fa5e-4713-9993-2b6d96b0b363",
+    "id": "5b7b248a-d008-4882-8a05-04ef50de0967",
     "sheet_name": "Main Registry",
     "row_order": 237,
     "fund": "1102101",
@@ -5210,11 +5210,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.359Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.959Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0ec16b45-7a3c-45a9-aa51-24640f735184",
+    "id": "ebd94e98-da83-4588-9d3e-bb2cbb941ba6",
     "sheet_name": "Main Registry",
     "row_order": 238,
     "fund": "1102101",
@@ -5232,11 +5232,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 414532.54,
-    "created_at": "2026-12-04T06:41:44.361Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.961Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d111954b-fc30-424f-878c-49c59afb8d84",
+    "id": "b92bb389-4e1c-4fbd-99d9-2b16f34d3b78",
     "sheet_name": "Main Registry",
     "row_order": 239,
     "fund": "1102101",
@@ -5254,11 +5254,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.363Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.963Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9c83eb28-2be1-4d5e-a07a-196aa4b99f45",
+    "id": "3e01e452-7480-4e82-9900-a5b08be7a059",
     "sheet_name": "Main Registry",
     "row_order": 240,
     "fund": "1102101",
@@ -5276,11 +5276,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.365Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.965Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "b0f950a4-9b14-4bc5-9305-7544e90f446d",
+    "id": "83870fa0-f8db-4ff4-91be-a3c88e0f6bca",
     "sheet_name": "Main Registry",
     "row_order": 241,
     "fund": "1102101",
@@ -5298,11 +5298,11 @@
     "unallocated_allotment": 0,
     "disbursement": 132793,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.367Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.967Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2afd6257-11ba-47fc-9863-183192c7704e",
+    "id": "36e13aad-f835-4244-b6e9-f3790bf6a64e",
     "sheet_name": "Main Registry",
     "row_order": 242,
     "fund": "1102101",
@@ -5320,11 +5320,11 @@
     "unallocated_allotment": 0,
     "disbursement": 132793,
     "unpaid": 414532.54,
-    "created_at": "2026-12-04T06:41:44.369Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.969Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "34e684ac-557e-4115-9eda-24777842c3ea",
+    "id": "ca537d8f-5847-498d-979c-7f7f6661c989",
     "sheet_name": "Main Registry",
     "row_order": 243,
     "fund": "1102101",
@@ -5342,11 +5342,11 @@
     "unallocated_allotment": 0,
     "disbursement": 132793,
     "unpaid": 414532.54,
-    "created_at": "2026-12-04T06:41:44.371Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.971Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "97d62794-9f83-4253-91da-6703c126ab6a",
+    "id": "03a4d000-13f8-4803-ae63-ba49afef6f6e",
     "sheet_name": "Main Registry",
     "row_order": 244,
     "fund": "1102101",
@@ -5364,11 +5364,11 @@
     "unallocated_allotment": 0,
     "disbursement": 132793,
     "unpaid": 414532.54,
-    "created_at": "2026-12-04T06:41:44.373Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.973Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "42884444-6701-4adb-93dc-b89aae8d94b9",
+    "id": "a1821ad5-18ea-4e90-80e2-b97d3812fd4d",
     "sheet_name": "Main Registry",
     "row_order": 245,
     "fund": "1102101",
@@ -5386,11 +5386,11 @@
     "unallocated_allotment": 0,
     "disbursement": 132793,
     "unpaid": 414532.54,
-    "created_at": "2026-12-04T06:41:44.375Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.975Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0015d5f8-ffbd-4a84-b5cd-abecb3303f63",
+    "id": "7701fa89-4c2f-43bb-aaaf-7729ac9c6e5f",
     "sheet_name": "Main Registry",
     "row_order": 246,
     "fund": "1102101",
@@ -5408,11 +5408,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.377Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.977Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "33e7f0d4-faab-455d-ad04-5fca9ac7c069",
+    "id": "40cc1665-3afd-454d-89de-5b04a2229f74",
     "sheet_name": "Main Registry",
     "row_order": 247,
     "fund": "1102101",
@@ -5430,11 +5430,11 @@
     "unallocated_allotment": -334495,
     "disbursement": 0,
     "unpaid": 334495,
-    "created_at": "2026-12-04T06:41:44.379Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.979Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "a58b307e-d4a8-4721-b0aa-4ca6a53adbcc",
+    "id": "ff20b7b0-bcf8-4980-ac1e-4d258bfd9b81",
     "sheet_name": "Main Registry",
     "row_order": 248,
     "fund": "1102101",
@@ -5452,11 +5452,11 @@
     "unallocated_allotment": 0,
     "disbursement": 113306.9,
     "unpaid": 135210,
-    "created_at": "2026-12-04T06:41:44.381Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.981Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d276d47d-1d85-44bf-b1d1-32fda7fe2d70",
+    "id": "51de657c-b176-4754-9655-38e1305ec1fd",
     "sheet_name": "Main Registry",
     "row_order": 249,
     "fund": "1102101",
@@ -5474,11 +5474,11 @@
     "unallocated_allotment": 0,
     "disbursement": 286111,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.383Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.983Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "3f7e660b-3154-4e38-b5eb-f8041d99fda9",
+    "id": "509a4b4c-6c37-4bbe-a7ec-dff79f173fd3",
     "sheet_name": "Main Registry",
     "row_order": 250,
     "fund": "1102101",
@@ -5496,11 +5496,11 @@
     "unallocated_allotment": 334495,
     "disbursement": 0,
     "unpaid": 138000,
-    "created_at": "2026-12-04T06:41:44.385Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.985Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "b3b51943-064e-4339-a232-268138032213",
+    "id": "c1ae9f73-90a9-41a6-b5ba-771e096306d7",
     "sheet_name": "Main Registry",
     "row_order": 251,
     "fund": "1102101",
@@ -5518,11 +5518,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.388Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.987Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "b4f80d94-29bf-4035-9dc2-f8d3ce022662",
+    "id": "c374f3ef-b9ff-49da-ba8b-957ecef52bdd",
     "sheet_name": "Main Registry",
     "row_order": 252,
     "fund": "1102101",
@@ -5540,11 +5540,11 @@
     "unallocated_allotment": 0,
     "disbursement": 2532806.56,
     "unpaid": 338000.24,
-    "created_at": "2026-12-04T06:41:44.390Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.989Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "47b8b8e3-005f-4980-bef5-4219445c2faf",
+    "id": "f6c54cc0-816f-43e3-b16d-aa383d3bc9a4",
     "sheet_name": "Main Registry",
     "row_order": 253,
     "fund": "1102101",
@@ -5562,11 +5562,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 61050.66,
-    "created_at": "2026-12-04T06:41:44.392Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.991Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0d67540d-5578-4a6d-9ce4-75aa10370322",
+    "id": "25ecc943-275f-410c-bbc1-c2991df8aa34",
     "sheet_name": "Main Registry",
     "row_order": 254,
     "fund": "1102101",
@@ -5584,11 +5584,11 @@
     "unallocated_allotment": 0,
     "disbursement": 290000,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.394Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.993Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e5c33c6f-3226-4f84-b228-912e66aad437",
+    "id": "1c377567-dbe8-425f-a4ed-9e47eec4ee3a",
     "sheet_name": "Main Registry",
     "row_order": 255,
     "fund": "1102101",
@@ -5606,11 +5606,11 @@
     "unallocated_allotment": 0,
     "disbursement": 3222224.46,
     "unpaid": 1006755.9,
-    "created_at": "2026-12-04T06:41:44.396Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.995Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ec34ee20-3748-4686-a178-95e446d53ed4",
+    "id": "98852d7e-566e-488b-a442-b94e64038310",
     "sheet_name": "Main Registry",
     "row_order": 256,
     "fund": "1102101",
@@ -5628,11 +5628,11 @@
     "unallocated_allotment": 0,
     "disbursement": 41495,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.398Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.997Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1c9e4fc9-b9e2-4c54-b3cd-5bc37a9328bd",
+    "id": "40024799-ab29-4cf0-ad8a-dcb89e3b8e50",
     "sheet_name": "Main Registry",
     "row_order": 257,
     "fund": "1102101",
@@ -5650,11 +5650,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.400Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.999Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "fd7981f0-24dc-4265-98fe-76b3b8f22fa0",
+    "id": "83d495fb-ab01-450c-b1a3-0f9ab0721dd2",
     "sheet_name": "Main Registry",
     "row_order": 258,
     "fund": "1102101",
@@ -5672,11 +5672,11 @@
     "unallocated_allotment": 0,
     "disbursement": 41495,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.402Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.001Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "de817713-346b-4e3e-9548-90db2ba5b91f",
+    "id": "7d0a606f-b93a-4859-9b4a-45f62eb6e2f8",
     "sheet_name": "Main Registry",
     "row_order": 259,
     "fund": "1102101",
@@ -5694,11 +5694,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0.06,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.404Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.003Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "779f9acb-5c26-459b-93c6-4bda7c5f7490",
+    "id": "658a76ff-f3a1-4cae-b5cf-7d2bb5eb8df3",
     "sheet_name": "Main Registry",
     "row_order": 260,
     "fund": "1102101",
@@ -5716,11 +5716,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0.06,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.406Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.005Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "10d95d77-39dd-4a4c-9b7c-47071bba95d9",
+    "id": "787838e3-ba63-4f1c-98b9-5d5876bfccd1",
     "sheet_name": "Main Registry",
     "row_order": 261,
     "fund": "1102101",
@@ -5738,11 +5738,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.408Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.007Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "4ac18410-74be-4156-95d3-43a3ac4850e5",
+    "id": "4fc2d7c9-6e8d-4e96-8ce4-db164131f2fa",
     "sheet_name": "Main Registry",
     "row_order": 262,
     "fund": "1102101",
@@ -5760,11 +5760,11 @@
     "unallocated_allotment": 0,
     "disbursement": 60884.14,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.410Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.009Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e5c50a40-c2a1-4618-8ada-26344cd4fa69",
+    "id": "a8cd8d8a-17fc-41ea-8a36-4303ceee042a",
     "sheet_name": "Main Registry",
     "row_order": 263,
     "fund": "1102101",
@@ -5782,11 +5782,11 @@
     "unallocated_allotment": 0,
     "disbursement": 60884.14,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.412Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.011Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "8487a8d7-4efb-46a6-bdc2-97bde1945061",
+    "id": "843a040a-ffba-47aa-8a59-6e6a32d505e2",
     "sheet_name": "Main Registry",
     "row_order": 264,
     "fund": "1102101",
@@ -5804,11 +5804,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.415Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.014Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "a5971ef0-63c0-4380-a3a5-5455a7e8f282",
+    "id": "d750ef22-56ec-475b-9298-f62edc0dde73",
     "sheet_name": "Main Registry",
     "row_order": 265,
     "fund": "1102101",
@@ -5826,11 +5826,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 57463,
-    "created_at": "2026-12-04T06:41:44.417Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.016Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "eb541a93-f5d4-44f6-a4e6-825ed2e5aaee",
+    "id": "6a4fff36-fb3c-407f-a6f2-ab7214f5f259",
     "sheet_name": "Main Registry",
     "row_order": 266,
     "fund": "1102101",
@@ -5848,11 +5848,11 @@
     "unallocated_allotment": 0,
     "disbursement": 31423.3,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.419Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.018Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1401ee18-7e97-475d-b336-fc5b04e1f932",
+    "id": "6cb9708d-1f92-4446-85b5-0653439f7fc6",
     "sheet_name": "Main Registry",
     "row_order": 267,
     "fund": "1102101",
@@ -5870,11 +5870,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 20844.44,
-    "created_at": "2026-12-04T06:41:44.421Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.020Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "076200f2-ace2-4ab0-83ff-388af0c1c045",
+    "id": "f4754e1c-c93a-4f4d-b72b-a5953fc16cc4",
     "sheet_name": "Main Registry",
     "row_order": 268,
     "fund": "1102101",
@@ -5892,11 +5892,11 @@
     "unallocated_allotment": 0,
     "disbursement": 31423.3,
     "unpaid": 78307.44,
-    "created_at": "2026-12-04T06:41:44.423Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.022Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "daf34311-12e5-4d0f-ab4f-fa5c801fcfd7",
+    "id": "4217c928-dcd6-452a-94ac-e27923e46c89",
     "sheet_name": "Main Registry",
     "row_order": 269,
     "fund": "1102101",
@@ -5914,11 +5914,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 500000,
-    "created_at": "2026-12-04T06:41:44.425Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.024Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9af906f3-7716-417f-bb07-11fee102ba47",
+    "id": "851e4f51-dfc0-4dea-b998-a488ba4fb8bf",
     "sheet_name": "Main Registry",
     "row_order": 270,
     "fund": "1102101",
@@ -5936,11 +5936,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.427Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.026Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "4d52d59f-1dbf-44b1-ba11-aa8121437056",
+    "id": "7943f29f-48d1-40a8-824b-c8acdc1d7ec4",
     "sheet_name": "Main Registry",
     "row_order": 271,
     "fund": "1102101",
@@ -5958,11 +5958,11 @@
     "unallocated_allotment": 0,
     "disbursement": 68955.05,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.429Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.028Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "c4d1c67c-2424-4e75-98da-c02b884f3ff4",
+    "id": "d4d26927-8540-4423-be76-919d677434d6",
     "sheet_name": "Main Registry",
     "row_order": 272,
     "fund": "1102101",
@@ -5980,11 +5980,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.431Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.030Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2b10c7dd-fca6-4fc8-bd67-8d8072931f94",
+    "id": "816ea6ba-4d60-43af-9686-d65be9caa863",
     "sheet_name": "Main Registry",
     "row_order": 273,
     "fund": "1102101",
@@ -6002,11 +6002,11 @@
     "unallocated_allotment": 0,
     "disbursement": 68955.05,
     "unpaid": 500000,
-    "created_at": "2026-12-04T06:41:44.433Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.032Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "cafa3255-1631-4af4-b208-d00356663eab",
+    "id": "7a0d2f68-9631-4ded-9c71-882eb868f779",
     "sheet_name": "Main Registry",
     "row_order": 274,
     "fund": "1102101",
@@ -6024,11 +6024,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.435Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.034Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1be734e9-cbc5-4432-9bc5-ad77aac5a906",
+    "id": "918ec7f2-ddc5-4341-a078-bde78ecd9e2e",
     "sheet_name": "Main Registry",
     "row_order": 275,
     "fund": "1102101",
@@ -6046,11 +6046,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 77721,
-    "created_at": "2026-12-04T06:41:44.437Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.036Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2217c314-072a-4b7e-954c-9d30841edf03",
+    "id": "b3bcd3bc-2a02-4e08-9f43-f421932818ba",
     "sheet_name": "Main Registry",
     "row_order": 276,
     "fund": "1102101",
@@ -6068,11 +6068,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.439Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.038Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0c764529-2fde-4f60-b1ca-324d9ce06c1f",
+    "id": "022a1b5c-f30a-4c29-9711-c5bece3aa702",
     "sheet_name": "Main Registry",
     "row_order": 277,
     "fund": "1102101",
@@ -6090,11 +6090,11 @@
     "unallocated_allotment": 0,
     "disbursement": 125777.04,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.441Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.040Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ff4ae2cc-e38d-4d1a-953c-025daf4ebd48",
+    "id": "08cd3c85-4086-4fe2-9002-86295442ee08",
     "sheet_name": "Main Registry",
     "row_order": 278,
     "fund": "1102101",
@@ -6112,11 +6112,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 4216,
-    "created_at": "2026-12-04T06:41:44.443Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.042Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e856ab2d-088f-4d9b-b219-022e677487d5",
+    "id": "b3c60657-cec1-461d-8b70-17d567c460bd",
     "sheet_name": "Main Registry",
     "row_order": 279,
     "fund": "1102101",
@@ -6134,11 +6134,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.445Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.044Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "e9a385f7-1188-46d4-a378-9f59505208c1",
+    "id": "af9be0ce-c737-463a-9a9e-2192b64c45a7",
     "sheet_name": "Main Registry",
     "row_order": 280,
     "fund": "1102101",
@@ -6156,11 +6156,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.447Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.046Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "a498afc4-9676-434d-85bf-5a24a1b1c5f6",
+    "id": "c8c444fd-02d0-4dfd-a138-81d48af381ae",
     "sheet_name": "Main Registry",
     "row_order": 281,
     "fund": "1102101",
@@ -6178,11 +6178,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.449Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.048Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0d10b713-ee38-4ad0-83be-f103ed3e9bf3",
+    "id": "1038698e-dcf2-4f8a-bd6f-a9788baae92f",
     "sheet_name": "Main Registry",
     "row_order": 282,
     "fund": "1102101",
@@ -6200,11 +6200,11 @@
     "unallocated_allotment": 0,
     "disbursement": 125777.04,
     "unpaid": 81937,
-    "created_at": "2026-12-04T06:41:44.452Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.050Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "cb242b32-dcc0-4220-abf9-0da3b5772993",
+    "id": "3212731a-9374-47fb-86f3-3fd6556c0d00",
     "sheet_name": "Main Registry",
     "row_order": 283,
     "fund": "1102101",
@@ -6222,11 +6222,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 84200,
-    "created_at": "2026-12-04T06:41:44.454Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.052Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "8e8e9802-54b4-4627-a93f-d1309c7bba3a",
+    "id": "d71f0928-2421-4a60-91ff-f5152feee260",
     "sheet_name": "Main Registry",
     "row_order": 284,
     "fund": "1102101",
@@ -6244,11 +6244,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 84200,
-    "created_at": "2026-12-04T06:41:44.456Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.054Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "3c9a982e-1bb3-4621-8a98-1973fd704406",
+    "id": "bbe4aea9-5065-4a36-ba86-9927841b0d6b",
     "sheet_name": "Main Registry",
     "row_order": 285,
     "fund": "1102101",
@@ -6266,11 +6266,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.458Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.056Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9416eaaa-b80b-4cb2-8af3-b20b8955a580",
+    "id": "ba8e957e-7d34-4842-8c69-af91f9b44083",
     "sheet_name": "Main Registry",
     "row_order": 286,
     "fund": "1102101",
@@ -6288,11 +6288,11 @@
     "unallocated_allotment": 0,
     "disbursement": 59360.39,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.460Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.058Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "bf8f0448-6f77-4331-a789-4fdfdd1d68d0",
+    "id": "bd59146c-d83e-4d22-b7ee-5a54e71acf00",
     "sheet_name": "Main Registry",
     "row_order": 287,
     "fund": "1102101",
@@ -6310,11 +6310,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.462Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.060Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "010ab087-5783-46e4-bd3a-823b74a29e78",
+    "id": "44d4a7bf-c262-4e9f-beca-caace870b2f1",
     "sheet_name": "Main Registry",
     "row_order": 288,
     "fund": "1102101",
@@ -6332,11 +6332,11 @@
     "unallocated_allotment": 0,
     "disbursement": 59360.39,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.464Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.062Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1d63b384-27a3-49bd-b20f-c4345fd31443",
+    "id": "18255f80-3bf2-4d4f-8464-75132a2b0ece",
     "sheet_name": "Main Registry",
     "row_order": 289,
     "fund": "1102101",
@@ -6354,11 +6354,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.466Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.064Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1a0bfb01-3e55-45e0-b358-c75865038f93",
+    "id": "683b184f-bfe0-4c78-8d8f-5d5be1b88b6d",
     "sheet_name": "Main Registry",
     "row_order": 290,
     "fund": "1102101",
@@ -6376,11 +6376,11 @@
     "unallocated_allotment": 0,
     "disbursement": 116847.75,
     "unpaid": 21080.82,
-    "created_at": "2026-12-04T06:41:44.468Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.066Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d1e78e26-9d98-426b-8c67-697de9f7edb1",
+    "id": "b678a4f9-d152-4345-8ed1-308f7309ed17",
     "sheet_name": "Main Registry",
     "row_order": 291,
     "fund": "1102101",
@@ -6398,11 +6398,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.470Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.068Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "67e59141-5317-4831-a639-8c40eb4248a8",
+    "id": "1a36dba8-b160-4442-96c3-568402a33f4a",
     "sheet_name": "Main Registry",
     "row_order": 292,
     "fund": "1102101",
@@ -6420,11 +6420,11 @@
     "unallocated_allotment": 0,
     "disbursement": 116847.75,
     "unpaid": 21080.82,
-    "created_at": "2026-12-04T06:41:44.472Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.070Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "42366ffb-06cf-4697-b272-920191b7a3e3",
+    "id": "a7f74e71-ae62-49d7-93c2-c840cedb3ce8",
     "sheet_name": "Main Registry",
     "row_order": 293,
     "fund": "1102101",
@@ -6442,11 +6442,11 @@
     "unallocated_allotment": 0,
     "disbursement": 3726967.19,
     "unpaid": 1772281.16,
-    "created_at": "2026-12-04T06:41:44.474Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.072Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "284902f8-5c4a-4540-9bbf-fe0562c4073d",
+    "id": "1ffd7cf5-c243-4617-8b94-7972dcf9b82d",
     "sheet_name": "Main Registry",
     "row_order": 294,
     "fund": "1102101",
@@ -6464,11 +6464,11 @@
     "unallocated_allotment": 0,
     "disbursement": 3726967.19,
     "unpaid": 1772281.16,
-    "created_at": "2026-12-04T06:41:44.476Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.074Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0a371c18-11df-4f79-b18b-295e4628eb4f",
+    "id": "9dd2925c-0a06-445f-a1ae-403c126031c1",
     "sheet_name": "Main Registry",
     "row_order": 295,
     "fund": "1102101",
@@ -6486,11 +6486,11 @@
     "unallocated_allotment": 0,
     "disbursement": 3726967.19,
     "unpaid": 1772281.16,
-    "created_at": "2026-12-04T06:41:44.478Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.076Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "fce26f9a-c1b9-4b09-8a16-e111f7d5adad",
+    "id": "6b60428c-dc0d-4c7c-a602-0f41511ecf3b",
     "sheet_name": "Main Registry",
     "row_order": 296,
     "fund": "1102101",
@@ -6508,11 +6508,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.480Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.078Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "90a7f99c-abf0-4fd9-a5b6-b0fde6ed34a2",
+    "id": "f960daaf-a3e4-4d45-9536-dfff8a8e6573",
     "sheet_name": "Main Registry",
     "row_order": 297,
     "fund": "1102101",
@@ -6530,11 +6530,11 @@
     "unallocated_allotment": -1000,
     "disbursement": 0,
     "unpaid": 1000,
-    "created_at": "2026-12-04T06:41:44.483Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.080Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "71371557-f586-4b28-b556-4eea3b540fad",
+    "id": "d2781b80-58cc-47b5-9540-01782a9510cc",
     "sheet_name": "Main Registry",
     "row_order": 298,
     "fund": "1102101",
@@ -6552,11 +6552,11 @@
     "unallocated_allotment": 78212,
     "disbursement": 0,
     "unpaid": 272160,
-    "created_at": "2026-12-04T06:41:44.485Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.082Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2fb15d8a-6a1c-45fa-acac-a0e0db67697f",
+    "id": "a9fad675-9ce8-4f4c-aa8e-740fa6ccc2bc",
     "sheet_name": "Main Registry",
     "row_order": 299,
     "fund": "1102101",
@@ -6574,11 +6574,11 @@
     "unallocated_allotment": -64941.06,
     "disbursement": 10000,
     "unpaid": 68741.06,
-    "created_at": "2026-12-04T06:41:44.487Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.084Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "eaa3946e-0d0a-42b0-8002-209777067d31",
+    "id": "2256c0b7-83c9-4caa-9bb4-bf3640eb164e",
     "sheet_name": "Main Registry",
     "row_order": 300,
     "fund": "1102101",
@@ -6596,11 +6596,11 @@
     "unallocated_allotment": 2200,
     "disbursement": 0,
     "unpaid": 78800,
-    "created_at": "2026-12-04T06:41:44.489Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.086Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "d6256ced-f933-4322-9157-8fb59125fd68",
+    "id": "9a64fc9f-fcd3-450b-a73c-e15c6b9a7c3b",
     "sheet_name": "Main Registry",
     "row_order": 301,
     "fund": "1102101",
@@ -6618,11 +6618,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.491Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.088Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "4a9c55e0-419e-467e-90cb-6429a8aee164",
+    "id": "c3bd851e-2664-4fe3-90a3-feca990a0344",
     "sheet_name": "Main Registry",
     "row_order": 302,
     "fund": "1102101",
@@ -6640,11 +6640,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.493Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.090Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2243aa74-f5c5-4642-b02e-d2d7e4bdf8c0",
+    "id": "e2f7ed9b-49e7-4566-ac00-0fe967fb7689",
     "sheet_name": "Main Registry",
     "row_order": 303,
     "fund": "1102101",
@@ -6662,11 +6662,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 429360.18,
-    "created_at": "2026-12-04T06:41:44.495Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.092Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "291648e4-e6be-479b-afae-ac83fbc1c70f",
+    "id": "043507ec-4ab1-4fdd-8632-7af4323b8832",
     "sheet_name": "Main Registry",
     "row_order": 304,
     "fund": "1102101",
@@ -6684,11 +6684,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.497Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.095Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "6861217e-a3c9-48ea-ba8d-a0844e280e94",
+    "id": "e0d8630a-ab27-48ca-9171-964c044f4f83",
     "sheet_name": "Main Registry",
     "row_order": 305,
     "fund": "1102101",
@@ -6706,11 +6706,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.499Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.097Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2536830c-b424-440c-be81-d8f44dafdd20",
+    "id": "502fd994-af71-4a5c-80ca-efda0cc9da38",
     "sheet_name": "Main Registry",
     "row_order": 306,
     "fund": "1102101",
@@ -6728,11 +6728,11 @@
     "unallocated_allotment": -78212,
     "disbursement": 10260,
     "unpaid": 67952,
-    "created_at": "2026-12-04T06:41:44.501Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.099Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "ca71b78a-c1e0-4233-863b-5ef0c7531b7c",
+    "id": "1cba6fc4-dab8-4acb-adf6-3247ea67cf4a",
     "sheet_name": "Main Registry",
     "row_order": 307,
     "fund": "1102101",
@@ -6750,11 +6750,11 @@
     "unallocated_allotment": 0,
     "disbursement": 0,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.503Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.101Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "579636a7-937d-495b-b721-0929f4321dfc",
+    "id": "bf5733b8-dc74-4ae2-8028-6f3e8a4a2446",
     "sheet_name": "Main Registry",
     "row_order": 308,
     "fund": "1102101",
@@ -6772,11 +6772,11 @@
     "unallocated_allotment": -63741.06,
     "disbursement": 20260,
     "unpaid": 918013.24,
-    "created_at": "2026-12-04T06:41:44.505Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.103Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2b213c31-2468-4280-8ac0-49cc64f47653",
+    "id": "0e40ea12-a3f6-4e8f-861a-dd40814ed5c5",
     "sheet_name": "Main Registry",
     "row_order": 309,
     "fund": "1102101",
@@ -6794,11 +6794,11 @@
     "unallocated_allotment": -63741.06,
     "disbursement": 20260,
     "unpaid": 918013.24,
-    "created_at": "2026-12-04T06:41:44.507Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.105Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "0fd4479f-05b8-46e7-83b8-dedb0f01aa07",
+    "id": "1e295960-0923-4eed-94c5-b895a85f5b8d",
     "sheet_name": "Main Registry",
     "row_order": 310,
     "fund": "1102101",
@@ -6816,11 +6816,11 @@
     "unallocated_allotment": -63741.06,
     "disbursement": 20260,
     "unpaid": 918013.24,
-    "created_at": "2026-12-04T06:41:44.509Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.107Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "1f28ca26-faf7-4ab6-beb8-074aedd712f7",
+    "id": "1cfb8cf7-68ed-42fc-95be-ce43a1657129",
     "sheet_name": "Main Registry",
     "row_order": 311,
     "fund": "1102101",
@@ -6838,11 +6838,11 @@
     "unallocated_allotment": -63741.06,
     "disbursement": 20260,
     "unpaid": 918013.24,
-    "created_at": "2026-12-04T06:41:44.512Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.109Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "5bbe5a21-0b99-4c6d-ba9f-6aac55f53b1e",
+    "id": "5015555c-de53-49f3-834e-80050d6f4a19",
     "sheet_name": "Main Registry",
     "row_order": 312,
     "fund": "1102101",
@@ -6860,11 +6860,11 @@
     "unallocated_allotment": 0,
     "disbursement": 373320,
     "unpaid": 3038018.85,
-    "created_at": "2026-12-04T06:41:44.514Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.111Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "c98d7408-7397-48d8-ad9e-21567f6ae8ec",
+    "id": "6a4e0403-62f9-4602-8327-5367096e320c",
     "sheet_name": "Main Registry",
     "row_order": 313,
     "fund": "1102101",
@@ -6882,11 +6882,11 @@
     "unallocated_allotment": 0,
     "disbursement": 373320,
     "unpaid": 3038018.85,
-    "created_at": "2026-12-04T06:41:44.516Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.113Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "3986fb77-fb55-4d36-960b-52fd0168c88d",
+    "id": "8a1af6ca-d2a8-4ad9-a3a1-237a40ba9f42",
     "sheet_name": "Main Registry",
     "row_order": 314,
     "fund": "1102101",
@@ -6904,11 +6904,11 @@
     "unallocated_allotment": 0,
     "disbursement": 373320,
     "unpaid": 3038018.85,
-    "created_at": "2026-12-04T06:41:44.518Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.115Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "473e493e-5da3-482f-ade6-320c75d5fb2b",
+    "id": "49a9736f-38ef-4fba-9e14-8462cda452f5",
     "sheet_name": "Main Registry",
     "row_order": 315,
     "fund": "1102101",
@@ -6926,11 +6926,11 @@
     "unallocated_allotment": 0,
     "disbursement": 373320,
     "unpaid": 3038018.85,
-    "created_at": "2026-12-04T06:41:44.520Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.117Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "c1cabc5f-1a51-4e9c-9043-24a0aa484906",
+    "id": "ea6c1021-1ed4-443e-90d2-07f3a08a1eda",
     "sheet_name": "Main Registry",
     "row_order": 316,
     "fund": "1102101",
@@ -6948,11 +6948,11 @@
     "unallocated_allotment": 0,
     "disbursement": 373320,
     "unpaid": 3038018.85,
-    "created_at": "2026-12-04T06:41:44.522Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.119Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "74ada9e2-d0d5-48d7-9915-6674e4caf322",
+    "id": "26676acb-7594-4021-b994-ea35a4fda4c8",
     "sheet_name": "Main Registry",
     "row_order": 317,
     "fund": "01105422C",
@@ -6970,11 +6970,11 @@
     "unallocated_allotment": 63.75,
     "disbursement": 1003600,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.524Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.121Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "86932e57-b354-464a-8200-9ef69c746e01",
+    "id": "ea47d9a2-b722-4ec6-a509-2c164153b305",
     "sheet_name": "Main Registry",
     "row_order": 318,
     "fund": "01105422C",
@@ -6992,11 +6992,11 @@
     "unallocated_allotment": 63.75,
     "disbursement": 1003600,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.526Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.123Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "9c22fa7d-d230-4aba-9100-992e6a1850fd",
+    "id": "21839e85-0355-43dc-b396-724a84c9139c",
     "sheet_name": "Main Registry",
     "row_order": 319,
     "fund": "01105422C",
@@ -7014,11 +7014,11 @@
     "unallocated_allotment": 63.75,
     "disbursement": 1003600,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.528Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.125Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "f819cf7d-d81d-4704-a516-da623d090635",
+    "id": "6cf40d4d-6db7-4ae0-ad67-c04fe4dc29a9",
     "sheet_name": "Main Registry",
     "row_order": 320,
     "fund": "01105422C",
@@ -7036,11 +7036,11 @@
     "unallocated_allotment": 63.75,
     "disbursement": 1003600,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.530Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.127Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "2a932ba3-7224-4632-97ab-7d32661e3f89",
+    "id": "4b389617-8e74-46c2-a136-2ef93cc8b06a",
     "sheet_name": "Main Registry",
     "row_order": 321,
     "fund": "01105422C",
@@ -7058,11 +7058,11 @@
     "unallocated_allotment": 63.75,
     "disbursement": 1003600,
     "unpaid": 0,
-    "created_at": "2026-12-04T06:41:44.532Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:26.129Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   },
   {
-    "id": "4019b4c2-45b5-4db8-8489-01bb2e0ef0d3",
+    "id": "c9ff154d-610b-4af2-b182-2255ff7a6c4a",
     "sheet_name": "Main Registry",
     "row_order": 322,
     "fund": "Grand Total",
@@ -7080,7 +7080,7 @@
     "unallocated_allotment": 5614584.34,
     "disbursement": 324615563.52000004,
     "unpaid": 378762273.20000005,
-    "created_at": "2026-12-04T06:41:43.892Z",
-    "updated_at": "2026-12-04T06:41:43.894Z"
+    "created_at": "2026-12-04T07:48:25.489Z",
+    "updated_at": "2026-12-04T07:48:25.490Z"
   }
 ]

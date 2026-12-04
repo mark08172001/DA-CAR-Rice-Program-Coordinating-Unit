@@ -5996,12 +5996,12 @@ select.form-control {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-  color: #15803d;
+  background: linear-gradient(135deg, #e9f0e8 0%, #c5d6c3 100%);
+  color: #17392b;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(22, 101, 52, 0.12);
+  box-shadow: 0 2px 6px rgba(23, 57, 43, 0.12);
 }
 
 .executive-title-row {
@@ -6022,7 +6022,7 @@ select.form-control {
 .executive-year-badge {
   font-size: 10.5px;
   font-weight: 800;
-  background: #15803d;
+  background: #17392b;
   color: #ffffff;
   padding: 2px 8px;
   border-radius: 8px;
@@ -6207,8 +6207,8 @@ select.form-control {
   border-radius: 50%;
 }
 
-.legend-circle.green { background: #22c55e; }
-.legend-circle.amber { background: #f59e0b; }
+.legend-circle.green { background: #17392b; }
+.legend-circle.amber { background: #d4a937; }
 
 .executive-data-table {
   width: 100%;
@@ -6324,14 +6324,14 @@ select.form-control {
 }
 
 .executive-tfoot-row {
-  background: #ecfdf5;
-  border-top: 2px solid #86efac;
+  background: #f4f7f4;
+  border-top: 2px solid #c5d6c3;
 }
 
 .total-badge-chip {
-  background: #15803d;
+  background: #17392b;
   color: #ffffff;
-  border: 1px solid #166534;
+  border: 1px solid #102b21;
   padding: 3px 8px;
   border-radius: 8px;
   font-size: 11px;

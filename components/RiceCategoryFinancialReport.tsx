@@ -1374,7 +1374,7 @@ export default function RiceCategoryFinancialReport({
                               <td className="table-num" style={{ textAlign: 'right', fontWeight: 600, color: '#0f172a' }}>
                                 {formatMoney(m.allocation)}
                               </td>
-                              <td className="table-num" style={{ textAlign: 'right', fontWeight: 600, color: '#166534' }}>
+                              <td className="table-num" style={{ textAlign: 'right', fontWeight: 600, color: '#17392b' }}>
                                 {formatMoney(m.obligation)}
                               </td>
                               <td style={{ textAlign: 'center', padding: '12px 10px' }}>
@@ -1419,15 +1419,15 @@ export default function RiceCategoryFinancialReport({
                               <span className="total-badge-chip">
                                 TOTAL
                               </span>
-                              <strong className="program-full-title" style={{ color: '#064e3b', fontWeight: 800 }}>
+                              <strong className="program-full-title" style={{ color: '#102b21', fontWeight: 800 }}>
                                 TOTAL BANNER RICE PROGRAM
                               </strong>
                             </div>
                           </td>
-                          <td className="table-num" style={{ textAlign: 'right', color: '#064e3b', fontWeight: 800 }}>
+                          <td className="table-num" style={{ textAlign: 'right', color: '#102b21', fontWeight: 800 }}>
                             {formatMoney(mfoOverviewData.grandTotal.allocation)}
                           </td>
-                          <td className="table-num" style={{ textAlign: 'right', color: '#166534', fontWeight: 800 }}>
+                          <td className="table-num" style={{ textAlign: 'right', color: '#17392b', fontWeight: 800 }}>
                             {formatMoney(mfoOverviewData.grandTotal.obligation)}
                           </td>
                           <td style={{ textAlign: 'center', padding: '14px 10px' }}>
@@ -1459,7 +1459,7 @@ export default function RiceCategoryFinancialReport({
                               {mfoOverviewData.grandTotal.disbursementRate.toFixed(2)}%
                             </span>
                           </td>
-                          <td className="table-num" style={{ textAlign: 'right', color: '#064e3b', fontWeight: 700 }}>
+                          <td className="table-num" style={{ textAlign: 'right', color: '#102b21', fontWeight: 700 }}>
                             {formatMoney(mfoOverviewData.grandTotal.unobligated)}
                           </td>
                           <td style={{ textAlign: 'center', padding: '12px 14px' }} />
@@ -1487,7 +1487,7 @@ export default function RiceCategoryFinancialReport({
                     type="button"
                     onClick={handleCloseOverview}
                     className="button button-primary"
-                    style={{ fontSize: 12.5, padding: '7px 20px', background: '#15803d', borderColor: '#166534', color: '#ffffff', borderRadius: 10 }}
+                    style={{ fontSize: 12.5, padding: '7px 20px', background: '#17392b', borderColor: '#102b21', color: '#ffffff', borderRadius: 10 }}
                   >
                     Close Overview
                   </button>
