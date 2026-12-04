@@ -727,27 +727,6 @@ export default function RiceCategoryFinancialReport({
               <span>Financial Overview</span>
             </button>
 
-            {/* Live Google Spreadsheet Real-Time Indicator & Action */}
-            <div className="report-header-sync-pill">
-              <span className={`sync-status-dot ${isLiveSyncing ? 'syncing' : 'active'}`} />
-              <Globe size={13} style={{ color: '#15803d' }} />
-              <span className="sync-status-text">
-                Live
-              </span>
-              {onSyncLiveSheet && (
-                <button
-                  type="button"
-                  onClick={onSyncLiveSheet}
-                  disabled={isLiveSyncing}
-                  className="category-sync-now-btn"
-                  title="Pull latest live figures directly from Google Sheets"
-                  aria-label="Sync live data"
-                >
-                  <RefreshCw size={12} className={isLiveSyncing ? 'spin' : ''} />
-                </button>
-              )}
-            </div>
-
             <div className="fund-selector-wrapper">
               <label className="fund-selector-label">Fund Source:</label>
               <select

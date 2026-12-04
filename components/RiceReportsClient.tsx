@@ -29,7 +29,7 @@ export default function RiceReportsClient({ initialRows, initialCategory }: Prop
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [gSheetUrl, setGSheetUrl] = useState(DEFAULT_GSHEET_URL);
   const [isGSheetModalOpen, setIsGSheetModalOpen] = useState(false);
-  const [autoSyncInterval, setAutoSyncInterval] = useState<number>(30);
+  const [autoSyncInterval, setAutoSyncInterval] = useState<number>(15);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
 

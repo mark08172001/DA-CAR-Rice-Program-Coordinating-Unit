@@ -1,8 +1,8 @@
 {
   "success": true,
-  "count": 48,
+  "count": 49,
   "sourceUrl": "https://docs.google.com/spreadsheets/d/1prg2YjXMCUnTtod4F0rVgPL9Ij136F4jBv8t7fHUyI4/edit?gid=0#gid=0",
-  "fetchedAt": "2026-12-04T06:08:44.574Z",
+  "fetchedAt": "2026-12-04T06:11:47.179Z",
   "objectCodes": [
     "Agricultural and Forestry Equipment",
     "Agricultural and Marine Supplies Exp.",
@@ -962,8 +962,31 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2008",
-      "rowIndex": 2009,
+      "id": "em-active-1987",
+      "rowIndex": 1988,
+      "utilization": "Continuing",
+      "source": "01 GAA",
+      "sourceFund": "GAA",
+      "inputtedDate": "46357",
+      "dueDate": "46387",
+      "fund": "1102101",
+      "type": "PR",
+      "prNo": "2026-1590",
+      "earmarkNo": "EM-26-12-0010",
+      "requestedBy": "AFD-GSO",
+      "particular": "REIMBURSEMENT SUPPLY OF REPAIR AND MAINTENANCE OF DA RFO CAR VARIOUS GOVERNMENT VEHICLES",
+      "pap": "310104100001000 RD RICE",
+      "rc": "05-001-03-00014-12-08 RRP-RD",
+      "objectCode": "50213060-01",
+      "description": "RM - Motor Vehicle",
+      "allotmentClass": "MOOE",
+      "amount": 4032,
+      "status": "ACTIVE",
+      "remarks": ""
+    },
+    {
+      "id": "em-active-2011",
+      "rowIndex": 2012,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -985,8 +1008,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2009",
-      "rowIndex": 2010,
+      "id": "em-active-2012",
+      "rowIndex": 2013,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1008,8 +1031,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2010",
-      "rowIndex": 2011,
+      "id": "em-active-2013",
+      "rowIndex": 2014,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1031,8 +1054,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2011",
-      "rowIndex": 2012,
+      "id": "em-active-2014",
+      "rowIndex": 2015,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1054,8 +1077,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2012",
-      "rowIndex": 2013,
+      "id": "em-active-2015",
+      "rowIndex": 2016,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1077,8 +1100,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2013",
-      "rowIndex": 2014,
+      "id": "em-active-2016",
+      "rowIndex": 2017,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1100,8 +1123,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2028",
-      "rowIndex": 2029,
+      "id": "em-active-2031",
+      "rowIndex": 2032,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",

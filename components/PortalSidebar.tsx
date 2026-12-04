@@ -244,12 +244,13 @@ export default function PortalSidebar({
           icon: Sun,
           isSubItem: true,
         },
-        {
-          label: 'Delivery Sites',
-          href: '/rice/physical/deliveries',
-          icon: Truck,
-          isSubItem: true,
-        },
+        // Hidden for now
+        // {
+        //   label: 'Delivery Sites',
+        //   href: '/rice/physical/deliveries',
+        //   icon: Truck,
+        //   isSubItem: true,
+        // },
         {
           label: 'Summary of Supplies',
           href: '/rice/physical/summary-of-supplies',
