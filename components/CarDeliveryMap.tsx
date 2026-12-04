@@ -12,6 +12,7 @@ import {
 } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import carBoundaryData from '@/data/car_boundary.json';
+import provinceBoundaryData from '@/data/car_province_boundaries.json';
 
 export interface MappedDeliverySite {
   key: string;
@@ -34,6 +35,7 @@ interface CarDeliveryMapProps {
 
 // Exact OpenStreetMap Cordillera Administrative Region (CAR) administrative boundary polygon
 const CAR_BOUNDARY_COORDS: [number, number][] = carBoundaryData as [number, number][];
+const PROVINCE_BOUNDARIES = provinceBoundaryData as unknown as Record<string, [number, number][]>;
 
 const CAR_PROVINCES = new Set([
   'Abra',
@@ -73,9 +75,13 @@ export default React.memo(function CarDeliveryMap({
   const mapInstanceRef = useRef<LeafletMap | null>(null);
   const markersRef = useRef<Map<string, Marker>>(new Map());
   const layersRef = useRef<(Marker | CircleMarker)[]>([]);
+  const boundaryLayerRef = useRef<Polygon | null>(null);
+  const sitesRef = useRef<MappedDeliverySite[]>(sites);
+  sitesRef.current = sites;
   const onSelectSiteRef = useRef(onSelectSite);
   onSelectSiteRef.current = onSelectSite;
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [highlightedProvince, setHighlightedProvince] = useState<string | null>(null);
 
   useEffect(() => {
     const handleFsChange = () => {
@@ -126,6 +132,7 @@ export default React.memo(function CarDeliveryMap({
       zoom: 8,
       zoomControl: true,
       preferCanvas: true,
+      attributionControl: false,
     });
 
     new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -133,24 +140,49 @@ export default React.memo(function CarDeliveryMap({
       maxZoom: 18,
     }).addTo(map);
 
-    // Highlight exact Cordillera Administrative Region (CAR) boundary
-    new Polygon(CAR_BOUNDARY_COORDS, {
-      color: '#14532d',
-      weight: 2.5,
-      dashArray: '6, 4',
-      fillColor: '#16a34a',
-      fillOpacity: 0.08,
-    }).addTo(map);
-
     mapInstanceRef.current = map;
 
     return () => {
+      boundaryLayerRef.current?.remove();
+      boundaryLayerRef.current = null;
       map.remove();
       mapInstanceRef.current = null;
       markersRef.current.clear();
       layersRef.current = [];
     };
   }, []);
+
+  // Shift highlighted border to a specific province when clicked in the legend
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    if (boundaryLayerRef.current) {
+      boundaryLayerRef.current.remove();
+      boundaryLayerRef.current = null;
+    }
+
+    if (highlightedProvince && PROVINCE_BOUNDARIES[highlightedProvince]) {
+      const color = PROVINCE_COLORS[highlightedProvince] || '#17392b';
+      const poly = new Polygon(PROVINCE_BOUNDARIES[highlightedProvince], {
+        color,
+        weight: 3,
+        fillColor: color,
+        fillOpacity: 0.16,
+      }).addTo(map);
+      boundaryLayerRef.current = poly;
+      map.fitBounds(poly.getBounds(), { padding: [36, 36], maxZoom: 11, animate: true });
+    } else {
+      const poly = new Polygon(CAR_BOUNDARY_COORDS, {
+        color: '#17392b',
+        weight: 2.5,
+        dashArray: '6, 4',
+        fillColor: '#2c6848',
+        fillOpacity: 0.08,
+      }).addTo(map);
+      boundaryLayerRef.current = poly;
+    }
+  }, [highlightedProvince]);
 
   // Render & update delivery site markers whenever filtered sites change
   useEffect(() => {
@@ -254,22 +286,23 @@ export default React.memo(function CarDeliveryMap({
     });
   }, [sites]);
 
-  // Pan & open popup when a site is selected from the sidebar/table
+  // Pan & open popup ONLY when selectedSiteKey actually changes (not on background sites refresh)
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map || !selectedSiteKey) return;
 
-    const targetSite = sites.find((s) => s.key === selectedSiteKey);
+    const targetSite = sitesRef.current.find((s) => s.key === selectedSiteKey);
     const marker = markersRef.current.get(selectedSiteKey);
     if (targetSite && marker) {
       map.flyTo([targetSite.lat, targetSite.lng], 11, { duration: 0.35 });
       marker.openPopup();
     }
-  }, [selectedSiteKey, sites]);
+  }, [selectedSiteKey]);
 
   const handleResetView = () => {
     const map = mapInstanceRef.current;
     if (!map) return;
+    setHighlightedProvince(null);
     onSelectSiteRef.current(null);
     map.flyTo([17.32, 121.02], 8, { duration: 0.35 });
   };
@@ -308,6 +341,10 @@ export default React.memo(function CarDeliveryMap({
       `}</style>
       <div ref={mapContainerRef} id="map" className="car-map-el" />
       <div
+        onClick={(e) => e.stopPropagation()}
+        onDoubleClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
+        onWheel={(e) => e.stopPropagation()}
         style={{
           position: 'absolute',
           top: 12,
@@ -322,7 +359,7 @@ export default React.memo(function CarDeliveryMap({
           type="button"
           onClick={handleResetView}
           style={{
-            background: '#166534',
+            background: '#17392b',
             color: '#ffffff',
             border: 'none',
             borderRadius: 6,
@@ -357,6 +394,135 @@ export default React.memo(function CarDeliveryMap({
           {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
           <span>{isFullscreen ? 'Exit' : 'Full Screen'}</span>
         </button>
+      </div>
+
+      {/* Province Color Legend */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        onDoubleClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
+        onWheel={(e) => e.stopPropagation()}
+        style={{
+          position: 'absolute',
+          bottom: 12,
+          right: 12,
+          zIndex: 400,
+          background: 'rgba(255, 255, 255, 0.94)',
+          backdropFilter: 'blur(4px)',
+          border: '1px solid #c5d6c3',
+          borderRadius: 8,
+          padding: '8px 11px',
+          boxShadow: '0 2px 8px rgba(15, 23, 42, 0.12)',
+          pointerEvents: 'auto',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+            marginBottom: 6,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 10,
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
+              color: '#17392b',
+            }}
+          >
+            Provinces
+          </span>
+          {highlightedProvince && (
+            <button
+              type="button"
+              onClick={() => {
+                setHighlightedProvince(null);
+                mapInstanceRef.current?.flyTo([17.32, 121.02], 8, { duration: 0.35 });
+              }}
+              style={{
+                border: 'none',
+                background: 'transparent',
+                padding: 0,
+                fontSize: 10,
+                fontWeight: 700,
+                color: '#7a5c12',
+                cursor: 'pointer',
+                textDecoration: 'underline',
+              }}
+            >
+              Show CAR
+            </button>
+          )}
+        </div>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2,
+          }}
+        >
+          {Object.entries(PROVINCE_COLORS).map(([province, color]) => {
+            const isSelected = highlightedProvince === province;
+            const isDimmed = Boolean(highlightedProvince && !isSelected);
+            return (
+              <button
+                key={province}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectSiteRef.current(null);
+                  mapInstanceRef.current?.closePopup();
+                  if (isSelected) {
+                    setHighlightedProvince(null);
+                    mapInstanceRef.current?.flyTo([17.32, 121.02], 8, { duration: 0.35 });
+                  } else {
+                    setHighlightedProvince(province);
+                  }
+                }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '3px 6px',
+                  borderRadius: 5,
+                  border: isSelected ? `1px solid ${color}` : '1px solid transparent',
+                  background: isSelected ? '#e9f0e8' : 'transparent',
+                  fontSize: 11,
+                  fontWeight: isSelected ? 700 : 600,
+                  color: '#1e293b',
+                  whiteSpace: 'nowrap',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  opacity: isDimmed ? 0.55 : 1,
+                  transition: 'all 0.15s ease',
+                }}
+                title={
+                  isSelected
+                    ? `Click to restore full CAR border`
+                    : `Click to highlight ${province} border`
+                }
+              >
+                <span
+                  style={{
+                    width: 9,
+                    height: 9,
+                    borderRadius: '50%',
+                    background: color,
+                    border: '1.5px solid #ffffff',
+                    boxShadow: '0 0 0 1px rgba(15, 23, 42, 0.2)',
+                    flexShrink: 0,
+                    display: 'inline-block',
+                  }}
+                />
+                <span>{province}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
