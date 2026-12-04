@@ -19,7 +19,7 @@ import {
 } from '@/utils/fetchContinuingDisbursements';
 import { createClient } from '@/utils/supabase/client';
 
-export type DisbursementView = 'current' | 'continuing' | 'unpaid-prior-years';
+export type DisbursementView = 'all' | 'current' | 'continuing' | 'unpaid-prior-years';
 
 export type DisbursementStatusCategory =
   | 'all'
@@ -116,6 +116,17 @@ export default function DisbursementClient({
   currentUserEmail,
   allotmentData,
 }: DisbursementClientProps) {
+  const [continuingData, setContinuingData] = useState<FetchDisbursementResult | undefined>(
+    initialContinuingData
+  );
+  const [currentData, setCurrentData] = useState<FetchDisbursementResult | undefined>(
+    initialCurrentData
+  );
+  const [unpaidPriorYearsData, setUnpaidPriorYearsData] = useState<FetchDisbursementResult | undefined>(
+    initialUnpaidPriorYearsData
+  );
+  const [liveAllotmentData, setLiveAllotmentData] = useState(allotmentData);
+
   const [selectedView, setSelectedView] = useState<DisbursementView>('current');
   const [papFilter, setPapFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<Exclude<DisbursementStatusCategory, 'all'>[]>([]);
@@ -143,11 +154,62 @@ export default function DisbursementClient({
     return RICE_PROGRAM_PAP_CODES;
   }, [selectedView]);
 
+  // Poll live disbursement & allotment data every 15 seconds
+  useEffect(() => {
+    let cancelled = false;
+
+    const pollDisbursements = async () => {
+      try {
+        const res = await fetch(`/api/rice/disbursements?_t=${Date.now()}`, {
+          cache: 'no-store',
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (cancelled || !json?.success) return;
+
+        if (json.continuing) setContinuingData(json.continuing);
+        if (json.current) setCurrentData(json.current);
+        if (json.unpaid) setUnpaidPriorYearsData(json.unpaid);
+        if (json.allotmentData) setLiveAllotmentData(json.allotmentData);
+      } catch {
+        // Keep existing data and retry on next 15s tick
+      }
+    };
+
+    const interval = setInterval(pollDisbursements, 15000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, []);
+
   // Select active records & totals based on the dropdown
   const activeData = useMemo(() => {
+    if (selectedView === 'all') {
+      const curr = currentData || {
+        records: [],
+        totals: { totalObligation: 0, grossAmount: 0, unpaidObligation: 0, count: 0 },
+        fetchedAt: '',
+      };
+      const cont = continuingData || {
+        records: [],
+        totals: { totalObligation: 0, grossAmount: 0, unpaidObligation: 0, count: 0 },
+        fetchedAt: '',
+      };
+      return {
+        records: [...curr.records, ...cont.records],
+        totals: {
+          totalObligation: curr.totals.totalObligation + cont.totals.totalObligation,
+          grossAmount: curr.totals.grossAmount + cont.totals.grossAmount,
+          unpaidObligation: curr.totals.unpaidObligation + cont.totals.unpaidObligation,
+          count: curr.totals.count + cont.totals.count,
+        },
+        fetchedAt: curr.fetchedAt || cont.fetchedAt,
+      };
+    }
     if (selectedView === 'current') {
       return (
-        initialCurrentData || {
+        currentData || {
           records: [],
           totals: { totalObligation: 0, grossAmount: 0, unpaidObligation: 0, count: 0 },
           fetchedAt: '',
@@ -156,7 +218,7 @@ export default function DisbursementClient({
     }
     if (selectedView === 'continuing') {
       return (
-        initialContinuingData || {
+        continuingData || {
           records: [],
           totals: { totalObligation: 0, grossAmount: 0, unpaidObligation: 0, count: 0 },
           fetchedAt: '',
@@ -165,7 +227,7 @@ export default function DisbursementClient({
     }
     if (selectedView === 'unpaid-prior-years') {
       return (
-        initialUnpaidPriorYearsData || {
+        unpaidPriorYearsData || {
           records: [],
           totals: { totalObligation: 0, grossAmount: 0, unpaidObligation: 0, count: 0 },
           fetchedAt: '',
@@ -177,7 +239,7 @@ export default function DisbursementClient({
       totals: { totalObligation: 0, grossAmount: 0, unpaidObligation: 0, count: 0 },
       fetchedAt: '',
     };
-  }, [selectedView, initialCurrentData, initialContinuingData, initialUnpaidPriorYearsData]);
+  }, [selectedView, currentData, continuingData, unpaidPriorYearsData]);
 
   const records = activeData.records;
   const totals = activeData.totals;
@@ -487,8 +549,8 @@ export default function DisbursementClient({
   };
 
   const activeAllotment = useMemo(() => {
-    if (!allotmentData) return 0;
-    const { categories = [], totalBannerRice } = allotmentData;
+    if (!liveAllotmentData) return 0;
+    const { categories = [], totalBannerRice } = liveAllotmentData;
 
     if (papFilter !== 'all') {
       const pUpper = papFilter.toUpperCase();
@@ -502,6 +564,9 @@ export default function DisbursementClient({
           (c.id === 'ins' && pUpper.includes('INS'))
       );
       if (matched) {
+        if (selectedView === 'all') {
+          return matched.totalAlloc || (matched.allocation || 0) + (matched.continuingAlloc || 0);
+        }
         if (selectedView === 'continuing') return matched.continuingAlloc || 0;
         if (selectedView === 'unpaid-prior-years') return matched.totalAlloc || 0;
         return matched.allocation || 0;
@@ -509,20 +574,25 @@ export default function DisbursementClient({
     }
 
     if (totalBannerRice) {
+      if (selectedView === 'all') {
+        return totalBannerRice.totalAlloc || (totalBannerRice.allocation || 0) + (totalBannerRice.continuingAlloc || 0);
+      }
       if (selectedView === 'continuing') return totalBannerRice.continuingAlloc || 0;
       if (selectedView === 'unpaid-prior-years') return totalBannerRice.totalAlloc || 0;
       return totalBannerRice.allocation || 0;
     }
 
     return 0;
-  }, [allotmentData, papFilter, selectedView]);
+  }, [liveAllotmentData, papFilter, selectedView]);
 
   const viewTitle =
-    selectedView === 'current'
-      ? 'Current Disbursements'
-      : selectedView === 'continuing'
-        ? 'Continuing Disbursements'
-        : 'Unpaid Prior Years Disbursements';
+    selectedView === 'all'
+      ? 'All Disbursements'
+      : selectedView === 'current'
+        ? 'Current Disbursements'
+        : selectedView === 'continuing'
+          ? 'Continuing Disbursements'
+          : 'Unpaid Prior Years Disbursements';
 
   return (
     <div className="disbursement-page-wrapper" style={{ width: '100%', maxWidth: 1480, margin: '0 auto', padding: '16px 20px 48px' }}>
@@ -594,9 +664,12 @@ export default function DisbursementClient({
                 minWidth: 130,
               }}
             >
-              <option value="current">Current ({initialCurrentData?.records?.length || 0})</option>
-              <option value="continuing">Continuing ({initialContinuingData?.records?.length || 0})</option>
-              <option value="unpaid-prior-years">Unpaid Prior Years ({initialUnpaidPriorYearsData?.records?.length || 0})</option>
+              <option value="all">
+                All ({(currentData?.records?.length || 0) + (continuingData?.records?.length || 0)})
+              </option>
+              <option value="current">Current ({currentData?.records?.length || 0})</option>
+              <option value="continuing">Continuing ({continuingData?.records?.length || 0})</option>
+              <option value="unpaid-prior-years">Unpaid Prior Years ({unpaidPriorYearsData?.records?.length || 0})</option>
             </select>
           </div>
 
@@ -778,7 +851,7 @@ export default function DisbursementClient({
             }}
           >
             <div style={{ fontSize: 12, fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Total Obligation ({selectedView === 'current' ? 'Current' : selectedView === 'continuing' ? 'Continuing' : 'Unpaid Prior Years'})
+              Total Obligation ({selectedView === 'all' ? 'All' : selectedView === 'current' ? 'Current' : selectedView === 'continuing' ? 'Continuing' : 'Unpaid Prior Years'})
             </div>
             <div style={{ fontSize: 22, fontWeight: 700, color: '#102b21', marginTop: 4 }}>
               {formatCurrency(displayTotals.totalObligation)}

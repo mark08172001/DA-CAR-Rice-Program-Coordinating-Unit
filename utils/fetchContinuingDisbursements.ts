@@ -76,38 +76,53 @@ function formatMoney(num: number): string {
   });
 }
 
-function splitCSVRow(str: string): string[] {
-  const res: string[] = [];
+function parseCSV(csvText: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
   let current = '';
   let inQuotes = false;
-  for (let i = 0; i < str.length; i++) {
-    const char = str[i];
-    if (char === '"') {
-      if (inQuotes && str[i + 1] === '"') {
+
+  for (let i = 0; i < csvText.length; i++) {
+    const ch = csvText[i];
+    const next = csvText[i + 1];
+    if (ch === '"') {
+      if (inQuotes && next === '"') {
         current += '"';
         i++;
       } else {
         inQuotes = !inQuotes;
       }
-    } else if (char === ',' && !inQuotes) {
-      res.push(current.trim());
+    } else if (ch === ',' && !inQuotes) {
+      row.push(current.trim());
+      current = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && next === '\n') i++;
+      row.push(current.trim());
+      if (row.some((c) => c !== '')) rows.push(row);
+      row = [];
       current = '';
     } else {
-      current += char;
+      current += ch;
     }
   }
-  res.push(current.trim());
-  return res;
+  if (current !== '' || row.length > 0) {
+    row.push(current.trim());
+    if (row.some((c) => c !== '')) rows.push(row);
+  }
+  return rows;
 }
 
 async function fetchAndParseMasterDisbursements(): Promise<MasterDisbursementGroup> {
   const nowIso = new Date().toISOString();
   try {
-    const res = await fetch(MASTER_DISBURSEMENT_CSV_URL, {
+    const cacheBusterUrl = `${MASTER_DISBURSEMENT_CSV_URL}&_cb=${Date.now()}`;
+    const res = await fetch(cacheBusterUrl, {
       cache: 'no-store',
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) DA-CAR-Portal/2.0',
         Accept: 'text/csv, text/plain, */*',
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        Pragma: 'no-cache',
       },
     });
 
@@ -116,16 +131,16 @@ async function fetchAndParseMasterDisbursements(): Promise<MasterDisbursementGro
     }
 
     const csvText = await res.text();
-    const lines = csvText.split(/\r?\n/);
+    const rows = parseCSV(csvText);
 
-    if (lines.length < 2) {
+    if (rows.length < 2) {
       throw new Error('Google Sheet returned empty or invalid CSV');
     }
 
     let headerIndex = -1;
-    for (let i = 0; i < Math.min(lines.length, 10); i++) {
-      const u = lines[i].toUpperCase();
-      if (u.includes('PAYEE') && (u.includes('OBLIGATION') || u.includes('DISBURSEMENT'))) {
+    for (let i = 0; i < Math.min(rows.length, 10); i++) {
+      const joined = rows[i].join(' ').toUpperCase();
+      if (joined.includes('PAYEE') && (joined.includes('OBLIGATION') || joined.includes('DISBURSEMENT'))) {
         headerIndex = i;
         break;
       }
@@ -135,7 +150,7 @@ async function fetchAndParseMasterDisbursements(): Promise<MasterDisbursementGro
       headerIndex = 0;
     }
 
-    const headers = splitCSVRow(lines[headerIndex]);
+    const headers = rows[headerIndex];
     const payeeIdx = headers.findIndex((h) => h.toUpperCase() === 'PAYEE');
     const particIdx = headers.findIndex((h) => h.toUpperCase() === 'PARTICULAR');
     const refIdx = headers.findIndex((h) => h.toUpperCase() === 'REF');
@@ -168,18 +183,18 @@ async function fetchAndParseMasterDisbursements(): Promise<MasterDisbursementGro
     let unpDisb = 0;
     let unpUnpaid = 0;
 
-    for (let i = headerIndex + 1; i < lines.length; i++) {
-      const line = lines[i];
-      if (!line.trim()) continue;
-
-      const cols = splitCSVRow(line);
+    for (let i = headerIndex + 1; i < rows.length; i++) {
+      const cols = rows[i];
       const payee = cols[payeeIdx] || '';
 
-      // Skip blank rows or total headers
+      // Skip blank rows or summary total rows (avoid false positives on payees like "GRAND ZION" or "TERENCE R. GRANDE")
+      const payeeUpper = payee.trim().toUpperCase();
       if (
-        !payee ||
-        payee.toUpperCase().includes('TOTAL') ||
-        payee.toUpperCase().includes('GRAND')
+        !payeeUpper ||
+        payeeUpper === 'TOTAL' ||
+        payeeUpper === 'GRAND TOTAL' ||
+        payeeUpper.startsWith('TOTAL ') ||
+        payeeUpper.startsWith('GRAND TOTAL')
       ) {
         continue;
       }
@@ -304,8 +319,8 @@ async function fetchAndParseMasterDisbursements(): Promise<MasterDisbursementGro
   }
 }
 
-// In-memory + disk cache for sub-millisecond retrieval with SWR revalidation
-const DISBURSEMENT_CACHE_TTL_MS = 60 * 1000; // 60 seconds TTL
+// In-memory + disk cache with 15s freshness and safe fallback on error
+const DISBURSEMENT_CACHE_TTL_MS = 15 * 1000; // 15 seconds TTL
 
 interface CachedMasterGroup {
   data: MasterDisbursementGroup;
@@ -355,35 +370,12 @@ async function getMasterDisbursementsCached(forceRefresh = false): Promise<Maste
   const cached = gDisb.__daMasterDisbCache;
   const now = Date.now();
 
-  // 1. Fresh cache: return instantly (< 1ms)
+  // 1. Fresh cache (< 15s): return instantly
   if (!forceRefresh && cached && now - cached.timestamp < DISBURSEMENT_CACHE_TTL_MS) {
     return cached.data;
   }
 
-  // 2. Stale cache: return immediately and revalidate in background
-  if (!forceRefresh && cached) {
-    if (!gDisb.__daMasterDisbInflight) {
-      gDisb.__daMasterDisbInflight = fetchAndParseMasterDisbursements()
-        .then((fresh) => {
-          if (!fresh.current.error && fresh.current.records.length > 0) {
-            const entry = { data: fresh, timestamp: Date.now() };
-            gDisb.__daMasterDisbCache = entry;
-            saveDiskDisbCache(entry);
-          }
-          return fresh;
-        })
-        .catch((err) => {
-          console.warn('[Disbursement] Background refresh failed:', err);
-          return cached.data;
-        })
-        .finally(() => {
-          gDisb.__daMasterDisbInflight = null;
-        });
-    }
-    return cached.data;
-  }
-
-  // 3. Cold start: coalesce concurrent inflight requests
+  // 2. Coalesce concurrent inflight requests and fetch live data
   if (gDisb.__daMasterDisbInflight) {
     return gDisb.__daMasterDisbInflight;
   }
@@ -394,8 +386,14 @@ async function getMasterDisbursementsCached(forceRefresh = false): Promise<Maste
         const entry = { data: fresh, timestamp: Date.now() };
         gDisb.__daMasterDisbCache = entry;
         saveDiskDisbCache(entry);
+        return fresh;
       }
-      return fresh;
+      return cached ? cached.data : fresh;
+    })
+    .catch((err) => {
+      console.warn('[Disbursement] Live refresh failed, falling back to cache:', err);
+      if (cached) return cached.data;
+      throw err;
     })
     .finally(() => {
       gDisb.__daMasterDisbInflight = null;
