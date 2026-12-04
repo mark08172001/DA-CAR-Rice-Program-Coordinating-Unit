@@ -7449,8 +7449,8 @@ select.form-control {
   padding: 8px 12px;
   min-height: 38px;
   border-radius: 8px;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(212, 169, 55, 0.14);
+  border: 1px solid rgba(234, 179, 8, 0.42);
   color: #ffffff;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -7462,10 +7462,10 @@ select.form-control {
 }
 
 .sidebar-generate-report-btn:hover:not(:disabled) {
-  background: rgba(16, 185, 129, 0.22);
-  border-color: rgba(52, 211, 153, 0.6);
+  background: rgba(212, 169, 55, 0.24);
+  border-color: rgba(234, 179, 8, 0.7);
   transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 3px 8px rgba(212, 169, 55, 0.22);
 }
 
 .sidebar-generate-report-btn:active:not(:disabled) {
@@ -7486,7 +7486,7 @@ select.form-control {
 .sidebar-generate-report-title {
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #f0fdf4;
+  color: #fefce8;
 }
 
 .portal-sidebar.minimized .sidebar-generate-report-btn {

@@ -140,14 +140,14 @@ function PillarBudgetCard({
 
   const pillarTheme = {
     ALLOTMENT_OBLIGATION: {
-      primaryColor: '#1c2821',
-      lightBg: '#f6faf7',
-      borderColor: '#d7e4d8',
-      headerBorder: '#005a2b',
-      badgeBg: '#eaf4ec',
-      badgeText: '#005a2b',
-      ringBase: '#005a2b',
-      ringFill: '#f9b217',
+      primaryColor: '#102b21',
+      lightBg: '#f4f7f4',
+      borderColor: '#c5d6c3',
+      headerBorder: '#17392b',
+      badgeBg: '#e9f0e8',
+      badgeText: '#17392b',
+      ringBase: '#17392b',
+      ringFill: '#d4a937',
       badgeLabel: 'Allotment vs Obligation',
     },
     ALLOTMENT: {
@@ -173,14 +173,14 @@ function PillarBudgetCard({
       badgeLabel: 'Committed Funds Utilization',
     },
     UNOBLIGATED: {
-      primaryColor: '#1d4ed8',
-      lightBg: '#f8faff',
-      borderColor: '#d5e2f7',
-      headerBorder: '#2563eb',
-      badgeBg: '#e0edff',
-      badgeText: '#1e40af',
-      ringBase: '#e3edfc',
-      ringFill: '#2563eb',
+      primaryColor: '#7f1d1d',
+      lightBg: '#fdf6f6',
+      borderColor: '#e8c5c5',
+      headerBorder: '#7f1d1d',
+      badgeBg: '#fae8e8',
+      badgeText: '#7f1d1d',
+      ringBase: '#f3d8d8',
+      ringFill: '#991b1b',
       badgeLabel: 'Remaining Balance',
     },
   }[pillar];
@@ -348,7 +348,7 @@ function PillarBudgetCard({
             {scope === 'CURRENT' ? (
               <>
                 <span>
-                  Current Allotment: <strong style={{ color: '#005a2b' }}>{formatShortMoney(totalAllocCurrent)}</strong>
+                  Current Allotment: <strong style={{ color: '#17392b' }}>{formatShortMoney(totalAllocCurrent)}</strong>
                 </span>
                 <span style={{ color: '#cbd5e1' }}>•</span>
                 <span>
@@ -358,7 +358,7 @@ function PillarBudgetCard({
             ) : scope === 'CONTINUING' ? (
               <>
                 <span>
-                  Continuing Allotment: <strong style={{ color: '#005a2b' }}>{formatShortMoney(totalAllocContinuing)}</strong>
+                  Continuing Allotment: <strong style={{ color: '#17392b' }}>{formatShortMoney(totalAllocContinuing)}</strong>
                 </span>
                 <span style={{ color: '#cbd5e1' }}>•</span>
                 <span>
@@ -368,7 +368,7 @@ function PillarBudgetCard({
             ) : (
               <>
                 <span>
-                  Total Allotment: <strong style={{ color: '#005a2b' }}>{formatShortMoney(totalAllocAll)}</strong>
+                  Total Allotment: <strong style={{ color: '#17392b' }}>{formatShortMoney(totalAllocAll)}</strong>
                 </span>
                 <span style={{ color: '#cbd5e1' }}>•</span>
                 <span>
@@ -376,7 +376,7 @@ function PillarBudgetCard({
                 </span>
                 <span style={{ color: '#cbd5e1' }}>•</span>
                 <span>
-                  Unobligated: <strong style={{ color: '#1d4ed8' }}>{formatShortMoney(totalUnobligAll)}</strong>
+                  Unobligated: <strong style={{ color: '#7f1d1d' }}>{formatShortMoney(totalUnobligAll)}</strong>
                 </span>
               </>
             )}
@@ -386,7 +386,7 @@ function PillarBudgetCard({
         {pillar === 'ALLOTMENT' && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', fontWeight: 600 }}>
             <span>
-              Current: <strong style={{ color: '#136c38' }}>{formatShortMoney(totalAllocCurrent)}</strong>
+              Current: <strong style={{ color: '#17392b' }}>{formatShortMoney(totalAllocCurrent)}</strong>
             </span>
             <span style={{ color: '#cbd5e1' }}>•</span>
             <span>
@@ -402,7 +402,7 @@ function PillarBudgetCard({
         {pillar === 'OBLIGATION' && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', fontWeight: 600 }}>
             <span>
-              Current: <strong style={{ color: '#136c38' }}>{formatShortMoney(totalObligCurrent)}</strong> ({overallRateCurrent.toFixed(1)}%)
+              Current: <strong style={{ color: '#17392b' }}>{formatShortMoney(totalObligCurrent)}</strong> ({overallRateCurrent.toFixed(1)}%)
             </span>
             <span style={{ color: '#cbd5e1' }}>•</span>
             <span>
@@ -418,7 +418,7 @@ function PillarBudgetCard({
         {pillar === 'UNOBLIGATED' && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', fontWeight: 600 }}>
             <span>
-              Current Balance: <strong style={{ color: '#1d4ed8' }}>{formatShortMoney(totalUnobligCurrent)}</strong>
+              Current Balance: <strong style={{ color: '#7f1d1d' }}>{formatShortMoney(totalUnobligCurrent)}</strong>
             </span>
             <span style={{ color: '#cbd5e1' }}>•</span>
             <span>
@@ -675,12 +675,12 @@ function PillarBudgetCard({
                           lineHeight: 1.35,
                         }}
                       >
-                        <span style={{ fontWeight: 700, color: '#005a2b', whiteSpace: 'nowrap' }}>Allotment:</span>
+                        <span style={{ fontWeight: 700, color: '#17392b', whiteSpace: 'nowrap' }}>Allotment:</span>
                         <span
                           style={{
                             fontVariantNumeric: 'tabular-nums',
                             fontWeight: 800,
-                            color: '#005a2b',
+                            color: '#17392b',
                             textAlign: 'right',
                             letterSpacing: '-0.2px',
                             whiteSpace: 'nowrap',
@@ -729,12 +729,12 @@ function PillarBudgetCard({
                           lineHeight: 1.35,
                         }}
                       >
-                        <span style={{ fontWeight: 700, color: '#005a2b', whiteSpace: 'nowrap' }}>Allotment:</span>
+                        <span style={{ fontWeight: 700, color: '#17392b', whiteSpace: 'nowrap' }}>Allotment:</span>
                         <span
                           style={{
                             fontVariantNumeric: 'tabular-nums',
                             fontWeight: 800,
-                            color: '#005a2b',
+                            color: '#17392b',
                             textAlign: 'right',
                             letterSpacing: '-0.2px',
                             whiteSpace: 'nowrap',
@@ -783,12 +783,12 @@ function PillarBudgetCard({
                           lineHeight: 1.35,
                         }}
                       >
-                        <span style={{ fontWeight: 700, color: '#005a2b', whiteSpace: 'nowrap' }}>Allotment:</span>
+                        <span style={{ fontWeight: 700, color: '#17392b', whiteSpace: 'nowrap' }}>Allotment:</span>
                         <span
                           style={{
                             fontVariantNumeric: 'tabular-nums',
                             fontWeight: 800,
-                            color: '#005a2b',
+                            color: '#17392b',
                             textAlign: 'right',
                             letterSpacing: '-0.2px',
                             whiteSpace: 'nowrap',
@@ -845,7 +845,7 @@ function PillarBudgetCard({
                           style={{
                             fontVariantNumeric: 'tabular-nums',
                             fontWeight: 700,
-                            color: '#1d4ed8',
+                            color: '#7f1d1d',
                             whiteSpace: 'nowrap',
                             textAlign: 'right',
                             letterSpacing: '-0.3px',
@@ -879,7 +879,7 @@ function PillarBudgetCard({
                           style={{
                             fontVariantNumeric: 'tabular-nums',
                             fontWeight: 700,
-                            color: pillar === 'UNOBLIGATED' ? '#1e40af' : '#136c38',
+                            color: pillar === 'UNOBLIGATED' ? '#7f1d1d' : '#17392b',
                             whiteSpace: 'nowrap',
                             textAlign: 'right',
                             letterSpacing: '-0.3px',
@@ -980,7 +980,7 @@ function PillarBudgetCard({
                           style={{
                             fontVariantNumeric: 'tabular-nums',
                             fontWeight: 700,
-                            color: pillar === 'UNOBLIGATED' ? '#1d4ed8' : '#0f172a',
+                            color: pillar === 'UNOBLIGATED' ? '#7f1d1d' : '#0f172a',
                             whiteSpace: 'nowrap',
                             textAlign: 'right',
                             letterSpacing: '-0.3px',
@@ -1907,13 +1907,13 @@ export default function ObligationBudgetClient({
                 gap: 8,
                 padding: '6px 18px',
                 borderRadius: 99,
-                border: '1px solid #bfdbfe',
-                background: showUnobligated ? '#eff6ff' : '#ffffff',
-                color: '#1d4ed8',
+                border: '1px solid #e8c5c5',
+                background: showUnobligated ? '#fae8e8' : '#ffffff',
+                color: '#7f1d1d',
                 fontSize: 12,
                 fontWeight: 700,
                 cursor: 'pointer',
-                boxShadow: '0 1px 4px rgba(30, 64, 175, 0.08)',
+                boxShadow: '0 1px 4px rgba(127, 29, 29, 0.08)',
                 transition: 'background-color 0.2s ease, box-shadow 0.2s ease',
               }}
               title={showUnobligated ? 'Hide Unobligated Balances' : 'Show Unobligated Balances'}

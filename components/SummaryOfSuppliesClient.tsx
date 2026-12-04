@@ -1130,37 +1130,39 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
         <div
           className="sos-filter-bar-inner"
           style={{
-            padding: '16px 20px',
+            padding: '12px 16px',
             borderBottom: '1px solid #e2e8f0',
             display: 'flex',
-            flexWrap: 'wrap',
+            flexWrap: 'nowrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 12,
-            background: '#f8fafc',
+            gap: 10,
+            overflowX: 'auto',
+            background: '#f8faf8',
           }}
         >
           {/* Left: Clean View Switcher */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
             <button
               type="button"
               onClick={() => setTableView('deliveries')}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 6,
-                padding: '7px 14px',
-                fontSize: 12.5,
+                gap: 5,
+                padding: '6px 11px',
+                fontSize: 12,
                 fontWeight: 700,
-                borderRadius: 8,
+                borderRadius: 7,
                 border: '1px solid',
-                borderColor: tableView === 'deliveries' ? '#166534' : '#cbd5e1',
-                background: tableView === 'deliveries' ? '#166534' : '#ffffff',
+                borderColor: tableView === 'deliveries' ? '#17392b' : '#cbd5e1',
+                background: tableView === 'deliveries' ? '#17392b' : '#ffffff',
                 color: tableView === 'deliveries' ? '#ffffff' : '#334155',
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
               }}
             >
-              <Truck size={14} />
+              <Truck size={13} />
               Delivery Sites ({filteredDeliveries.length})
             </button>
             <button
@@ -1169,31 +1171,32 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 6,
-                padding: '7px 14px',
-                fontSize: 12.5,
+                gap: 5,
+                padding: '6px 11px',
+                fontSize: 12,
                 fontWeight: 700,
-                borderRadius: 8,
+                borderRadius: 7,
                 border: '1px solid',
-                borderColor: tableView === 'contracts' ? '#166534' : '#cbd5e1',
-                background: tableView === 'contracts' ? '#166534' : '#ffffff',
+                borderColor: tableView === 'contracts' ? '#17392b' : '#cbd5e1',
+                background: tableView === 'contracts' ? '#17392b' : '#ffffff',
                 color: tableView === 'contracts' ? '#ffffff' : '#334155',
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
               }}
             >
-              <FileText size={14} />
+              <FileText size={13} />
               Procurement Contracts ({filteredContracts.length})
             </button>
           </div>
 
-          {/* Right: Compact Filters */}
-          <div className="sos-filter-group" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+          {/* Right: Compact Single-Line Filters */}
+          <div className="sos-filter-group" style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', gap: 6, flexShrink: 0 }}>
             <div style={{ position: 'relative' }}>
               <Search
-                size={14}
+                size={13}
                 style={{
                   position: 'absolute',
-                  left: 10,
+                  left: 9,
                   top: '50%',
                   transform: 'translateY(-50%)',
                   color: '#94a3b8',
@@ -1209,14 +1212,14 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 }}
                 placeholder="Search product, supplier, site..."
                 style={{
-                  padding: '6px 10px 6px 30px',
-                  fontSize: 12,
+                  padding: '6px 8px 6px 28px',
+                  fontSize: 11.5,
                   borderRadius: 6,
                   border: '1px solid #cbd5e1',
                   background: '#ffffff',
                   color: '#0f172a',
                   outline: 'none',
-                  width: 200,
+                  width: 165,
                 }}
               />
             </div>
@@ -1228,14 +1231,15 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 setPage(1);
               }}
               style={{
-                padding: '6px 10px',
-                fontSize: 12,
+                padding: '6px 8px',
+                fontSize: 11.5,
                 fontWeight: 600,
                 borderRadius: 6,
-                border: selectedProvince !== 'All Provinces' ? '1px solid #166534' : '1px solid #cbd5e1',
-                background: selectedProvince !== 'All Provinces' ? '#f0fdf4' : '#ffffff',
-                color: selectedProvince !== 'All Provinces' ? '#166534' : '#0f172a',
+                border: selectedProvince !== 'All Provinces' ? '1px solid #17392b' : '1px solid #cbd5e1',
+                background: selectedProvince !== 'All Provinces' ? '#e9f0e8' : '#ffffff',
+                color: selectedProvince !== 'All Provinces' ? '#17392b' : '#0f172a',
                 cursor: 'pointer',
+                maxWidth: 130,
               }}
             >
               <option value="All Provinces">All Provinces</option>
@@ -1253,14 +1257,15 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 setPage(1);
               }}
               style={{
-                padding: '6px 10px',
-                fontSize: 12,
+                padding: '6px 8px',
+                fontSize: 11.5,
                 fontWeight: 600,
                 borderRadius: 6,
-                border: selectedCategory !== 'All Categories' ? '1px solid #166534' : '1px solid #cbd5e1',
-                background: selectedCategory !== 'All Categories' ? '#f0fdf4' : '#ffffff',
-                color: selectedCategory !== 'All Categories' ? '#166534' : '#0f172a',
+                border: selectedCategory !== 'All Categories' ? '1px solid #17392b' : '1px solid #cbd5e1',
+                background: selectedCategory !== 'All Categories' ? '#e9f0e8' : '#ffffff',
+                color: selectedCategory !== 'All Categories' ? '#17392b' : '#0f172a',
                 cursor: 'pointer',
+                maxWidth: 135,
               }}
             >
               <option value="All Categories">All Categories</option>
@@ -1278,14 +1283,15 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 setPage(1);
               }}
               style={{
-                padding: '6px 10px',
-                fontSize: 12,
+                padding: '6px 8px',
+                fontSize: 11.5,
                 fontWeight: 600,
                 borderRadius: 6,
-                border: selectedFundSource !== 'All Fund Sources' ? '1px solid #166534' : '1px solid #cbd5e1',
-                background: selectedFundSource !== 'All Fund Sources' ? '#f0fdf4' : '#ffffff',
-                color: selectedFundSource !== 'All Fund Sources' ? '#166534' : '#0f172a',
+                border: selectedFundSource !== 'All Fund Sources' ? '1px solid #17392b' : '1px solid #cbd5e1',
+                background: selectedFundSource !== 'All Fund Sources' ? '#e9f0e8' : '#ffffff',
+                color: selectedFundSource !== 'All Fund Sources' ? '#17392b' : '#0f172a',
                 cursor: 'pointer',
+                maxWidth: 145,
               }}
             >
               <option value="All Fund Sources">All Fund Sources</option>
@@ -1303,14 +1309,15 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
                 setPage(1);
               }}
               style={{
-                padding: '6px 10px',
-                fontSize: 12,
+                padding: '6px 8px',
+                fontSize: 11.5,
                 fontWeight: 600,
                 borderRadius: 6,
-                border: selectedSeason !== 'All Seasons' ? '1px solid #166534' : '1px solid #cbd5e1',
-                background: selectedSeason !== 'All Seasons' ? '#f0fdf4' : '#ffffff',
-                color: selectedSeason !== 'All Seasons' ? '#166534' : '#0f172a',
+                border: selectedSeason !== 'All Seasons' ? '1px solid #17392b' : '1px solid #cbd5e1',
+                background: selectedSeason !== 'All Seasons' ? '#e9f0e8' : '#ffffff',
+                color: selectedSeason !== 'All Seasons' ? '#17392b' : '#0f172a',
                 cursor: 'pointer',
+                maxWidth: 130,
               }}
             >
               <option value="All Seasons">All Seasons</option>

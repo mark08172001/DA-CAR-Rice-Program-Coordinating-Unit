@@ -65,15 +65,15 @@ function ProvinceTitleCell({
             alignItems: 'center',
             gap: 5,
             fontSize: 10.5,
-            fontWeight: 600,
-            color: '#059669',
-            background: '#ecfdf5',
-            border: '1px solid #a7f3d0',
-            padding: '2px 7px',
+            fontWeight: 700,
+            color: '#17392b',
+            background: '#e9f0e8',
+            border: '1px solid #c5d6c3',
+            padding: '2px 8px',
             borderRadius: 999,
           }}
         >
-          <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#059669' }} />
+          <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#205039' }} />
           On Track
         </span>
       ) : rate > 0 ? (
@@ -83,15 +83,15 @@ function ProvinceTitleCell({
             alignItems: 'center',
             gap: 5,
             fontSize: 10.5,
-            fontWeight: 600,
-            color: '#2563eb',
-            background: '#eff6ff',
-            border: '1px solid #bfdbfe',
-            padding: '2px 7px',
+            fontWeight: 700,
+            color: '#7a5c12',
+            background: '#f8f0d9',
+            border: '1px solid #e6cf8b',
+            padding: '2px 8px',
             borderRadius: 999,
           }}
         >
-          <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#2563eb' }} />
+          <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#c29424' }} />
           Active
         </span>
       ) : (
@@ -145,9 +145,9 @@ function CommodityCell({
         padding: isSelected ? '8px 10px' : '4px 6px',
         borderRadius: 8,
         cursor: onClick ? 'pointer' : 'default',
-        background: isSelected ? '#ecfdf5' : 'transparent',
-        border: isSelected ? '1.5px solid #10b981' : '1.5px solid transparent',
-        boxShadow: isSelected ? '0 2px 8px rgba(16, 185, 129, 0.15)' : 'none',
+        background: isSelected ? '#e9f0e8' : 'transparent',
+        border: isSelected ? '1.5px solid #17392b' : '1.5px solid transparent',
+        boxShadow: isSelected ? '0 2px 8px rgba(23, 57, 43, 0.14)' : 'none',
         transition: 'all 0.15s ease',
       }}
       className={!isSelected ? 'hover:bg-slate-100/70' : ''}
@@ -159,7 +159,7 @@ function CommodityCell({
           style={{
             fontSize: hasAccomp ? 14 : 13,
             fontWeight: hasAccomp ? 700 : 500,
-            color: hasAccomp ? '#0f172a' : '#cbd5e1',
+            color: hasAccomp ? '#102b21' : '#cbd5e1',
           }}
         >
           {accomp.toLocaleString()} ha
@@ -168,9 +168,10 @@ function CommodityCell({
           style={{
             fontSize: 11,
             fontWeight: hasAccomp ? 700 : 500,
-            color: rate >= 50 ? '#059669' : rate > 0 ? '#2563eb' : '#cbd5e1',
-            background: rate >= 50 ? '#ecfdf5' : rate > 0 ? '#eff6ff' : 'transparent',
-            padding: rate > 0 ? '2px 7px' : '0',
+            color: rate >= 50 ? '#17392b' : rate > 0 ? '#7a5c12' : '#cbd5e1',
+            background: rate >= 50 ? '#e9f0e8' : rate > 0 ? '#f8f0d9' : 'transparent',
+            border: rate >= 50 ? '1px solid #c5d6c3' : rate > 0 ? '1px solid #e6cf8b' : 'none',
+            padding: rate > 0 ? '1px 7px' : '0',
             borderRadius: 4,
           }}
         >
@@ -179,13 +180,13 @@ function CommodityCell({
       </div>
 
       {/* Middle: Progress Bar */}
-      <div style={{ width: '100%', height: 4, background: '#f1f5f9', borderRadius: 2, overflow: 'hidden', margin: '4px 0' }}>
+      <div style={{ width: '100%', height: 5, background: '#f1f5f9', borderRadius: 3, overflow: 'hidden', margin: '4px 0' }}>
         <div
           style={{
             width: `${Math.min(100, rate)}%`,
             height: '100%',
-            background: rate >= 50 ? '#059669' : rate > 0 ? '#2563eb' : 'transparent',
-            borderRadius: 2,
+            background: rate >= 50 ? '#17392b' : rate > 0 ? '#c29424' : 'transparent',
+            borderRadius: 3,
           }}
         />
       </div>
@@ -195,11 +196,11 @@ function CommodityCell({
         {isSurplus ? (
           <span
             style={{
-              background: '#ecfdf5',
-              border: '1px solid #a7f3d0',
-              color: '#059669',
+              background: '#e9f0e8',
+              border: '1px solid #c5d6c3',
+              color: '#17392b',
               fontSize: 10.5,
-              fontWeight: 600,
+              fontWeight: 700,
               padding: '1px 6px',
               borderRadius: 4,
               display: 'inline-block',
@@ -211,7 +212,7 @@ function CommodityCell({
           <span
             style={{
               fontSize: 11,
-              color: hasAccomp ? '#64748b' : '#cbd5e1',
+              color: hasAccomp ? '#4b6356' : '#cbd5e1',
             }}
           >
             of {target.toLocaleString()} • {balance.toLocaleString()} left
@@ -223,9 +224,9 @@ function CommodityCell({
             style={{
               fontSize: 10,
               fontWeight: 600,
-              color: isSelected ? '#047857' : '#64748b',
-              background: isSelected ? '#d1fae5' : '#f1f5f9',
-              padding: '1px 5px',
+              color: isSelected ? '#17392b' : '#4b6356',
+              background: isSelected ? '#c5d6c3' : '#f4f7f4',
+              padding: '1px 6px',
               borderRadius: 4,
               display: 'inline-flex',
               alignItems: 'center',
@@ -280,7 +281,7 @@ function InlineInterventionBreakdown({
     <div
       style={{
         background: '#ffffff',
-        border: '1px solid #cbd5e1',
+        border: '1px solid #c5d6c3',
         borderRadius: 10,
         boxShadow: '0 4px 14px rgba(15, 23, 42, 0.08)',
         overflow: 'hidden',
@@ -290,8 +291,8 @@ function InlineInterventionBreakdown({
       <div
         style={{
           padding: '12px 18px',
-          background: '#f8fafc',
-          borderBottom: '1px solid #e2e8f0',
+          background: '#f4f7f4',
+          borderBottom: '1px solid #c5d6c3',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -304,9 +305,9 @@ function InlineInterventionBreakdown({
             style={{
               padding: '3px 8px',
               borderRadius: 6,
-              background: '#ecfdf5',
-              border: '1px solid #a7f3d0',
-              color: '#047857',
+              background: '#e9f0e8',
+              border: '1px solid #c5d6c3',
+              color: '#17392b',
               fontSize: 11,
               fontWeight: 700,
               textTransform: 'uppercase',
@@ -316,10 +317,10 @@ function InlineInterventionBreakdown({
             {province}
           </span>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: '#102b21' }}>
               {meta.name} — Itemized Breakdown
             </div>
-            <div style={{ fontSize: 11, color: '#64748b' }}>
+            <div style={{ fontSize: 11, color: '#4b6356' }}>
               {meta.subtitle}
             </div>
           </div>
@@ -344,9 +345,9 @@ function InlineInterventionBreakdown({
                   borderRadius: 999,
                   fontSize: 11,
                   fontWeight: isCatActive ? 700 : 500,
-                  color: isCatActive ? '#ffffff' : '#475569',
-                  background: isCatActive ? '#166534' : '#ffffff',
-                  border: isCatActive ? '1px solid #166534' : '1px solid #cbd5e1',
+                  color: isCatActive ? '#ffffff' : '#4b6356',
+                  background: isCatActive ? '#17392b' : '#ffffff',
+                  border: isCatActive ? '1px solid #17392b' : '1px solid #c5d6c3',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                 }}
@@ -366,10 +367,10 @@ function InlineInterventionBreakdown({
               padding: '4px 10px',
               borderRadius: 6,
               fontSize: 11,
-              fontWeight: 600,
-              color: '#2563eb',
-              background: '#eff6ff',
-              border: '1px solid #bfdbfe',
+              fontWeight: 700,
+              color: '#7a5c12',
+              background: '#f8f0d9',
+              border: '1px solid #e6cf8b',
               cursor: 'pointer',
               marginLeft: 4,
             }}
@@ -410,23 +411,23 @@ function InlineInterventionBreakdown({
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
             <thead>
-              <tr style={{ background: '#f1f5f9', borderBottom: '1px solid #e2e8f0' }}>
-                <th style={{ textAlign: 'left', padding: '9px 16px', fontWeight: 700, color: '#334155' }}>
+              <tr style={{ background: '#f8faf8', borderBottom: '1px solid #c5d6c3' }}>
+                <th style={{ textAlign: 'left', padding: '9px 16px', fontWeight: 700, color: '#102b21' }}>
                   VARIETY / INPUT ITEM
                 </th>
-                <th style={{ textAlign: 'center', padding: '9px 12px', fontWeight: 600, color: '#475569' }}>
+                <th style={{ textAlign: 'center', padding: '9px 12px', fontWeight: 600, color: '#4b6356' }}>
                   UNIT
                 </th>
-                <th style={{ textAlign: 'right', padding: '9px 14px', fontWeight: 700, color: '#0369a1' }}>
+                <th style={{ textAlign: 'right', padding: '9px 14px', fontWeight: 700, color: '#7a5c12' }}>
                   TARGET ALLOCATION
                 </th>
-                <th style={{ textAlign: 'right', padding: '9px 14px', fontWeight: 700, color: '#475569' }}>
+                <th style={{ textAlign: 'right', padding: '9px 14px', fontWeight: 700, color: '#4b6356' }}>
                   DELIVERED TO DROP-OFF
                 </th>
-                <th style={{ textAlign: 'right', padding: '9px 14px', fontWeight: 700, color: '#16a34a' }}>
+                <th style={{ textAlign: 'right', padding: '9px 14px', fontWeight: 700, color: '#17392b' }}>
                   DISTRIBUTED AREA (Ha) / QTY
                 </th>
-                <th style={{ textAlign: 'center', padding: '9px 14px', fontWeight: 700, color: '#334155', width: 140 }}>
+                <th style={{ textAlign: 'center', padding: '9px 14px', fontWeight: 700, color: '#102b21', width: 140 }}>
                   DELIVERY STATUS
                 </th>
               </tr>
@@ -443,22 +444,22 @@ function InlineInterventionBreakdown({
                       background: idx % 2 === 0 ? '#ffffff' : '#fafafa',
                     }}
                   >
-                    <td style={{ padding: '10px 16px', fontWeight: 600, color: '#0f172a' }}>
+                    <td style={{ padding: '10px 16px', fontWeight: 600, color: '#102b21' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981' }} />
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#205039' }} />
                         {item.name}
                       </div>
                     </td>
                     <td style={{ textAlign: 'center', padding: '10px 12px', color: '#64748b' }}>
                       {item.unit || 'Bags'}
                     </td>
-                    <td style={{ textAlign: 'right', padding: '10px 14px', color: '#0369a1', fontWeight: 600 }}>
+                    <td style={{ textAlign: 'right', padding: '10px 14px', color: '#7a5c12', fontWeight: 600 }}>
                       {item.deliveredTarget ? `${item.deliveredTarget.toLocaleString()} ${item.unit || ''}` : '-'}
                     </td>
                     <td style={{ textAlign: 'right', padding: '10px 14px', color: '#334155', fontWeight: 600 }}>
                       {item.deliveredActual ? `${item.deliveredActual.toLocaleString()} ${item.unit || ''}` : '-'}
                     </td>
-                    <td style={{ textAlign: 'right', padding: '10px 14px', color: '#16a34a', fontWeight: 700 }}>
+                    <td style={{ textAlign: 'right', padding: '10px 14px', color: '#17392b', fontWeight: 700 }}>
                       {item.distributedArea
                         ? `${item.distributedArea.toLocaleString()} ha`
                         : item.distributedQty
@@ -472,7 +473,7 @@ function InlineInterventionBreakdown({
                             style={{
                               fontSize: 10.5,
                               fontWeight: 700,
-                              color: deliveryRate >= 100 ? '#059669' : deliveryRate > 0 ? '#2563eb' : '#94a3b8',
+                              color: deliveryRate >= 100 ? '#17392b' : deliveryRate > 0 ? '#7a5c12' : '#94a3b8',
                             }}
                           >
                             {deliveryRate.toFixed(1)}% Delivered
@@ -482,7 +483,7 @@ function InlineInterventionBreakdown({
                               style={{
                                 width: `${Math.min(100, deliveryRate)}%`,
                                 height: '100%',
-                                background: deliveryRate >= 100 ? '#059669' : '#2563eb',
+                                background: deliveryRate >= 100 ? '#17392b' : '#c29424',
                                 borderRadius: 2,
                               }}
                             />
@@ -524,7 +525,7 @@ function OverallAccomplishedCell({
           style={{
             fontSize: isGrandTotal ? 16 : 14.5,
             fontWeight: 800,
-            color: isHigh || isGrandTotal ? '#059669' : isZero ? '#cbd5e1' : '#2563eb',
+            color: isHigh || isGrandTotal ? '#17392b' : isZero ? '#cbd5e1' : '#7a5c12',
           }}
         >
           {rate.toFixed(2)}%
@@ -533,25 +534,25 @@ function OverallAccomplishedCell({
           style={{
             fontSize: 12,
             fontWeight: isGrandTotal ? 800 : 600,
-            color: isHigh || isGrandTotal ? '#059669' : isZero ? '#cbd5e1' : '#64748b',
+            color: isHigh || isGrandTotal ? '#205039' : isZero ? '#cbd5e1' : '#4b6356',
           }}
         >
           {totalAccomp.toLocaleString()} ha
         </span>
       </div>
 
-      <div style={{ width: '100%', height: 4, background: '#f1f5f9', borderRadius: 2, overflow: 'hidden', margin: '4px 0' }}>
+      <div style={{ width: '100%', height: 5, background: '#f1f5f9', borderRadius: 3, overflow: 'hidden', margin: '4px 0' }}>
         <div
           style={{
             width: `${Math.min(100, rate)}%`,
             height: '100%',
-            background: isHigh || isGrandTotal ? '#059669' : '#2563eb',
-            borderRadius: 2,
+            background: isHigh || isGrandTotal ? '#17392b' : '#c29424',
+            borderRadius: 3,
           }}
         />
       </div>
 
-      <div style={{ fontSize: 11, color: isGrandTotal ? '#15803d' : '#94a3b8' }}>
+      <div style={{ fontSize: 11, color: isGrandTotal ? '#17392b' : '#64748b', fontWeight: isGrandTotal ? 600 : 400 }}>
         {isGrandTotal ? 'Total Target: ' : 'Target: '}
         {totalTarget.toLocaleString()} ha
       </div>
@@ -844,8 +845,8 @@ export default function DrySeasonClient({ initialData }: Props) {
             onClick={() => setActiveTab('total')}
             style={{
               border: 'none',
-              background: activeTab === 'total' ? '#166534' : 'transparent',
-              color: activeTab === 'total' ? '#ffffff' : '#475569',
+              background: activeTab === 'total' ? '#17392b' : 'transparent',
+              color: activeTab === 'total' ? '#ffffff' : '#4b6356',
               fontWeight: activeTab === 'total' ? 700 : 500,
               fontSize: 12.5,
               padding: '7px 14px',
@@ -866,8 +867,8 @@ export default function DrySeasonClient({ initialData }: Props) {
             onClick={() => setActiveTab('hybrid-seeds')}
             style={{
               border: 'none',
-              background: activeTab === 'hybrid-seeds' ? '#166534' : 'transparent',
-              color: activeTab === 'hybrid-seeds' ? '#ffffff' : '#475569',
+              background: activeTab === 'hybrid-seeds' ? '#17392b' : 'transparent',
+              color: activeTab === 'hybrid-seeds' ? '#ffffff' : '#4b6356',
               fontWeight: activeTab === 'hybrid-seeds' ? 700 : 500,
               fontSize: 12.5,
               padding: '7px 14px',
@@ -888,8 +889,8 @@ export default function DrySeasonClient({ initialData }: Props) {
             onClick={() => setActiveTab('fert-hybrid')}
             style={{
               border: 'none',
-              background: activeTab === 'fert-hybrid' ? '#166534' : 'transparent',
-              color: activeTab === 'fert-hybrid' ? '#ffffff' : '#475569',
+              background: activeTab === 'fert-hybrid' ? '#17392b' : 'transparent',
+              color: activeTab === 'fert-hybrid' ? '#ffffff' : '#4b6356',
               fontWeight: activeTab === 'fert-hybrid' ? 700 : 500,
               fontSize: 12.5,
               padding: '7px 14px',
@@ -910,8 +911,8 @@ export default function DrySeasonClient({ initialData }: Props) {
             onClick={() => setActiveTab('fert-inbred')}
             style={{
               border: 'none',
-              background: activeTab === 'fert-inbred' ? '#166534' : 'transparent',
-              color: activeTab === 'fert-inbred' ? '#ffffff' : '#475569',
+              background: activeTab === 'fert-inbred' ? '#17392b' : 'transparent',
+              color: activeTab === 'fert-inbred' ? '#ffffff' : '#4b6356',
               fontWeight: activeTab === 'fert-inbred' ? 700 : 500,
               fontSize: 12.5,
               padding: '7px 14px',
@@ -932,8 +933,8 @@ export default function DrySeasonClient({ initialData }: Props) {
             onClick={() => setActiveTab('biofert-asa')}
             style={{
               border: 'none',
-              background: activeTab === 'biofert-asa' ? '#166534' : 'transparent',
-              color: activeTab === 'biofert-asa' ? '#ffffff' : '#475569',
+              background: activeTab === 'biofert-asa' ? '#17392b' : 'transparent',
+              color: activeTab === 'biofert-asa' ? '#ffffff' : '#4b6356',
               fontWeight: activeTab === 'biofert-asa' ? 700 : 500,
               fontSize: 12.5,
               padding: '7px 14px',
@@ -977,14 +978,14 @@ export default function DrySeasonClient({ initialData }: Props) {
       {/* TAB 1: TOTAL BY PROVINCE TABLE                                     */}
       {/* ------------------------------------------------------------------ */}
       {activeTab === 'total' && (
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 8, overflow: 'hidden' }}>
-          <div style={{ padding: '14px 18px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #c5d6c3', borderTop: '4px solid #17392b', borderRadius: 12, overflow: 'hidden', boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)' }}>
+          <div style={{ padding: '14px 18px', background: '#f4f7f4', borderBottom: '1px solid #c5d6c3', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', margin: 0 }}>
+              <h3 style={{ fontSize: 16, fontWeight: 800, color: '#102b21', margin: 0 }}>
                 Total by Province — Target vs Accomplishment
               </h3>
             </div>
-            <span style={{ fontSize: 11, background: '#f1f5f9', color: '#475569', padding: '4px 8px', borderRadius: 4, fontWeight: 600 }}>
+            <span style={{ fontSize: 11, background: '#e9f0e8', border: '1px solid #c5d6c3', color: '#17392b', padding: '4px 10px', borderRadius: 999, fontWeight: 700 }}>
               6 Provinces
             </span>
           </div>
@@ -992,69 +993,69 @@ export default function DrySeasonClient({ initialData }: Props) {
           <div style={{ overflowX: 'auto' }}>
             <table className="ds-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-                  <th style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#475569', fontSize: 11.5, letterSpacing: '0.04em', width: '15%' }}>
+                <tr style={{ background: '#f8faf8', borderBottom: '1px solid #c5d6c3' }}>
+                  <th style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#4b6356', fontSize: 11.5, letterSpacing: '0.04em', width: '15%' }}>
                     PROVINCE
                   </th>
                   <th
                     onClick={() => setActiveTab('hybrid-seeds')}
-                    style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#0f172a', width: '17%', cursor: 'pointer' }}
+                    style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#102b21', width: '17%', cursor: 'pointer' }}
                     className="hover:bg-slate-100/80 transition-colors"
                     title="Click to switch to Hybrid Seeds view"
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <span>HYBRID SEEDS</span>
-                      <span style={{ fontSize: 9.5, fontWeight: 700, color: '#166534', background: '#ecfdf5', padding: '1px 5px', borderRadius: 4 }}>
+                      <span style={{ fontSize: 9.5, fontWeight: 700, color: '#17392b', background: '#e9f0e8', border: '1px solid #c5d6c3', padding: '1px 6px', borderRadius: 4 }}>
                         Varieties ↗
                       </span>
                     </div>
-                    <span style={{ fontSize: 10, fontWeight: 500, color: '#94a3b8' }}>Accomp • % • Target & Balance</span>
+                    <span style={{ fontSize: 10, fontWeight: 500, color: '#64748b' }}>Accomp • % • Target & Balance</span>
                   </th>
                   <th
                     onClick={() => setActiveTab('fert-hybrid')}
-                    style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#0f172a', width: '17%', cursor: 'pointer' }}
+                    style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#102b21', width: '17%', cursor: 'pointer' }}
                     className="hover:bg-slate-100/80 transition-colors"
                     title="Click to switch to Fertilizer (Hybrid) view"
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <span>FERT (HYBRID)</span>
-                      <span style={{ fontSize: 9.5, fontWeight: 700, color: '#166534', background: '#ecfdf5', padding: '1px 5px', borderRadius: 4 }}>
+                      <span style={{ fontSize: 9.5, fontWeight: 700, color: '#17392b', background: '#e9f0e8', border: '1px solid #c5d6c3', padding: '1px 6px', borderRadius: 4 }}>
                         Inputs ↗
                       </span>
                     </div>
-                    <span style={{ fontSize: 10, fontWeight: 500, color: '#94a3b8' }}>Accomp • % • Target & Balance</span>
+                    <span style={{ fontSize: 10, fontWeight: 500, color: '#64748b' }}>Accomp • % • Target & Balance</span>
                   </th>
                   <th
                     onClick={() => setActiveTab('fert-inbred')}
-                    style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#0f172a', width: '17%', cursor: 'pointer' }}
+                    style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#102b21', width: '17%', cursor: 'pointer' }}
                     className="hover:bg-slate-100/80 transition-colors"
                     title="Click to switch to Fertilizer (Inbred) view"
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <span>FERT (INBRED)</span>
-                      <span style={{ fontSize: 9.5, fontWeight: 700, color: '#166534', background: '#ecfdf5', padding: '1px 5px', borderRadius: 4 }}>
+                      <span style={{ fontSize: 9.5, fontWeight: 700, color: '#17392b', background: '#e9f0e8', border: '1px solid #c5d6c3', padding: '1px 6px', borderRadius: 4 }}>
                         Inputs ↗
                       </span>
                     </div>
-                    <span style={{ fontSize: 10, fontWeight: 500, color: '#94a3b8' }}>Accomp • % • Target & Balance</span>
+                    <span style={{ fontSize: 10, fontWeight: 500, color: '#64748b' }}>Accomp • % • Target & Balance</span>
                   </th>
                   <th
                     onClick={() => setActiveTab('biofert-asa')}
-                    style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#0f172a', width: '17%', cursor: 'pointer' }}
+                    style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#102b21', width: '17%', cursor: 'pointer' }}
                     className="hover:bg-slate-100/80 transition-colors"
                     title="Click to switch to Biofert ASA view"
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <span>BIOFERT ASA</span>
-                      <span style={{ fontSize: 9.5, fontWeight: 700, color: '#166534', background: '#ecfdf5', padding: '1px 5px', borderRadius: 4 }}>
+                      <span style={{ fontSize: 9.5, fontWeight: 700, color: '#17392b', background: '#e9f0e8', border: '1px solid #c5d6c3', padding: '1px 6px', borderRadius: 4 }}>
                         Biofert ↗
                       </span>
                     </div>
-                    <span style={{ fontSize: 10, fontWeight: 500, color: '#94a3b8' }}>Accomp • % • Target & Balance</span>
+                    <span style={{ fontSize: 10, fontWeight: 500, color: '#64748b' }}>Accomp • % • Target & Balance</span>
                   </th>
-                  <th style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#0f172a', width: '17%' }}>
+                  <th style={{ textAlign: 'left', padding: '14px 18px', fontWeight: 700, color: '#102b21', width: '17%' }}>
                     % ACCOMPLISHED<br />
-                    <span style={{ fontSize: 10, fontWeight: 500, color: '#94a3b8' }}>Weighted Overall</span>
+                    <span style={{ fontSize: 10, fontWeight: 500, color: '#64748b' }}>Weighted Overall</span>
                   </th>
                 </tr>
               </thead>
@@ -1153,12 +1154,12 @@ export default function DrySeasonClient({ initialData }: Props) {
                 })}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f8fafc', borderTop: '2px solid #cbd5e1' }}>
+                <tr style={{ background: '#f4f7f4', borderTop: '2px solid #17392b' }}>
                   <td style={{ padding: '16px 18px', verticalAlign: 'middle' }}>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: 13, fontWeight: 800, color: '#102b21' }}>
                       REGIONAL GRAND TOTAL
                     </div>
-                    <div style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>
+                    <div style={{ fontSize: 11, color: '#4b6356', marginTop: 2 }}>
                       All 6 CAR Provinces
                     </div>
                   </td>
@@ -1186,7 +1187,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                       accomp={data.grandTotal.accompBiofert}
                     />
                   </td>
-                  <td style={{ padding: '16px 18px', verticalAlign: 'middle', background: '#f0fdf4' }}>
+                  <td style={{ padding: '16px 18px', verticalAlign: 'middle', background: '#e9f0e8' }}>
                     <OverallAccomplishedCell
                       rate={data.grandTotal.rate}
                       totalAccomp={data.grandTotal.totalAccomp}
@@ -1205,19 +1206,19 @@ export default function DrySeasonClient({ initialData }: Props) {
       {/* TAB 2, 3, 4: DETAILED INTERVENTION BREAKDOWN                       */}
       {/* ------------------------------------------------------------------ */}
       {activeTab !== 'total' && activeCategory && (
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 8, overflow: 'hidden' }}>
-          <div style={{ padding: '14px 18px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #c5d6c3', borderTop: '4px solid #17392b', borderRadius: 12, overflow: 'hidden', boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)' }}>
+          <div style={{ padding: '14px 18px', background: '#f4f7f4', borderBottom: '1px solid #c5d6c3', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <div>
-              <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', margin: 0 }}>
+              <h3 style={{ fontSize: 16, fontWeight: 800, color: '#102b21', margin: 0 }}>
                 {activeCategory.name} — Target vs Accomplishment
               </h3>
-              <p style={{ fontSize: 12, color: '#64748b', margin: '4px 0 0' }}>
+              <p style={{ fontSize: 12, color: '#4b6356', margin: '4px 0 0' }}>
                 Detailed provincial operational targets and accomplishments with individual variety and input sub-items.
               </p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontSize: 12, color: '#64748b' }}>
-                Target: <strong style={{ color: '#0f172a' }}>{activeCategory.target.toLocaleString()} ha</strong> · Accomp: <strong style={{ color: '#16a34a' }}>{activeCategory.accomp.toLocaleString()} ha</strong> ({activeCategory.rate.toFixed(2)}%)
+              <span style={{ fontSize: 12, color: '#4b6356' }}>
+                Target: <strong style={{ color: '#7a5c12' }}>{activeCategory.target.toLocaleString()} ha</strong> · Accomp: <strong style={{ color: '#17392b' }}>{activeCategory.accomp.toLocaleString()} ha</strong> ({activeCategory.rate.toFixed(2)}%)
               </span>
             </div>
           </div>
@@ -1225,12 +1226,12 @@ export default function DrySeasonClient({ initialData }: Props) {
           <div style={{ overflowX: 'auto' }}>
             <table className="ds-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-                  <th style={{ textAlign: 'left', padding: '10px 16px', fontWeight: 700, color: '#334155' }}>PROVINCE / INTERVENTION</th>
-                  <th style={{ textAlign: 'right', padding: '10px 16px', fontWeight: 700, color: '#166534' }}>TARGET (Ha)</th>
-                  <th style={{ textAlign: 'right', padding: '10px 16px', fontWeight: 700, color: '#15803d' }}>ACCOMPLISHMENT (Ha)</th>
-                  <th style={{ textAlign: 'right', padding: '10px 16px', fontWeight: 700, color: '#0369a1' }}>BALANCE (Ha)</th>
-                  <th style={{ textAlign: 'center', padding: '10px 16px', fontWeight: 700, color: '#334155', width: 150 }}>% ACCOMPLISHED</th>
+                <tr style={{ background: '#f8faf8', borderBottom: '1px solid #c5d6c3' }}>
+                  <th style={{ textAlign: 'left', padding: '10px 16px', fontWeight: 700, color: '#102b21' }}>PROVINCE / INTERVENTION</th>
+                  <th style={{ textAlign: 'right', padding: '10px 16px', fontWeight: 700, color: '#7a5c12' }}>TARGET (Ha)</th>
+                  <th style={{ textAlign: 'right', padding: '10px 16px', fontWeight: 700, color: '#17392b' }}>ACCOMPLISHMENT (Ha)</th>
+                  <th style={{ textAlign: 'right', padding: '10px 16px', fontWeight: 700, color: '#4b6356' }}>BALANCE (Ha)</th>
+                  <th style={{ textAlign: 'center', padding: '10px 16px', fontWeight: 700, color: '#102b21', width: 150 }}>% ACCOMPLISHED</th>
                 </tr>
               </thead>
               <tbody>
@@ -1273,13 +1274,13 @@ export default function DrySeasonClient({ initialData }: Props) {
                             )}
                           </div>
                         </td>
-                        <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: '#166534' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: '#7a5c12' }}>
                           {prov.target.toLocaleString()} ha
                         </td>
-                        <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: '#15803d' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: '#17392b' }}>
                           {prov.accomp.toLocaleString()} ha
                         </td>
-                        <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: balance < 0 ? '#b91c1c' : '#0369a1' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: balance < 0 ? '#a33f32' : '#4b6356' }}>
                           {balance < 0 ? `-${Math.abs(balance).toLocaleString()}` : balance.toLocaleString()} ha
                         </td>
                         <td style={{ padding: '12px 16px', textAlign: 'center' }}>
@@ -1289,12 +1290,12 @@ export default function DrySeasonClient({ initialData }: Props) {
                                 style={{
                                   width: `${Math.min(100, prov.rate)}%`,
                                   height: '100%',
-                                  background: prov.rate >= 50 ? '#16a34a' : prov.rate > 0 ? '#3b82f6' : '#cbd5e1',
+                                  background: prov.rate >= 50 ? '#17392b' : prov.rate > 0 ? '#c29424' : '#cbd5e1',
                                   borderRadius: 4,
                                 }}
                               />
                             </div>
-                            <span style={{ fontSize: 11.5, fontWeight: 700, color: prov.rate >= 50 ? '#15803d' : prov.rate > 0 ? '#1d4ed8' : '#64748b', minWidth: 46, textAlign: 'right' }}>
+                            <span style={{ fontSize: 11.5, fontWeight: 700, color: prov.rate >= 50 ? '#17392b' : prov.rate > 0 ? '#7a5c12' : '#64748b', minWidth: 46, textAlign: 'right' }}>
                               {prov.rate.toFixed(2)}%
                             </span>
                           </div>
@@ -1333,18 +1334,18 @@ export default function DrySeasonClient({ initialData }: Props) {
                 })}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f8fafc', borderTop: '2px solid #cbd5e1', fontWeight: 800 }}>
-                  <td style={{ padding: '14px 16px', color: '#0f172a' }}>{activeCategory.name} TOTAL</td>
-                  <td style={{ padding: '14px 16px', textAlign: 'right', color: '#166534', fontSize: 14 }}>
+                <tr style={{ background: '#f4f7f4', borderTop: '2px solid #17392b', fontWeight: 800 }}>
+                  <td style={{ padding: '14px 16px', color: '#102b21' }}>{activeCategory.name} TOTAL</td>
+                  <td style={{ padding: '14px 16px', textAlign: 'right', color: '#7a5c12', fontSize: 14 }}>
                     {activeCategory.target.toLocaleString()} ha
                   </td>
-                  <td style={{ padding: '14px 16px', textAlign: 'right', color: '#15803d', fontSize: 14 }}>
+                  <td style={{ padding: '14px 16px', textAlign: 'right', color: '#17392b', fontSize: 14 }}>
                     {activeCategory.accomp.toLocaleString()} ha
                   </td>
-                  <td style={{ padding: '14px 16px', textAlign: 'right', color: (activeCategory.target - activeCategory.accomp) < 0 ? '#b91c1c' : '#0369a1', fontSize: 14 }}>
+                  <td style={{ padding: '14px 16px', textAlign: 'right', color: (activeCategory.target - activeCategory.accomp) < 0 ? '#a33f32' : '#4b6356', fontSize: 14 }}>
                     {(activeCategory.target - activeCategory.accomp) < 0 ? `-${Math.abs(activeCategory.target - activeCategory.accomp).toLocaleString()}` : (activeCategory.target - activeCategory.accomp).toLocaleString()} ha
                   </td>
-                  <td style={{ padding: '14px 16px', textAlign: 'center', color: '#166534', fontSize: 13 }}>
+                  <td style={{ padding: '14px 16px', textAlign: 'center', color: '#17392b', fontSize: 13, background: '#e9f0e8' }}>
                     {activeCategory.rate.toFixed(2)}%
                   </td>
                 </tr>
@@ -1400,7 +1401,8 @@ export default function DrySeasonClient({ initialData }: Props) {
             <div
               style={{
                 padding: '20px 24px 16px',
-                borderBottom: '1px solid #f1f5f9',
+                background: '#f4f7f4',
+                borderBottom: '1px solid #c5d6c3',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'flex-start',
@@ -1414,7 +1416,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                       fontSize: 10.5,
                       fontWeight: 700,
                       letterSpacing: '0.6px',
-                      color: '#15803d',
+                      color: '#17392b',
                       textTransform: 'uppercase',
                     }}
                   >
@@ -1426,9 +1428,9 @@ export default function DrySeasonClient({ initialData }: Props) {
                     style={{
                       fontSize: 11,
                       fontWeight: 700,
-                      color: '#1e293b',
-                      background: '#f8fafc',
-                      border: '1px solid #cbd5e1',
+                      color: '#102b21',
+                      background: '#ffffff',
+                      border: '1px solid #c5d6c3',
                       borderRadius: 4,
                       padding: '2px 6px',
                       cursor: 'pointer',
@@ -1445,7 +1447,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                   style={{
                     fontSize: 18,
                     fontWeight: 700,
-                    color: '#0f172a',
+                    color: '#102b21',
                     margin: 0,
                     lineHeight: 1.25,
                     wordBreak: 'break-word',
@@ -1478,15 +1480,15 @@ export default function DrySeasonClient({ initialData }: Props) {
               </button>
             </div>
 
-            {/* Quick Intervention Switcher Pills (Segmented Grid Control) */}
+            {/* Quick Intervention Switcher Pills (Single-Line Segmented Control) */}
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 130px), 1fr))',
+                gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
                 gap: 6,
-                padding: '12px 24px',
-                background: '#f8fafc',
-                borderBottom: '1px solid #e2e8f0',
+                padding: '12px 18px',
+                background: '#f8faf8',
+                borderBottom: '1px solid #c5d6c3',
               }}
             >
               {[
@@ -1509,17 +1511,17 @@ export default function DrySeasonClient({ initialData }: Props) {
                       width: '100%',
                       minHeight: 32,
                       padding: '6px 4px',
-                      border: isActive ? '1px solid #166534' : '1px solid #cbd5e1',
-                      background: isActive ? '#166534' : '#ffffff',
-                      color: isActive ? '#ffffff' : '#334155',
+                      border: isActive ? '1px solid #17392b' : '1px solid #c5d6c3',
+                      background: isActive ? '#17392b' : '#ffffff',
+                      color: isActive ? '#ffffff' : '#4b6356',
                       fontWeight: isActive ? 700 : 600,
-                      fontSize: 11.5,
+                      fontSize: 11,
                       lineHeight: '1',
                       borderRadius: 999,
                       cursor: 'pointer',
                       boxShadow: isActive
-                        ? '0 1px 3px rgba(0, 0, 0, 0.12)'
-                        : '0 1px 2px rgba(0, 0, 0, 0.04)',
+                        ? '0 1px 3px rgba(23, 57, 43, 0.16)'
+                        : '0 1px 2px rgba(0, 0, 0, 0.03)',
                       whiteSpace: 'nowrap',
                       boxSizing: 'border-box',
                     }}
@@ -1558,8 +1560,9 @@ export default function DrySeasonClient({ initialData }: Props) {
                     style={{
                       fontSize: 13,
                       fontWeight: 700,
-                      color: drawerRate >= 50 ? '#059669' : drawerRate > 0 ? '#2563eb' : '#64748b',
-                      background: drawerRate >= 50 ? '#ecfdf5' : drawerRate > 0 ? '#eff6ff' : '#f1f5f9',
+                      color: drawerRate >= 50 ? '#17392b' : drawerRate > 0 ? '#7a5c12' : '#64748b',
+                      background: drawerRate >= 50 ? '#e9f0e8' : drawerRate > 0 ? '#f8f0d9' : '#f1f5f9',
+                      border: drawerRate >= 50 ? '1px solid #c5d6c3' : drawerRate > 0 ? '1px solid #e6cf8b' : 'none',
                       padding: '4px 10px',
                       borderRadius: 6,
                     }}
@@ -1572,7 +1575,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                     style={{
                       width: `${Math.min(100, drawerRate)}%`,
                       height: '100%',
-                      background: drawerRate >= 50 ? '#059669' : drawerRate > 0 ? '#2563eb' : '#cbd5e1',
+                      background: drawerRate >= 50 ? '#17392b' : drawerRate > 0 ? '#c29424' : '#cbd5e1',
                       borderRadius: 4,
                       transition: 'width 0.4s ease',
                     }}
@@ -1627,7 +1630,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                     Cumulative equivalent area served
                   </div>
                 </div>
-                <div style={{ fontSize: 18, fontWeight: 700, color: '#2563eb' }}>
+                <div style={{ fontSize: 18, fontWeight: 700, color: '#17392b' }}>
                   {drawerAccomp.toLocaleString()} ha
                 </div>
               </div>
@@ -1657,7 +1660,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                   style={{
                     fontSize: 18,
                     fontWeight: 700,
-                    color: drawerBalance < 0 ? '#059669' : '#0f172a',
+                    color: drawerBalance < 0 ? '#17392b' : '#7a5c12',
                   }}
                 >
                   {drawerBalance < 0
@@ -1702,7 +1705,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                       style={{
                         width: `${Math.min(100, drawerAccompShare)}%`,
                         height: '100%',
-                        background: '#1e293b',
+                        background: '#205039',
                         borderRadius: 3,
                         transition: 'width 0.4s ease',
                       }}
@@ -1718,7 +1721,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                     style={{
                       fontSize: 11,
                       fontWeight: 700,
-                      color: '#64748b',
+                      color: '#4b6356',
                       letterSpacing: '0.6px',
                       textTransform: 'uppercase',
                       marginBottom: 10,
@@ -1731,16 +1734,16 @@ export default function DrySeasonClient({ initialData }: Props) {
                       <div
                         key={`${item.name}-${idx}`}
                         style={{
-                          background: '#f8fafc',
-                          border: '1px solid #e2e8f0',
+                          background: '#f8faf8',
+                          border: '1px solid #c5d6c3',
                           borderRadius: 8,
                           padding: '10px 14px',
                           fontSize: 12,
                         }}
                       >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, color: '#0f172a', marginBottom: 4 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, color: '#102b21', marginBottom: 4 }}>
                           <span>{item.name}</span>
-                          <span style={{ color: '#166534' }}>
+                          <span style={{ color: '#17392b', fontWeight: 700 }}>
                             {item.distributedArea
                               ? `${item.distributedArea.toLocaleString()} ha`
                               : item.distributedQty

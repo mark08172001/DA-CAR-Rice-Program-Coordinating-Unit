@@ -587,9 +587,9 @@ export default function PortalSidebar({
                     >
                       <span className="sidebar-generate-report-left">
                         {isGeneratingReport ? (
-                          <Loader2 size={effectiveCollapsed ? 18 : 16} className="spin" style={{ color: '#34d399', flexShrink: 0 }} />
+                          <Loader2 size={effectiveCollapsed ? 18 : 16} className="spin" style={{ color: '#eab308', flexShrink: 0 }} />
                         ) : (
-                          <FileBarChart size={effectiveCollapsed ? 18 : 16} style={{ color: '#34d399', flexShrink: 0 }} />
+                          <FileBarChart size={effectiveCollapsed ? 18 : 16} style={{ color: '#eab308', flexShrink: 0 }} />
                         )}
                         <span className="sidebar-generate-report-title">
                           {isGeneratingReport ? 'Generating report...' : 'Generate report'}
