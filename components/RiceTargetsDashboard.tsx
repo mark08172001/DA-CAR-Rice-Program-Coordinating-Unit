@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import type { CaptureSheetRow, MFOType } from '@/utils/fetchRiceCaptureSheet';
 
-export type MetricKey = 'amount' | 'quantity' | 'total';
+export type MetricKey = 'quantity' | 'total';
 
 interface DashboardProps {
   initialData?: CaptureSheetRow[];
@@ -116,7 +116,7 @@ export default function RiceTargetsDashboard({
   const [mfoFilter, setMfoFilter] = useState<string>('ALL');
   const [provinceFilter, setProvinceFilter] = useState<string>('ALL');
   const [reportTypeFilter, setReportTypeFilter] = useState<string>('ALL');
-  const [metric, setMetric] = useState<MetricKey>('amount');
+  const [metric, setMetric] = useState<MetricKey>('quantity');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const fetchLiveSheet = useCallback(async () => {
@@ -339,8 +339,7 @@ export default function RiceTargetsDashboard({
     );
   }, [filteredRows, searchQuery]);
 
-  const formatMetricValue = (val: number) =>
-    metric === 'amount' ? formatCurrency(val) : formatNumber(val);
+  const formatMetricValue = (val: number) => formatNumber(val);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20, color: '#0f172a' }}>
@@ -387,7 +386,6 @@ export default function RiceTargetsDashboard({
           >
             {(
               [
-                { key: 'amount', label: 'Amount (₱)' },
                 { key: 'quantity', label: 'Physical Qty' },
                 { key: 'total', label: 'Beneficiaries' },
               ] as { key: MetricKey; label: string }[]
@@ -835,7 +833,7 @@ export default function RiceTargetsDashboard({
                 <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#64748b' }} />
                 <YAxis
                   tick={{ fontSize: 11, fill: '#64748b' }}
-                  tickFormatter={(v) => formatCompactAxis(Number(v) || 0, metric === 'amount')}
+                  tickFormatter={(v) => formatCompactAxis(Number(v) || 0, false)}
                   width={64}
                 />
                 <Tooltip formatter={(val) => formatMetricValue(Number(val) || 0)} />
@@ -892,7 +890,7 @@ export default function RiceTargetsDashboard({
                 <XAxis
                   type="number"
                   tick={{ fontSize: 11, fill: '#64748b' }}
-                  tickFormatter={(v) => formatCompactAxis(Number(v) || 0, metric === 'amount')}
+                  tickFormatter={(v) => formatCompactAxis(Number(v) || 0, false)}
                 />
                 <YAxis
                   type="category"
@@ -1033,7 +1031,7 @@ export default function RiceTargetsDashboard({
                 <XAxis dataKey="quarter" tick={{ fontSize: 12, fill: '#64748b' }} />
                 <YAxis
                   tick={{ fontSize: 11, fill: '#64748b' }}
-                  tickFormatter={(v) => formatCompactAxis(Number(v) || 0, metric === 'amount')}
+                  tickFormatter={(v) => formatCompactAxis(Number(v) || 0, false)}
                   width={56}
                 />
                 <Tooltip formatter={(val) => formatMetricValue(Number(val) || 0)} />
