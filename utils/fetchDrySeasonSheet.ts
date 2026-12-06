@@ -15,7 +15,7 @@ export interface SubInterventionItem {
 export interface ProvinceInterventionData {
   province: string;
   target: number; // Column D (Ha)
-  accomp: number; // Column L (Ha)
+  accomp: number; // Column M - Equivalent area (ha)
   rate: number;   // Accomp / Target %
   interventions: SubInterventionItem[];
 }
@@ -24,7 +24,7 @@ export interface CategoryData {
   id: string;
   name: string;
   target: number; // Column D
-  accomp: number; // Column L
+  accomp: number; // Column M - Equivalent area (ha)
   rate: number;
   provinces: ProvinceInterventionData[];
 }
@@ -275,12 +275,12 @@ export async function fetchDrySeasonData(): Promise<DrySeasonSheetData> {
       const cols = rawRows[i];
       const a = (cols[0] || '').trim().toUpperCase();
       const d = parseNum(cols[3]);
-      const l = parseNum(cols[11]);
+      const m = parseNum(cols[12]);
 
       if (sectionKeys.includes(a)) {
         currentSectionKey = a;
         parsedSections[currentSectionKey].target = d;
-        parsedSections[currentSectionKey].accomp = l;
+        parsedSections[currentSectionKey].accomp = m;
         currentProv = '';
         continue;
       }
@@ -293,11 +293,11 @@ export async function fetchDrySeasonData(): Promise<DrySeasonSheetData> {
 
       if (PROVINCES_LIST.includes(a as any) && currentSectionKey) {
         currentProv = a;
-        const rate = d > 0 ? (l / d) * 100 : 0;
+        const rate = d > 0 ? (m / d) * 100 : 0;
         parsedSections[currentSectionKey].provinces[currentProv] = {
           province: a,
           target: d,
-          accomp: l,
+          accomp: m,
           rate: Math.round(rate * 100) / 100,
           interventions: [],
         };
@@ -318,13 +318,13 @@ export async function fetchDrySeasonData(): Promise<DrySeasonSheetData> {
           unit: cols[5] || '',
           deliveredTarget: parseNum(cols[6]),
           deliveredActual: parseNum(cols[7]),
-          distributedQty: parseNum(cols[10]),
-          distributedArea: parseNum(cols[11]),
+          distributedQty: parseNum(cols[11]),
+          distributedArea: parseNum(cols[12]),
         });
       }
     }
 
-    // Ensure section accomp is accurate (if header row in sheet had empty Col L)
+    // Ensure section accomp is accurate (if header row in sheet had empty Col M)
     for (const s of sectionKeys) {
       const pData = parsedSections[s];
       const sumAccomp = PROVINCES_LIST.reduce((acc, p) => acc + (pData.provinces[p]?.accomp || 0), 0);
