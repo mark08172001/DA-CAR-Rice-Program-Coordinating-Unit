@@ -24,6 +24,17 @@ import {
   ExternalLink,
   X,
 } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  LabelList,
+} from 'recharts';
 
 interface Props {
   initialData: DrySeasonSheetData;
@@ -754,74 +765,190 @@ export default function DrySeasonClient({ initialData }: Props) {
     return 'rate-zero';
   };
 
+  const chartConfig = useMemo(() => {
+    if (activeTab !== 'total' && activeCategory) {
+      const rows = filteredCategoryProvinces.map((p) => {
+        const rate = p.target > 0 ? (p.accomp / p.target) * 100 : 0;
+        return {
+          label: p.province,
+          target: p.target,
+          accomp: p.accomp,
+          rate,
+          rateLabel: `${rate.toFixed(1)}%`,
+        };
+      });
+      return {
+        title: `${activeCategory.name} — Provincial Summary`,
+        subtitle: `Target vs. Accomplished Area (ha) by CAR Province`,
+        totalTarget: activeCategory.target,
+        totalAccomp: activeCategory.accomp,
+        totalRate: activeCategory.rate,
+        rows,
+      };
+    }
+
+    const items = [
+      {
+        label: 'Hybrid Seeds',
+        target: data.grandTotal.targetSeeds,
+        accomp: data.grandTotal.accompSeeds,
+      },
+      {
+        label: 'Fert (Hybrid)',
+        target: data.grandTotal.targetFertH,
+        accomp: data.grandTotal.accompFertH,
+      },
+      {
+        label: 'Fert (Inbred)',
+        target: data.grandTotal.targetFertI,
+        accomp: data.grandTotal.accompFertI,
+      },
+      {
+        label: 'Biofert ASA',
+        target: data.grandTotal.targetBiofert,
+        accomp: data.grandTotal.accompBiofert,
+      },
+    ];
+    return {
+      title: 'Summary of Regional per Commodity',
+      subtitle: 'Regional Target vs. Accomplished Area (ha) across 6 CAR Provinces',
+      totalTarget: data.grandTotal.totalTarget,
+      totalAccomp: data.grandTotal.totalAccomp,
+      totalRate: data.grandTotal.rate,
+      rows: items.map((item) => {
+        const rate = item.target > 0 ? (item.accomp / item.target) * 100 : 0;
+        return {
+          ...item,
+          rate,
+          rateLabel: `${rate.toFixed(1)}%`,
+        };
+      }),
+    };
+  }, [activeTab, activeCategory, filteredCategoryProvinces, data.grandTotal]);
+
   return (
     <div className="dry-season-dashboard">
-      {/* 1. TOP STATS SUMMARY CARDS */}
-      <div className="summary-grid" style={{ marginBottom: 24 }}>
-        {/* Card 1: Regional Total Target vs Accomplishment */}
-        <article className="summary-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Regional Target Area
-            </span>
-            <MapPin size={17} style={{ color: '#166534' }} />
+      {/* 1. REGIONAL SUMMARY PER COMMODITY CHART */}
+      <section
+        style={{
+          background: '#ffffff',
+          border: '1px solid #c5d6c3',
+          borderTop: '4px solid #17392b',
+          borderRadius: 12,
+          padding: '18px 20px',
+          marginBottom: 22,
+          boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            marginBottom: 14,
+          }}
+        >
+          <div>
+            <h2 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#102b21' }}>
+              {chartConfig.title}
+            </h2>
+            <p style={{ margin: '3px 0 0', fontSize: 12, color: '#4b6356' }}>
+              {chartConfig.subtitle}
+            </p>
           </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>
-            {data.grandTotal.totalTarget.toLocaleString()} <span style={{ fontSize: 13, fontWeight: 500, color: '#64748b' }}>ha</span>
-          </div>
-          <span style={{ fontSize: 11.5, color: '#64748b', marginTop: 4, display: 'block' }}>
-            Combined across 6 CAR Provinces & 4 Interventions
-          </span>
-        </article>
 
-        {/* Card 2: Regional Total Accomplishment */}
-        <article className="summary-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Accomplished Area
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '4px 10px',
+                borderRadius: 999,
+                background: '#f8f0d9',
+                border: '1px solid #e6cf8b',
+                fontSize: 11.5,
+                fontWeight: 700,
+                color: '#7a5c12',
+              }}
+            >
+              <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#d4a937' }} />
+              Target: {chartConfig.totalTarget.toLocaleString()} ha
             </span>
-            <CheckCircle2 size={17} style={{ color: '#16a34a' }} />
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '4px 10px',
+                borderRadius: 999,
+                background: '#e9f0e8',
+                border: '1px solid #c5d6c3',
+                fontSize: 11.5,
+                fontWeight: 700,
+                color: '#17392b',
+              }}
+            >
+              <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#17392b' }} />
+              Accomplished: {chartConfig.totalAccomp.toLocaleString()} ha ({chartConfig.totalRate.toFixed(2)}%)
+            </span>
           </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#15803d' }}>
-            {data.grandTotal.totalAccomp.toLocaleString()} <span style={{ fontSize: 13, fontWeight: 500, color: '#64748b' }}>ha</span>
-          </div>
-          <span style={{ fontSize: 11.5, color: '#166534', fontWeight: 600, marginTop: 4, display: 'block' }}>
-            {data.grandTotal.rate.toFixed(2)}% of Regional Target
-          </span>
-        </article>
+        </div>
 
-        {/* Card 3: Remaining Balance */}
-        <article className="summary-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Remaining Balance
-            </span>
-            <Layers size={17} style={{ color: '#c29424' }} />
-          </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#7a5c12' }}>
-            {data.grandTotal.totalBalance.toLocaleString()} <span style={{ fontSize: 13, fontWeight: 500, color: '#64748b' }}>ha</span>
-          </div>
-          <span style={{ fontSize: 11.5, color: '#8f6d24', fontWeight: 600, marginTop: 4, display: 'block' }}>
-            Remaining operational balance to accomplish
-          </span>
-        </article>
-
-        {/* Card 4: Accomplishment Rate */}
-        <article className="summary-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              % Accomplished
-            </span>
-            <TrendingUp size={17} style={{ color: '#16a34a' }} />
-          </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#166534' }}>
-            {data.grandTotal.rate.toFixed(2)}%
-          </div>
-          <span style={{ fontSize: 11.5, color: '#64748b', marginTop: 4, display: 'block' }}>
-            Seeds: {((data.grandTotal.accompSeeds / data.grandTotal.targetSeeds) * 100).toFixed(1)}% · Fert: {(((data.grandTotal.accompFertH + data.grandTotal.accompFertI) / (data.grandTotal.targetFertH + data.grandTotal.targetFertI)) * 100).toFixed(1)}% · Biofert: {(data.grandTotal.targetBiofert > 0 ? ((data.grandTotal.accompBiofert / data.grandTotal.targetBiofert) * 100).toFixed(1) : 0)}%
-          </span>
-        </article>
-      </div>
+        <div style={{ width: '100%', height: 260 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={chartConfig.rows}
+              margin={{ top: 22, right: 16, left: 4, bottom: 4 }}
+              barGap={8}
+            >
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis
+                dataKey="label"
+                tick={{ fontSize: 12, fontWeight: 700, fill: '#102b21' }}
+              />
+              <YAxis
+                tick={{ fontSize: 11, fill: '#64748b' }}
+                tickFormatter={(v) => {
+                  const n = Number(v) || 0;
+                  return n >= 1000 ? `${(n / 1000).toFixed(0)}K ha` : `${n} ha`;
+                }}
+                width={62}
+              />
+              <Tooltip
+                labelFormatter={(label) => {
+                  const row = chartConfig.rows.find((c) => c.label === label);
+                  return row ? `${label} (${row.rate.toFixed(2)}% Accomplished)` : String(label);
+                }}
+                formatter={(val) => `${(Number(val) || 0).toLocaleString()} ha`}
+              />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar
+                dataKey="target"
+                name="Regional Target (ha)"
+                fill="#d4a937"
+                radius={[5, 5, 0, 0]}
+                maxBarSize={54}
+              />
+              <Bar
+                dataKey="accomp"
+                name="Accomplished Area (ha)"
+                fill="#17392b"
+                radius={[5, 5, 0, 0]}
+                maxBarSize={54}
+              >
+                <LabelList
+                  dataKey="rateLabel"
+                  position="top"
+                  style={{ fontSize: 11, fontWeight: 700, fill: '#17392b' }}
+                />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </section>
 
       {/* 2. NAVIGATION BAR & TOOLBAR */}
       <div
