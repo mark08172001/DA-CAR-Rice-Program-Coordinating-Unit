@@ -8,6 +8,7 @@ export interface SubInterventionItem {
   unit: string;
   deliveredTarget: number;
   deliveredActual: number;
+  balance?: number; // Column J - Balance
   distributedQty: number;
   distributedArea: number;
 }
@@ -16,6 +17,7 @@ export interface ProvinceInterventionData {
   province: string;
   target: number; // Column D (Ha)
   accomp: number; // Column M - Equivalent area (ha)
+  balance?: number; // Column J - Balance
   rate: number;   // Accomp / Target %
   interventions: SubInterventionItem[];
 }
@@ -275,6 +277,7 @@ export async function fetchDrySeasonData(): Promise<DrySeasonSheetData> {
       const cols = rawRows[i];
       const a = (cols[0] || '').trim().toUpperCase();
       const d = parseNum(cols[3]);
+      const j = parseNum(cols[9]);
       const m = parseNum(cols[12]);
 
       if (sectionKeys.includes(a)) {
@@ -298,13 +301,14 @@ export async function fetchDrySeasonData(): Promise<DrySeasonSheetData> {
           province: a,
           target: d,
           accomp: m,
+          balance: j,
           rate: Math.round(rate * 100) / 100,
           interventions: [],
         };
         continue;
       }
 
-      const intervName = (cols[4] || cols[0] || '').trim();
+      const intervName = (cols[4] || '').trim();
       if (
         intervName &&
         !PROVINCES_LIST.includes(intervName.toUpperCase() as any) &&
@@ -318,6 +322,7 @@ export async function fetchDrySeasonData(): Promise<DrySeasonSheetData> {
           unit: cols[5] || '',
           deliveredTarget: parseNum(cols[6]),
           deliveredActual: parseNum(cols[7]),
+          balance: j,
           distributedQty: parseNum(cols[11]),
           distributedArea: parseNum(cols[12]),
         });

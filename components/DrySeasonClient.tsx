@@ -582,6 +582,27 @@ export default function DrySeasonClient({ initialData }: Props) {
     province: string;
     category: CommodityTabKey;
   } | null>(null);
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const toggleProductFilter = (productName: string) => {
+    setSelectedProducts((prev) =>
+      prev.includes(productName)
+        ? prev.filter((p) => p !== productName)
+        : [...prev, productName]
+    );
+  };
+
+  React.useEffect(() => {
+    setSelectedProducts([]);
+  }, [activeTab]);
+
+  React.useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const toggleCellExpand = (province: string, category: CommodityTabKey) => {
     if (expandedCell?.province === province && expandedCell?.category === category) {
@@ -710,16 +731,62 @@ export default function DrySeasonClient({ initialData }: Props) {
     return data.categories.find((c) => c.id === activeTab);
   }, [data.categories, activeTab]);
 
+  const availableProducts = useMemo<string[]>(() => {
+    if (!activeCategory) return [];
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const prov of activeCategory.provinces) {
+      for (const item of prov.interventions) {
+        const name = item.name.trim();
+        if (name && !seen.has(name)) {
+          seen.add(name);
+          list.push(name);
+        }
+      }
+    }
+    return list;
+  }, [activeCategory]);
+
   const filteredCategoryProvinces = useMemo<ProvinceInterventionData[]>(() => {
     if (!activeCategory) return [];
-    if (!deferredSearchTerm.trim()) return activeCategory.provinces;
+
+    const hasProductFilter = selectedProducts.length > 0;
+    const selectedSet = new Set(selectedProducts);
     const term = deferredSearchTerm.toLowerCase().trim();
-    return activeCategory.provinces.filter((p) => {
-      const matchProv = p.province.toLowerCase().includes(term);
-      const matchInterv = p.interventions.some((i) => i.name.toLowerCase().includes(term));
-      return matchProv || matchInterv;
-    });
-  }, [activeCategory, deferredSearchTerm]);
+
+    return activeCategory.provinces
+      .filter((p) => {
+        if (!term) return true;
+        const matchProv = p.province.toLowerCase().includes(term);
+        const matchInterv = p.interventions.some((i) => i.name.toLowerCase().includes(term));
+        return matchProv || matchInterv;
+      })
+      .map((p) => {
+        if (!hasProductFilter) return p;
+
+        const matchedInterventions = p.interventions.filter((i) =>
+          selectedSet.has(i.name.trim())
+        );
+        const filteredAccomp = matchedInterventions.reduce(
+          (sum, i) => sum + (i.distributedArea || 0),
+          0
+        );
+        const filteredBalance = matchedInterventions.reduce(
+          (sum, i) => sum + (i.balance ?? 0),
+          0
+        );
+        const filteredRate =
+          p.target > 0 ? Math.round((filteredAccomp / p.target) * 10000) / 100 : 0;
+
+        return {
+          ...p,
+          accomp: filteredAccomp,
+          balance: filteredBalance,
+          rate: filteredRate,
+          interventions: matchedInterventions,
+        };
+      });
+  }, [activeCategory, deferredSearchTerm, selectedProducts]);
 
   // Drawer data calculations
   const drawerCategory = useMemo(() => {
@@ -897,25 +964,29 @@ export default function DrySeasonClient({ initialData }: Props) {
           </div>
         </div>
 
-        <div style={{ width: '100%', height: 260 }}>
+        <div style={{ width: '100%', height: isMobile ? 285 : 260 }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartConfig.rows}
-              margin={{ top: 26, right: 16, left: 4, bottom: 4 }}
-              barGap={12}
+              margin={{ top: 26, right: isMobile ? 8 : 16, left: isMobile ? 0 : 4, bottom: isMobile ? 8 : 4 }}
+              barGap={isMobile ? 4 : 12}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis
                 dataKey="label"
-                tick={{ fontSize: 12, fontWeight: 700, fill: '#102b21' }}
+                interval={0}
+                angle={isMobile ? -25 : 0}
+                textAnchor={isMobile ? 'end' : 'middle'}
+                height={isMobile ? 56 : 30}
+                tick={{ fontSize: isMobile ? 10 : 12, fontWeight: 700, fill: '#102b21' }}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: '#64748b' }}
+                tick={{ fontSize: isMobile ? 10 : 11, fill: '#64748b' }}
                 tickFormatter={(v) => {
                   const n = Number(v) || 0;
-                  return n >= 1000 ? `${(n / 1000).toFixed(0)}K ha` : `${n} ha`;
+                  return n >= 1000 ? `${(n / 1000).toFixed(0)}K${isMobile ? '' : ' ha'}` : `${n}${isMobile ? '' : ' ha'}`;
                 }}
-                width={62}
+                width={isMobile ? 42 : 62}
               />
               <Tooltip
                 labelFormatter={(label) => {
@@ -924,13 +995,13 @@ export default function DrySeasonClient({ initialData }: Props) {
                 }}
                 formatter={(val) => `${(Number(val) || 0).toLocaleString()} ha`}
               />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: isMobile ? 11 : 12 }} />
               <Bar
                 dataKey="target"
                 name="Regional Target (ha)"
                 fill="#d4a937"
                 radius={[5, 5, 0, 0]}
-                maxBarSize={58}
+                maxBarSize={isMobile ? 30 : 58}
               >
                 <LabelList
                   dataKey="target"
@@ -939,16 +1010,21 @@ export default function DrySeasonClient({ initialData }: Props) {
                     const y = Number(props.y) || 0;
                     const width = Number(props.width) || 0;
                     const val = Number(props.value) || 0;
+                    const labelText = isMobile
+                      ? val >= 1000
+                        ? `${(val / 1000).toFixed(1)}K`
+                        : `${val}`
+                      : `${val.toLocaleString()} ha`;
                     return (
                       <text
                         x={x + width / 2}
                         y={y - 6}
                         textAnchor="middle"
                         fill="#7a5c12"
-                        fontSize={11}
+                        fontSize={isMobile ? 9.5 : 11}
                         fontWeight={700}
                       >
-                        {`${val.toLocaleString()} ha`}
+                        {labelText}
                       </text>
                     );
                   }}
@@ -959,7 +1035,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                 name="Accomplished Area (ha)"
                 fill="#17392b"
                 radius={[5, 5, 0, 0]}
-                maxBarSize={58}
+                maxBarSize={isMobile ? 30 : 58}
               >
                 <LabelList
                   dataKey="rateLabel"
@@ -973,7 +1049,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                         y={y - 6}
                         textAnchor="middle"
                         fill="#17392b"
-                        fontSize={11}
+                        fontSize={isMobile ? 9.5 : 11}
                         fontWeight={700}
                       >
                         {String(props.value ?? '')}
@@ -1369,20 +1445,105 @@ export default function DrySeasonClient({ initialData }: Props) {
       {/* ------------------------------------------------------------------ */}
       {/* TAB 2, 3, 4: DETAILED INTERVENTION BREAKDOWN                       */}
       {/* ------------------------------------------------------------------ */}
-      {activeTab !== 'total' && activeCategory && (
+      {activeTab !== 'total' && activeCategory && (() => {
+        const displayTarget = filteredCategoryProvinces.reduce((s, p) => s + p.target, 0);
+        const displayAccomp = filteredCategoryProvinces.reduce((s, p) => s + p.accomp, 0);
+        const displayBalance = filteredCategoryProvinces.reduce(
+          (s, p) => s + (p.balance ?? Math.max(0, p.target - p.accomp)),
+          0
+        );
+        const displayRate = displayTarget > 0 ? (displayAccomp / displayTarget) * 100 : 0;
+
+        return (
         <div style={{ background: '#ffffff', border: '1px solid #c5d6c3', borderTop: '4px solid #17392b', borderRadius: 12, overflow: 'hidden', boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)' }}>
-          <div style={{ padding: '14px 18px', background: '#f4f7f4', borderBottom: '1px solid #c5d6c3', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-            <div>
-              <h3 style={{ fontSize: 16, fontWeight: 800, color: '#102b21', margin: 0 }}>
+          <div
+            style={{
+              padding: '12px 16px',
+              background: '#f4f7f4',
+              borderBottom: '1px solid #c5d6c3',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'nowrap',
+              gap: 12,
+              overflowX: 'auto',
+            }}
+          >
+            <div style={{ flexShrink: 0 }}>
+              <h3 style={{ fontSize: 15, fontWeight: 800, color: '#102b21', margin: 0, whiteSpace: 'nowrap' }}>
                 {activeCategory.name} — Target vs Accomplishment
               </h3>
-              <p style={{ fontSize: 12, color: '#4b6356', margin: '4px 0 0' }}>
-                Detailed provincial operational targets and accomplishments with individual variety and input sub-items.
+              <p style={{ fontSize: 11.5, color: '#4b6356', margin: '2px 0 0', whiteSpace: 'nowrap' }}>
+                Detailed provincial operational targets and accomplishments
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontSize: 12, color: '#4b6356' }}>
-                Target: <strong style={{ color: '#7a5c12' }}>{activeCategory.target.toLocaleString()} ha</strong> · Accomp: <strong style={{ color: '#17392b' }}>{activeCategory.accomp.toLocaleString()} ha</strong> ({activeCategory.rate.toFixed(2)}%)
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'nowrap', flexShrink: 0 }}>
+              {/* Multi-Select Product Filter (Column E products for active tab) */}
+              {availableProducts.length > 0 && (
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 3,
+                    padding: 3,
+                    borderRadius: 8,
+                    background: '#ffffff',
+                    border: '1px solid #c5d6c3',
+                    flexWrap: 'nowrap',
+                    flexShrink: 0,
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProducts([])}
+                    style={{
+                      padding: '4px 8px',
+                      borderRadius: 6,
+                      border: 'none',
+                      fontSize: 10.5,
+                      fontWeight: selectedProducts.length === 0 ? 700 : 600,
+                      background: selectedProducts.length === 0 ? '#17392b' : 'transparent',
+                      color: selectedProducts.length === 0 ? '#ffffff' : '#4b6356',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    All Products
+                  </button>
+                  {availableProducts.map((productName) => {
+                    const isActive = selectedProducts.includes(productName);
+                    return (
+                      <button
+                        key={productName}
+                        type="button"
+                        onClick={() => toggleProductFilter(productName)}
+                        style={{
+                          padding: '4px 8px',
+                          borderRadius: 6,
+                          border: isActive ? '1px solid #17392b' : '1px solid transparent',
+                          fontSize: 10.5,
+                          fontWeight: isActive ? 700 : 600,
+                          background: isActive ? '#205039' : 'transparent',
+                          color: isActive ? '#ffffff' : '#4b6356',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 3,
+                          whiteSpace: 'nowrap',
+                        }}
+                        title={`Toggle ${productName} (multi-select)`}
+                      >
+                        {isActive && <span>✓</span>}
+                        <span>{productName}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <span style={{ fontSize: 11.5, color: '#4b6356', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                Target: <strong style={{ color: '#7a5c12' }}>{displayTarget.toLocaleString()} ha</strong> · Accomp: <strong style={{ color: '#17392b' }}>{displayAccomp.toLocaleString()} ha</strong> ({displayRate.toFixed(2)}%)
               </span>
             </div>
           </div>
@@ -1402,7 +1563,7 @@ export default function DrySeasonClient({ initialData }: Props) {
                 {filteredCategoryProvinces.map((prov) => {
                   const isExpanded = Boolean(expandedProvinces[prov.province]);
                   const hasSub = prov.interventions.length > 0;
-                  const balance = prov.target - prov.accomp;
+                  const balance = prov.balance ?? Math.max(0, prov.target - prov.accomp);
 
                   return (
                     <React.Fragment key={prov.province}>
@@ -1444,8 +1605,8 @@ export default function DrySeasonClient({ initialData }: Props) {
                         <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: '#17392b' }}>
                           {prov.accomp.toLocaleString()} ha
                         </td>
-                        <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: balance < 0 ? '#a33f32' : '#4b6356' }}>
-                          {balance < 0 ? `-${Math.abs(balance).toLocaleString()}` : balance.toLocaleString()} ha
+                        <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600, color: balance < 0 ? '#a33f32' : balance === 0 ? '#17392b' : '#4b6356' }}>
+                          {balance < 0 ? `-${Math.abs(balance).toLocaleString()}` : balance.toLocaleString()}
                         </td>
                         <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
@@ -1501,23 +1662,24 @@ export default function DrySeasonClient({ initialData }: Props) {
                 <tr style={{ background: '#f4f7f4', borderTop: '2px solid #17392b', fontWeight: 800 }}>
                   <td style={{ padding: '14px 16px', color: '#102b21' }}>{activeCategory.name} TOTAL</td>
                   <td style={{ padding: '14px 16px', textAlign: 'right', color: '#7a5c12', fontSize: 14 }}>
-                    {activeCategory.target.toLocaleString()} ha
+                    {displayTarget.toLocaleString()} ha
                   </td>
                   <td style={{ padding: '14px 16px', textAlign: 'right', color: '#17392b', fontSize: 14 }}>
-                    {activeCategory.accomp.toLocaleString()} ha
+                    {displayAccomp.toLocaleString()} ha
                   </td>
-                  <td style={{ padding: '14px 16px', textAlign: 'right', color: (activeCategory.target - activeCategory.accomp) < 0 ? '#a33f32' : '#4b6356', fontSize: 14 }}>
-                    {(activeCategory.target - activeCategory.accomp) < 0 ? `-${Math.abs(activeCategory.target - activeCategory.accomp).toLocaleString()}` : (activeCategory.target - activeCategory.accomp).toLocaleString()} ha
+                  <td style={{ padding: '14px 16px', textAlign: 'right', color: displayBalance < 0 ? '#a33f32' : displayBalance === 0 ? '#17392b' : '#4b6356', fontSize: 14 }}>
+                    {displayBalance < 0 ? `-${Math.abs(displayBalance).toLocaleString()}` : displayBalance.toLocaleString()}
                   </td>
                   <td style={{ padding: '14px 16px', textAlign: 'center', color: '#17392b', fontSize: 13, background: '#e9f0e8' }}>
-                    {activeCategory.rate.toFixed(2)}%
+                    {displayRate.toFixed(2)}%
                   </td>
                 </tr>
               </tfoot>
             </table>
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* 4. PROVINCE INTERVENTION SIDEBAR DRAWER (IMAGE 2 DESIGN WITH SMOOTH ANIMATION) */}
       {(drawerState.isOpen || isDrawerClosing) && (
