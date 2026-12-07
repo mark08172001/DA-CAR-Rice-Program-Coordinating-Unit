@@ -901,8 +901,8 @@ export default function DrySeasonClient({ initialData }: Props) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartConfig.rows}
-              margin={{ top: 22, right: 16, left: 4, bottom: 4 }}
-              barGap={8}
+              margin={{ top: 26, right: 16, left: 4, bottom: 4 }}
+              barGap={12}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
               <XAxis
@@ -930,19 +930,56 @@ export default function DrySeasonClient({ initialData }: Props) {
                 name="Regional Target (ha)"
                 fill="#d4a937"
                 radius={[5, 5, 0, 0]}
-                maxBarSize={54}
-              />
+                maxBarSize={58}
+              >
+                <LabelList
+                  dataKey="target"
+                  content={(props) => {
+                    const x = Number(props.x) || 0;
+                    const y = Number(props.y) || 0;
+                    const width = Number(props.width) || 0;
+                    const val = Number(props.value) || 0;
+                    return (
+                      <text
+                        x={x + width / 2}
+                        y={y - 6}
+                        textAnchor="middle"
+                        fill="#7a5c12"
+                        fontSize={11}
+                        fontWeight={700}
+                      >
+                        {`${val.toLocaleString()} ha`}
+                      </text>
+                    );
+                  }}
+                />
+              </Bar>
               <Bar
                 dataKey="accomp"
                 name="Accomplished Area (ha)"
                 fill="#17392b"
                 radius={[5, 5, 0, 0]}
-                maxBarSize={54}
+                maxBarSize={58}
               >
                 <LabelList
                   dataKey="rateLabel"
-                  position="top"
-                  style={{ fontSize: 11, fontWeight: 700, fill: '#17392b' }}
+                  content={(props) => {
+                    const x = Number(props.x) || 0;
+                    const y = Number(props.y) || 0;
+                    const width = Number(props.width) || 0;
+                    return (
+                      <text
+                        x={x + width / 2}
+                        y={y - 6}
+                        textAnchor="middle"
+                        fill="#17392b"
+                        fontSize={11}
+                        fontWeight={700}
+                      >
+                        {String(props.value ?? '')}
+                      </text>
+                    );
+                  }}
                 />
               </Bar>
             </BarChart>
