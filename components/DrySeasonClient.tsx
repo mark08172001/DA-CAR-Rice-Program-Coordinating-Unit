@@ -666,7 +666,7 @@ export default function DrySeasonClient({ initialData }: Props) {
     setExpandedProvinces((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  // Continuous background auto-sync (polls every 30s + syncs on tab focus)
+  // Continuous background auto-sync (polls every 15s + syncs on tab focus)
   React.useEffect(() => {
     let isMounted = true;
 
@@ -687,7 +687,7 @@ export default function DrySeasonClient({ initialData }: Props) {
       }
     };
 
-    const intervalId = setInterval(fetchLatest, 30000);
+    const intervalId = setInterval(fetchLatest, 15000);
     const handleFocus = () => {
       fetchLatest();
     };

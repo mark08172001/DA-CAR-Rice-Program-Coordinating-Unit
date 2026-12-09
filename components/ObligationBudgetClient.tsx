@@ -1836,7 +1836,7 @@ export default function ObligationBudgetClient({
   useEffect(() => {
     const intervalTimer = setInterval(() => {
       syncLatestData();
-    }, 30000);
+    }, 15000);
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') {

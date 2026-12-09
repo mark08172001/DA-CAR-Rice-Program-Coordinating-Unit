@@ -197,7 +197,7 @@ export default function ObligationDashboardClient({
       }
     };
 
-    const interval = setInterval(fetchLatest, 20000);
+    const interval = setInterval(fetchLatest, 15000);
     const handleFocus = () => {
       fetchLatest();
     };

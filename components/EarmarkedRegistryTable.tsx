@@ -119,10 +119,10 @@ export default function EarmarkedRegistryTable({
     // Initial fetch on mount
     fetchEarmarkData(true);
 
-    // Automatically sync in background every 30 seconds
+    // Automatically sync in background every 15 seconds
     const interval = setInterval(() => {
       fetchEarmarkData(false);
-    }, 30000);
+    }, 15000);
 
     // Auto-sync when returning to the tab
     const handleFocus = () => {
