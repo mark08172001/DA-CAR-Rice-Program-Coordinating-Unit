@@ -53,6 +53,7 @@ export default function RiceHeroHeader() {
 
   const isFinancialReport = pathname.startsWith('/rice/reports') || pathname === '/';
   const isObligation = pathname.startsWith('/rice/balances');
+  const isObligationMain = isObligation && !pathname.startsWith('/rice/balances/dashboard');
   const isDisbursement = pathname.startsWith('/rice/disbursement');
   const isDeliveries = pathname.includes('/rice/physical/deliveries');
   const isDrySeason = pathname.includes('/rice/physical/ds-2026-2027');
@@ -67,7 +68,7 @@ export default function RiceHeroHeader() {
     isPhysicalDashboard ||
     isDeliveries ||
     isDrySeason;
-  const isCompact = !description;
+  const isCompact = !description && !isObligationMain;
 
   return (
     <div
