@@ -82,13 +82,18 @@ export async function POST(request: NextRequest) {
       exportUrl = `https://docs.google.com/spreadsheets/d/${parsed.spreadsheetId}/export?format=csv&gid=${parsed.gid}`;
     }
 
-    // Fetch the CSV export from Google
-    const response = await fetch(exportUrl, {
+    const separator = exportUrl.includes('?') ? '&' : '?';
+    const cacheBusterUrl = `${exportUrl}${separator}_cb=${Date.now()}`;
+
+    // Fetch the CSV export from Google (bypassing CDN/proxy caches)
+    const response = await fetch(cacheBusterUrl, {
       method: 'GET',
       headers: {
         'User-Agent':
           'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         Accept: 'text/csv, application/csv, text/plain, */*',
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        Pragma: 'no-cache',
       },
       cache: 'no-store',
       redirect: 'follow',

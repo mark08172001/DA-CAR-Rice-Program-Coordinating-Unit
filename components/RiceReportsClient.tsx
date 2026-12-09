@@ -40,7 +40,6 @@ export default function RiceReportsClient({ initialRows, initialCategory }: Prop
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed.url) setGSheetUrl(parsed.url);
-        if (typeof parsed.interval === 'number') setAutoSyncInterval(parsed.interval);
         if (parsed.lastSyncedAt) setLastSyncedAt(parsed.lastSyncedAt);
       }
     } catch {}
