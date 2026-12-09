@@ -186,8 +186,8 @@ function LoginForm() {
               />
             </span>
           </Link>
-          <span className="auth-republic">Republic of the Philippines</span>
-          <h1 className="auth-title">Department of Agriculture</h1>
+          <span className="auth-republic" style={{ color: '#c29424', fontWeight: 800 }}>DA-RFO-CAR</span>
+          <h1 className="auth-title" style={{ color: '#102b21' }}>Department of Agriculture</h1>
           <p className="auth-subtitle">Rice Program Coordinating Unit · Cordillera Administrative Region</p>
           <div className="auth-badge">
             <ShieldCheck size={14} />
@@ -301,7 +301,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-          <div style={{ color: '#136c38', fontWeight: 600 }}>Loading login...</div>
+          <div style={{ color: '#17392b', fontWeight: 600 }}>Loading login...</div>
         </div>
       }
     >

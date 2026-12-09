@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import PortalSidebar from './PortalSidebar';
 import PortalTopBar from './PortalTopBar';
+import MobileAppChrome from './MobileAppChrome';
 import Footer from './Footer';
 import ModuleAccessGuard from './ModuleAccessGuard';
 import CircleLoading from './CircleLoading';
@@ -308,6 +309,11 @@ export default function PortalShell({ children }: PortalShellProps) {
 
       {/* Main Content Area */}
       <div className="portal-main-wrapper">
+        <MobileAppChrome
+          onOpenDrawer={() => setSidebarOpen(true)}
+          currentUser={currentUser}
+          currentAccount={currentAccount}
+        />
         <PortalTopBar
           onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
           isCollapsed={isCollapsed}
