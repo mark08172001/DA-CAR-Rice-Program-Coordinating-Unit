@@ -22,6 +22,7 @@ import {
   TableProperties,
   ArrowRight,
   X,
+  Download,
 } from 'lucide-react';
 
 interface Props {
@@ -63,6 +64,7 @@ export default function RiceCategoryFinancialReport({
 }: Props) {
   // Default to initialCategory if specified (e.g. INS RICE), else Grand Total view
   const [activeCategory, setActiveCategory] = useState<CategoryType>(() => resolveCategory(initialCategory));
+  const [hoveredBarIdx, setHoveredBarIdx] = useState<number | null>(null);
   const [selectedRc, setSelectedRc] = useState<string>('');
   const [selectedFund, setSelectedFund] = useState<string>(''); // Default: All Funds Summed (Grand Total: ₱731.74M)
   const [grandTotalTableView, setGrandTotalTableView] = useState<'categories' | 'lineItems'>('categories');
@@ -220,15 +222,6 @@ export default function RiceCategoryFinancialReport({
     setActiveCategory(cat);
     setSelectedRc('');
     setCatChangeKey((k) => k + 1);
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      if (cat === 'ALL RICE (GRAND TOTAL)') {
-        url.searchParams.delete('category');
-      } else {
-        url.searchParams.set('category', cat);
-      }
-      window.history.replaceState(null, '', url.toString());
-    }
   };
 
   // Format money standard
@@ -664,16 +657,45 @@ export default function RiceCategoryFinancialReport({
     return fullRc;
   };
 
-  // Bar chart metrics array (Department of Agriculture Forest Green & Harvest Gold palette)
+  // Bar chart metrics array (Matched to DA-RFO-CAR Forest Green, Sage, Harvest Gold & Maroon KPI palette)
   const barChartData = [
-    { label: 'ALLOCATION', value: stats.allocation, color: '#c9dcc7', border: '#17392b' },
-    { label: 'OBLIGATION', value: stats.obligation, color: '#d4e8d2', border: '#205039' },
-    { label: 'UNOBLIGATED', value: stats.unobligated, color: '#f5e6bd', border: '#c29424' },
-    { label: 'EARMARK', value: stats.earmark, color: '#dce5df', border: '#4b6356' },
-    { label: 'UNALLOCATED', value: stats.unallocated, color: '#eed6cf', border: '#a33f32' },
-    { label: 'DISBURSEMENT', value: stats.disbursement, color: '#cce3dc', border: '#2c6848' },
-    { label: 'UNPAID', value: stats.unpaid, color: '#f8f0d9', border: '#d4a937' },
+    { label: 'ALLOCATION', value: stats.allocation, color: '#17392b', border: '#0f291e', rateText: '100% Base' },
+    { label: 'OBLIGATION', value: stats.obligation, color: '#245840', border: '#17392b', rateText: `${stats.obligationRate.toFixed(2)}% of Allocation` },
+    { label: 'UNOBLIGATED', value: stats.unobligated, color: '#c29424', border: '#9c7519', rateText: `${stats.unobligatedRate.toFixed(2)}% of Allocation` },
+    { label: 'EARMARK', value: stats.earmark, color: '#4b6356', border: '#35483e', rateText: `${stats.earmarkRate.toFixed(2)}% of Unobligated` },
+    { label: 'UNALLOCATED', value: stats.unallocated, color: '#8f2d26', border: '#6e201b', rateText: `${stats.unallocatedRate.toFixed(2)}% of Unobligated` },
+    { label: 'DISBURSEMENT', value: stats.disbursement, color: '#2c6848', border: '#1d4731', rateText: `${stats.disbursementRate.toFixed(2)}% of Obligation` },
+    { label: 'UNPAID', value: stats.unpaid, color: '#d4a937', border: '#ad8724', rateText: `${stats.unpaidRate.toFixed(2)}% of Obligation` },
   ];
+
+  // Export filtered financial report as CSV
+  const handleExportCsv = () => {
+    const csvEscape = (val: string | number) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const headers = ['Description / PAP', 'Responsibility Center', 'Fund Source', 'Class', 'Allocation', 'Obligation', 'Unobligated', 'Earmark', 'Unallocated', 'Disbursement', 'Unpaid'];
+    const dataRows = filteredRows.map((r) => [
+      r.description || r.pap || activeCategory,
+      cleanRcName(r.rc || ''),
+      r.fund || r.source || '',
+      r.class || '',
+      Number(r.adjusted_allotment || 0).toFixed(2),
+      Number(r.total_obligation || 0).toFixed(2),
+      Number(r.unobligated_allotment ?? (Number(r.adjusted_allotment || 0) - Number(r.total_obligation || 0))).toFixed(2),
+      Number(r.earmark || 0).toFixed(2),
+      Number(r.unallocated_allotment ?? 0).toFixed(2),
+      Number(r.disbursement || 0).toFixed(2),
+      Number(r.unpaid ?? Math.max(0, Number(r.total_obligation || 0) - Number(r.disbursement || 0))).toFixed(2),
+    ]);
+    const csvContent = [headers, ...dataRows].map((row) => row.map(csvEscape).join(',')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `rice-financial-report-2026-${activeCategory.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
 
   // Dynamic maximum value for Bar Chart ceiling
   const rawMax = Math.max(...barChartData.map((d) => Math.max(0, d.value)), 0);
@@ -716,6 +738,41 @@ export default function RiceCategoryFinancialReport({
           </div>
 
           <div className="top-header-right">
+            {/* Subtle Live Sync Status Pill */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '4px 10px',
+                borderRadius: 999,
+                fontSize: 11.5,
+                fontWeight: 600,
+                background: '#edf4ef',
+                border: '1px solid #c6d7cc',
+                color: '#17392b',
+                whiteSpace: 'nowrap',
+              }}
+              title="Automatically syncs live every 15 seconds"
+            >
+              <span
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: '50%',
+                  background: isLiveSyncing ? '#d4a937' : '#2c6848',
+                  display: 'inline-block',
+                }}
+              />
+              <span>
+                {isLiveSyncing
+                  ? 'Syncing...'
+                  : lastSyncedAt
+                    ? `Live · ${new Date(lastSyncedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+                    : 'Live · 15s'}
+              </span>
+            </div>
+
             {/* Financial Overview Summary Button */}
             <button
               type="button"
@@ -826,16 +883,50 @@ export default function RiceCategoryFinancialReport({
                         </span>
                       </div>
 
-                      {/* Bar pillar */}
-                      <div className="bar-pillar-track">
+                      {/* Bar pillar with hover tooltip */}
+                      <div
+                        className="bar-pillar-track"
+                        style={{ position: 'relative' }}
+                        onMouseEnter={() => setHoveredBarIdx(idx)}
+                        onMouseLeave={() => setHoveredBarIdx(null)}
+                      >
+                        {hoveredBarIdx === idx && (
+                          <div
+                            style={{
+                              position: 'absolute',
+                              bottom: `calc(${Math.max(2, heightPercent)}% + 8px)`,
+                              left: '50%',
+                              transform: 'translateX(-50%)',
+                              background: '#0f291e',
+                              color: '#ffffff',
+                              padding: '6px 10px',
+                              borderRadius: 8,
+                              fontSize: 11,
+                              fontWeight: 600,
+                              whiteSpace: 'nowrap',
+                              zIndex: 25,
+                              boxShadow: '0 6px 16px rgba(15,41,30,0.28)',
+                              pointerEvents: 'none',
+                              textAlign: 'center',
+                              border: '1px solid rgba(212,169,55,0.45)',
+                            }}
+                          >
+                            <div style={{ color: '#f5d26b', fontSize: 10, letterSpacing: '0.04em' }}>{bar.label}</div>
+                            <div style={{ fontSize: 12, fontWeight: 700 }}>
+                              ₱{bar.value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </div>
+                            <div style={{ fontSize: 10, color: '#cbd5e1' }}>{bar.rateText}</div>
+                          </div>
+                        )}
                         <div
                           className="bar-pillar-fill"
                           style={{
                             height: `${Math.max(2, heightPercent)}%`,
                             backgroundColor: bar.color,
                             borderColor: bar.border,
+                            transform: hoveredBarIdx === idx ? 'scaleY(1.02)' : undefined,
+                            filter: hoveredBarIdx === idx ? 'brightness(1.1)' : undefined,
                           }}
-                          title={`${bar.label}: ₱${bar.value.toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
                         />
                       </div>
 
@@ -957,28 +1048,51 @@ export default function RiceCategoryFinancialReport({
             )}
           </div>
 
-          {/* Under Grand Total: Table View Switcher (5-Category Summary vs Detailed Line Items) */}
-          {activeCategory === 'ALL RICE (GRAND TOTAL)' && (
-            <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-              <span style={{ fontSize: 12, fontWeight: 600, color: '#0f291e' }}>View:</span>
-              <button
-                type="button"
-                onClick={() => setGrandTotalTableView('categories')}
-                className={`view-mode-tab-btn ${grandTotalTableView === 'categories' ? 'active' : ''}`}
-                style={{ padding: '4px 10px', fontSize: 12 }}
-              >
-                4-Category Summary
-              </button>
-              <button
-                type="button"
-                onClick={() => setGrandTotalTableView('lineItems')}
-                className={`view-mode-tab-btn ${grandTotalTableView === 'lineItems' ? 'active' : ''}`}
-                style={{ padding: '4px 10px', fontSize: 12 }}
-              >
-                All Line Items ({filteredRows.length})
-              </button>
-            </div>
-          )}
+          {/* Right Actions: View Switcher + Export CSV */}
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            {activeCategory === 'ALL RICE (GRAND TOTAL)' && (
+              <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                <span style={{ fontSize: 12, fontWeight: 600, color: '#0f291e' }}>View:</span>
+                <button
+                  type="button"
+                  onClick={() => setGrandTotalTableView('categories')}
+                  className={`view-mode-tab-btn ${grandTotalTableView === 'categories' ? 'active' : ''}`}
+                  style={{ padding: '4px 10px', fontSize: 12 }}
+                >
+                  4-Category Summary
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGrandTotalTableView('lineItems')}
+                  className={`view-mode-tab-btn ${grandTotalTableView === 'lineItems' ? 'active' : ''}`}
+                  style={{ padding: '4px 10px', fontSize: 12 }}
+                >
+                  All Line Items ({filteredRows.length})
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="view-mode-tab-btn"
+              style={{
+                padding: '5px 11px',
+                fontSize: 12,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                background: '#f8fafc',
+                borderColor: '#cbd5e1',
+                color: '#0f291e',
+                fontWeight: 600,
+              }}
+              title="Download filtered table as CSV"
+            >
+              <Download size={13} />
+              <span>Export CSV</span>
+            </button>
+          </div>
         </div>
 
         {/* BOTTOM TABLE: GREEN STYLED BREAKDOWN TABLE */}

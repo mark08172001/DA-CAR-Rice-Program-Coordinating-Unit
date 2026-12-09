@@ -105,24 +105,6 @@ export default async function AdminManagementPage() {
               </Link>
             </article>
 
-            {/* Tool 2: Profile Database & Registered Users */}
-            <article className="admin-tool-card">
-              <div className="tool-icon-wrap green" style={{ background: '#dcfce7', color: '#15803d' }}>
-                <UserCheck size={22} />
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                <span className="sidebar-role-tag role-super_admin" style={{ fontSize: 10 }}>PUBLIC.PROFILES</span>
-              </div>
-              <h3>Profile Database & Registered Users</h3>
-              <p>
-                Access the PostgreSQL profiles table, inspect registered personnel, toggle approval status, and manage clearances.
-              </p>
-              <Link href="/admin/profiles" className="section-link">
-                <span>Access Profile Database</span>
-                <ArrowRight size={14} />
-              </Link>
-            </article>
-
           </div>
         </div>
       </section>

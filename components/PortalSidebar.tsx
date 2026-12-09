@@ -259,11 +259,7 @@ export default function PortalSidebar({
         },
       ],
     },
-    { label: 'Programs', href: '/rice/programs', icon: Wheat, requireAuth: true },
-    { label: 'Beneficiary Directory', href: '/rice/farmers', icon: Users, requireBeneficiary: true },
-    { label: 'Commodity Claims', href: '/commodity-claims', icon: Package, requireBeneficiary: true },
     { label: 'Staff Access Control', href: '/admin/users', icon: UserCheck, requireAdmin: true },
-    { label: 'Profile Database', href: '/admin/profiles', icon: Users, requireAdmin: true },
   ];
 
   const userRole = (profile?.role || user?.user_metadata?.role || (user?.email === 'super.admin@car.da.gov.ph' ? 'super_admin' : 'staff')).toLowerCase();
@@ -680,15 +676,6 @@ export default function PortalSidebar({
               >
                 <LogIn size={15} />
                 <span>Sign In</span>
-              </Link>
-              <Link
-                href="/signup"
-                className="button button-light sidebar-btn sidebar-btn-outline"
-                onClick={onClose}
-                title="Register"
-              >
-                <UserPlus size={15} />
-                <span>Register</span>
               </Link>
             </div>
           </div>

@@ -36,11 +36,7 @@ function getMobilePageTitle(pathname: string): string {
   if (pathname.startsWith('/rice/physical/summary-of-supplies')) return 'Summary of Supplies';
   if (pathname.startsWith('/rice/physical/deliveries')) return 'Delivery Sites';
   if (pathname.startsWith('/rice/physical')) return 'Physical Dashboard';
-  if (pathname.startsWith('/rice/programs')) return 'Rice Programs';
-  if (pathname.startsWith('/rice/farmers')) return 'Beneficiary Directory';
-  if (pathname.startsWith('/commodity-claims')) return 'Commodity Claims';
   if (pathname.startsWith('/admin/users')) return 'Staff Access Control';
-  if (pathname.startsWith('/admin/profiles')) return 'Profile Database';
   return 'DA-RFO-CAR Portal';
 }
 
@@ -101,9 +97,6 @@ export default function MobileAppChrome({
     moreOpen ||
     pathname.startsWith('/rice/physical/ds-2026-2027-distribution-status') ||
     pathname.startsWith('/rice/physical/summary-of-supplies') ||
-    pathname.startsWith('/rice/programs') ||
-    pathname.startsWith('/rice/farmers') ||
-    pathname.startsWith('/commodity-claims') ||
     pathname.startsWith('/admin');
 
   return (

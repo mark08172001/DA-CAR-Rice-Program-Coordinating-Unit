@@ -130,15 +130,35 @@ export default function PortalTopBar({
             </nav>
           </div>
 
-          {/* Right side: 'Why This Works', Live Date Pill, Staff Sign In */}
+          {/* Right side */}
           <div className="topbar-right">
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '5px 12px',
+                borderRadius: 999,
+                fontSize: 12,
+                fontWeight: 600,
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                color: '#1e293b',
+              }}
+            >
+              <span
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: '50%',
+                  background: '#15803d',
+                  display: 'inline-block',
+                }}
+              />
+              <span>FY 2026 · DA-RFO-CAR</span>
+            </span>
 
-            <div className="topbar-date-pill">
-              <span className="topbar-date-dot"></span>
-              <span>{currentTime || 'Mon, Oct 19, 2026'}</span>
-            </div>
-
-            {user ? (
+            {user && (
               (user.role === 'super_admin' || user.email?.includes('super.admin') || user.user_metadata?.role === 'super_admin') ? (
                 <Link
                   href="/admin"
@@ -156,11 +176,6 @@ export default function PortalTopBar({
                   <span className="topbar-arrow">➔</span>
                 </Link>
               )
-            ) : (
-              <Link href="/login" className="topbar-staff-btn">
-                <span>Staff Sign In</span>
-                <span className="topbar-arrow">➔</span>
-              </Link>
             )}
           </div>
         </div>

@@ -13,67 +13,42 @@
         "mod-beneficiary",
         "mod-finance"
       ],
-      "last_sign_in_at": "2026-12-09 03:24:36",
-      "login_count": 131,
+      "last_sign_in_at": "2026-12-09 06:03:18",
+      "login_count": 133,
       "created_at": "2026-09-01T08:00:00Z",
-      "updated_at": "2026-12-09T03:24:36.337Z",
+      "updated_at": "2026-12-09T06:03:18.257Z",
       "notes": "Super Admin clearance. Unrestricted system-wide privileges."
-    },
-    {
-      "id": "f34ff53d-7819-4af8-8762-abdc29a26459",
-      "email": "permison1234@gmail.com",
-      "full_name": "mark",
-      "department": "Rice Program Coordinating Unit",
-      "role": "staff",
-      "status": "active",
-      "allowed_modules": [
-        "mod-general"
-      ],
-      "last_sign_in_at": null,
-      "login_count": 0,
-      "created_at": "2026-10-05T01:58:10.426Z",
-      "updated_at": "2026-10-12T07:16:35.739Z",
-      "notes": "Super Admin approved profile on 10/5/2026. Access granted.",
-      "permissions": {
-        "can_add_activities": false,
-        "can_edit_budget": false,
-        "can_import_beneficiaries": false,
-        "can_manage_claims": false,
-        "can_edit_programs": false,
-        "can_delete_programs": false
-      }
-    },
-    {
-      "id": "abacf72a-f147-47dd-8fe2-d464d0bafba8",
-      "email": "tester123@gmail.com",
-      "full_name": "tester",
-      "department": "Rice Program Coordinating Unit",
-      "role": "officer",
-      "status": "active",
-      "allowed_modules": [
-        "mod-general",
-        "mod-rice"
-      ],
-      "last_sign_in_at": null,
-      "login_count": 0,
-      "created_at": "2026-10-12T01:45:33.928Z",
-      "updated_at": "2026-10-14T08:13:49.334Z",
-      "notes": "Testing permissions update by Super Admin",
-      "permissions": {
-        "can_add_activities": false,
-        "can_edit_budget": false,
-        "can_import_beneficiaries": false,
-        "can_manage_claims": false,
-        "can_delete_programs": false,
-        "can_edit_programs": false
-      }
     }
   ],
   "deleted_emails": [
     "admin@car.da.gov.ph",
-    "jangmanwol0117@gmail.com"
+    "jangmanwol0117@gmail.com",
+    "permison1234@gmail.com",
+    "tester123@gmail.com"
   ],
   "login_logs": [
+    {
+      "id": "login-1796796198257",
+      "timestamp": "2026-12-09 06:03:18",
+      "email": "super.admin@car.da.gov.ph",
+      "full_name": "Regional Executive Director (Super Admin)",
+      "role": "super_admin",
+      "status": "SUCCESS",
+      "ip_address": "120.28.184.45 (Baguio RFO Node)",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "location": "Baguio City, Cordillera Administrative Region"
+    },
+    {
+      "id": "login-1796792917122",
+      "timestamp": "2026-12-09 05:08:37",
+      "email": "super.admin@car.da.gov.ph",
+      "full_name": "Regional Executive Director (Super Admin)",
+      "role": "super_admin",
+      "status": "SUCCESS",
+      "ip_address": "120.28.184.45 (Baguio RFO Node)",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "location": "Baguio City, Cordillera Administrative Region"
+    },
     {
       "id": "login-1796786676337",
       "timestamp": "2026-12-09 03:24:36",
@@ -1143,6 +1118,26 @@
     }
   ],
   "audit_logs": [
+    {
+      "id": "audit-1796792936390",
+      "timestamp": "2026-12-09 05:08:56",
+      "actor": "super.admin@car.da.gov.ph",
+      "actor_role": "SUPER_ADMIN",
+      "action_type": "USER_DELETED",
+      "target_user": "tester123@gmail.com",
+      "severity": "SECURITY",
+      "details": "Super Admin (super.admin@car.da.gov.ph) permanently deleted personnel account: tester (tester123@gmail.com, Role: OFFICER, Department: Rice Program Coordinating Unit)."
+    },
+    {
+      "id": "audit-1796792933529",
+      "timestamp": "2026-12-09 05:08:53",
+      "actor": "super.admin@car.da.gov.ph",
+      "actor_role": "SUPER_ADMIN",
+      "action_type": "USER_DELETED",
+      "target_user": "permison1234@gmail.com",
+      "severity": "SECURITY",
+      "details": "Super Admin (super.admin@car.da.gov.ph) permanently deleted personnel account: mark (permison1234@gmail.com, Role: STAFF, Department: Rice Program Coordinating Unit)."
+    },
     {
       "id": "audit-1791965629334",
       "timestamp": "2026-10-14 08:13:49",

@@ -270,15 +270,8 @@ function LoginForm() {
           </button>
         </form>
 
-        {/* Footer info & Signup Link */}
+        {/* Footer info */}
         <div className="auth-footer">
-          <p>
-            Need an officer or staff account?{' '}
-            <Link href="/signup" className="auth-link">
-              Register here
-            </Link>
-          </p>
-
           <div className="auth-back">
             <Link href="/" className="auth-back-link">
               <ArrowLeft size={14} /> Back to Public Portal

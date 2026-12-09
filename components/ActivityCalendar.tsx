@@ -1140,13 +1140,9 @@ export default function ActivityCalendar({
 
               {activeModalActivity.id?.startsWith('act-prog-') ? (
                 <div className="modal-admin-bar">
-                  <Link
-                    href="/rice/programs"
-                    className="button button-primary"
-                    style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
-                  >
-                    <Wheat size={15} /> Manage in Rice Programs Register
-                  </Link>
+                  <span style={{ fontSize: '0.85rem', color: '#475569' }}>
+                    Synced from Rice Banner Program interventions.
+                  </span>
                 </div>
               ) : canAlter ? (
                 <div className="modal-admin-bar">
