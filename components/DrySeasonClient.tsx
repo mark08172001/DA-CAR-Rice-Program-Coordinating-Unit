@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useDeferredValue } from 'react';
+import LiveSyncPill from './LiveSyncPill';
 import {
   DrySeasonSheetData,
   CategoryData,
@@ -584,6 +585,8 @@ export default function DrySeasonClient({ initialData }: Props) {
   } | null>(null);
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [isMobile, setIsMobile] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>((initialData as any)?.fetchedAt || null);
+  const [isSyncing, setIsSyncing] = useState(false);
 
   const toggleProductFilter = (productName: string) => {
     setSelectedProducts((prev) =>
@@ -672,6 +675,7 @@ export default function DrySeasonClient({ initialData }: Props) {
 
     const fetchLatest = async () => {
       try {
+        if (isMounted) setIsSyncing(true);
         const res = await fetch('/api/rice/ds-distribution', {
           cache: 'no-store',
           headers: { 'Cache-Control': 'no-cache' },
@@ -680,10 +684,13 @@ export default function DrySeasonClient({ initialData }: Props) {
           const json = await res.json();
           if (json.data) {
             setData(json.data);
+            setLastSyncedAt(new Date().toISOString());
           }
         }
       } catch (err) {
         // Silent failure in background
+      } finally {
+        if (isMounted) setIsSyncing(false);
       }
     };
 
@@ -927,6 +934,7 @@ export default function DrySeasonClient({ initialData }: Props) {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+            <LiveSyncPill lastSyncedAt={lastSyncedAt} isSyncing={isSyncing} />
             <span
               style={{
                 display: 'inline-flex',

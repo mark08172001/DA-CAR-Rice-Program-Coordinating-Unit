@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useRef, useDeferredValue } from 'react';
+import LiveSyncPill from './LiveSyncPill';
 import {
   PackageCheck,
   MapPin,
@@ -143,6 +144,8 @@ interface Props {
 export default function SummaryOfSuppliesClient({ initialData }: Props) {
   const [data, setData] = useState<SummaryOfSuppliesResult>(initialData);
   const [isMobile, setIsMobile] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(initialData.fetchedAt || null);
+  const [isSyncing, setIsSyncing] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 640px)');
@@ -162,10 +165,12 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
     const fetchLatest = async () => {
       if (typeof document !== 'undefined' && document.hidden) return;
       try {
+        if (isMounted) setIsSyncing(true);
         const res = await fetch('/api/rice/summary-of-supplies?refresh=false');
         if (!res.ok) return;
         const fresh = await res.json();
         if (fresh && Array.isArray(fresh.contracts) && Array.isArray(fresh.deliveries) && isMounted) {
+          setLastSyncedAt(new Date().toISOString());
           setData((prev) => {
             if (
               prev.contracts.length === fresh.contracts.length &&
@@ -179,6 +184,8 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
         }
       } catch {
         // Silently ignore background polling errors
+      } finally {
+        if (isMounted) setIsSyncing(false);
       }
     };
 
@@ -635,6 +642,7 @@ export default function SummaryOfSuppliesClient({ initialData }: Props) {
               </p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              <LiveSyncPill lastSyncedAt={lastSyncedAt} isSyncing={isSyncing} />
               <div
                 style={{
                   display: 'inline-flex',

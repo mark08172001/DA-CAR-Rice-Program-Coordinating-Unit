@@ -18,6 +18,7 @@ import {
   RICE_PROGRAM_PAP_CODES,
 } from '@/utils/fetchContinuingDisbursements';
 import { createClient } from '@/utils/supabase/client';
+import LiveSyncPill from './LiveSyncPill';
 
 export type DisbursementView = 'all' | 'current' | 'continuing' | 'unpaid-prior-years';
 
@@ -143,6 +144,10 @@ export default function DisbursementClient({
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(Boolean(initialIsAuthenticated));
   const [decryptedPayees, setDecryptedPayees] = useState<Record<string, string>>({});
   const [isDecrypting, setIsDecrypting] = useState<boolean>(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(
+    initialCurrentData?.fetchedAt || initialContinuingData?.fetchedAt || null
+  );
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
   const activePapCodes = useMemo(() => {
     if (selectedView === 'unpaid-prior-years') {
@@ -160,6 +165,7 @@ export default function DisbursementClient({
 
     const pollDisbursements = async () => {
       try {
+        if (!cancelled) setIsSyncing(true);
         const res = await fetch(`/api/rice/disbursements?_t=${Date.now()}`, {
           cache: 'no-store',
         });
@@ -171,8 +177,11 @@ export default function DisbursementClient({
         if (json.current) setCurrentData(json.current);
         if (json.unpaid) setUnpaidPriorYearsData(json.unpaid);
         if (json.allotmentData) setLiveAllotmentData(json.allotmentData);
+        setLastSyncedAt(new Date().toISOString());
       } catch {
         // Keep existing data and retry on next 15s tick
+      } finally {
+        if (!cancelled) setIsSyncing(false);
       }
     };
 
@@ -628,10 +637,11 @@ export default function DisbursementClient({
             <CreditCard size={20} />
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#0f172a' }}>
                 Disbursement
               </h1>
+              <LiveSyncPill lastSyncedAt={lastSyncedAt} isSyncing={isSyncing} />
             </div>
             <p style={{ margin: '2px 0 0', fontSize: 12, color: '#64748b' }}>
               Registry of Allotments, Obligations and Disbursements

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import LiveSyncPill from './LiveSyncPill';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -118,9 +119,12 @@ export default function RiceTargetsDashboard({
   const [reportTypeFilter, setReportTypeFilter] = useState<string>('ALL');
   const [metric, setMetric] = useState<MetricKey>('quantity');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(initialFetchedAt || null);
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
   const fetchLiveSheet = useCallback(async () => {
     try {
+      setIsSyncing(true);
       const res = await fetch(`/api/rice/capture-sheet?_t=${Date.now()}`, {
         cache: 'no-store',
       });
@@ -130,9 +134,12 @@ export default function RiceTargetsDashboard({
       const json = await res.json();
       if (json?.success && Array.isArray(json.rows)) {
         setData(json.rows);
+        setLastSyncedAt(new Date().toISOString());
       }
     } catch {
       // Keep previous data and retry on next 15s interval
+    } finally {
+      setIsSyncing(false);
     }
   }, []);
 
@@ -373,6 +380,8 @@ export default function RiceTargetsDashboard({
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+          <LiveSyncPill lastSyncedAt={lastSyncedAt} isSyncing={isSyncing} />
+
           {/* Metric Switcher */}
           <div
             style={{
