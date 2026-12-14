@@ -150,14 +150,14 @@ function AnimatedBarRow({
           style={{
             width: `${Math.max(0, Math.min(100, currentWidth))}%`,
             height: '100%',
-            background: '#166534',
+            background: '#17392b',
           }}
         />
         <div
           style={{
             width: `${Math.max(0, Math.min(100, continuingWidth))}%`,
             height: '100%',
-            background: '#ca8a04',
+            background: '#d4a937',
           }}
         />
       </div>
@@ -474,10 +474,11 @@ export default function ObligationDashboardClient({
         <div
           style={{
             background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            border: '1px solid #c5d6c3',
+            borderTop: '3px solid #17392b',
             borderRadius: 12,
             padding: '16px 20px',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
+            boxShadow: '0 1px 3px rgba(16,43,33,0.05)',
             display: 'flex',
             alignItems: 'center',
             gap: 16,
@@ -488,20 +489,20 @@ export default function ObligationDashboardClient({
               width: 44,
               height: 44,
               borderRadius: '50%',
-              background: '#dcfce7',
+              background: '#e9f0e8',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
             }}
           >
-            <Wallet size={20} style={{ color: '#166534' }} />
+            <Wallet size={20} style={{ color: '#17392b' }} />
           </div>
           <div>
-            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#64748b' }}>
+            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#4b6356' }}>
               Total Allocation:
             </div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
+            <div style={{ fontSize: 22, fontWeight: 800, color: '#102b21', marginTop: 2 }}>
               {formatCurrency(animTotalAlloc)}
             </div>
           </div>
@@ -511,10 +512,11 @@ export default function ObligationDashboardClient({
         <div
           style={{
             background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            border: '1px solid #c5d6c3',
+            borderTop: '3px solid #245840',
             borderRadius: 12,
             padding: '16px 20px',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
+            boxShadow: '0 1px 3px rgba(16,43,33,0.05)',
             display: 'flex',
             alignItems: 'center',
             gap: 16,
@@ -525,20 +527,20 @@ export default function ObligationDashboardClient({
               width: 44,
               height: 44,
               borderRadius: '50%',
-              background: '#dcfce7',
+              background: '#e9f0e8',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
             }}
           >
-            <DollarSign size={20} style={{ color: '#166534' }} />
+            <DollarSign size={20} style={{ color: '#245840' }} />
           </div>
           <div>
-            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#64748b' }}>
+            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#4b6356' }}>
               Current Funds:
             </div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
+            <div style={{ fontSize: 22, fontWeight: 800, color: '#102b21', marginTop: 2 }}>
               {formatCurrency(animCurrentFunds)}
             </div>
           </div>
@@ -548,10 +550,11 @@ export default function ObligationDashboardClient({
         <div
           style={{
             background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            border: '1px solid #c5d6c3',
+            borderTop: '3px solid #d4a937',
             borderRadius: 12,
             padding: '16px 20px',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
+            boxShadow: '0 1px 3px rgba(16,43,33,0.05)',
             display: 'flex',
             alignItems: 'center',
             gap: 16,
@@ -562,20 +565,20 @@ export default function ObligationDashboardClient({
               width: 44,
               height: 44,
               borderRadius: '50%',
-              background: '#fef3c7',
+              background: '#f8f0d9',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
             }}
           >
-            <Coins size={20} style={{ color: '#b45309' }} />
+            <Coins size={20} style={{ color: '#c29424' }} />
           </div>
           <div>
-            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#64748b' }}>
+            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#4b6356' }}>
               Continuing Funds:
             </div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
+            <div style={{ fontSize: 22, fontWeight: 800, color: '#102b21', marginTop: 2 }}>
               {formatCurrency(animContinuingFunds)}
             </div>
           </div>
@@ -595,9 +598,10 @@ export default function ObligationDashboardClient({
       <div
         style={{
           background: '#ffffff',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #c5d6c3',
+          borderTop: '4px solid #17392b',
           borderRadius: 12,
-          boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
+          boxShadow: '0 2px 6px rgba(16,43,33,0.05)',
           overflow: 'hidden',
         }}
       >
@@ -610,13 +614,13 @@ export default function ObligationDashboardClient({
             flexWrap: 'wrap',
             gap: 14,
             padding: '16px 20px',
-            borderBottom: '1px solid #e2e8f0',
-            background: '#f8fafc',
+            borderBottom: '1px solid #c5d6c3',
+            background: '#f4f7f4',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <FileSpreadsheet size={18} style={{ color: '#166534' }} />
-            <h2 style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', margin: 0 }}>
+            <FileSpreadsheet size={18} style={{ color: '#17392b' }} />
+            <h2 style={{ fontSize: 16, fontWeight: 800, color: '#102b21', margin: 0 }}>
               Procurement & Activity Details
             </h2>
           </div>
@@ -700,7 +704,7 @@ export default function ObligationDashboardClient({
                   whiteSpace: 'nowrap',
                 }}
               >
-                <Filter size={13} style={{ color: '#166534' }} />
+                <Filter size={13} style={{ color: '#17392b' }} />
                 <span>PAP Code:</span>
               </label>
               <select
@@ -712,9 +716,9 @@ export default function ObligationDashboardClient({
                   fontWeight: 600,
                   padding: '5px 10px',
                   borderRadius: 4,
-                  border: papFilter !== 'All' ? '1px solid #166534' : '1px solid #cbd5e1',
-                  background: papFilter !== 'All' ? '#f0fdf4' : '#f8fafc',
-                  color: papFilter !== 'All' ? '#166534' : '#0f172a',
+                  border: papFilter !== 'All' ? '1px solid #17392b' : '1px solid #c5d6c3',
+                  background: papFilter !== 'All' ? '#e9f0e8' : '#ffffff',
+                  color: papFilter !== 'All' ? '#17392b' : '#102b21',
                   cursor: 'pointer',
                   outline: 'none',
                   minWidth: 120,
@@ -734,7 +738,7 @@ export default function ObligationDashboardClient({
         <div style={{ overflowX: 'auto', maxHeight: '480px', overflowY: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 12 }}>
             <thead style={{ position: 'sticky', top: 0, zIndex: 10 }}>
-              <tr style={{ background: '#f1f5f9', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+              <tr style={{ background: '#17392b', borderBottom: '2px solid #d4a937', color: '#ffffff' }}>
                 <th style={{ padding: '10px 14px', fontWeight: 700, width: 80 }}>Columns</th>
                 <th
                   onClick={() => toggleSort('pap')}
@@ -779,16 +783,16 @@ export default function ObligationDashboardClient({
                   let badgeText = 'Current';
 
                   if (row.statusType === 'continuing') {
-                    badgeBg = '#dcfce7';
-                    badgeColor = '#166534';
+                    badgeBg = '#e9f0e8';
+                    badgeColor = '#17392b';
                     badgeText = 'Continuing';
                   } else if (row.statusType === 'both') {
-                    badgeBg = '#dcfce7';
-                    badgeColor = '#166534';
+                    badgeBg = '#e9f0e8';
+                    badgeColor = '#17392b';
                     badgeText = 'Continuing';
                   } else {
-                    badgeBg = '#f1f5f9';
-                    badgeColor = '#64748b';
+                    badgeBg = '#f4f7f4';
+                    badgeColor = '#4b6356';
                     badgeText = 'Current';
                   }
 
@@ -841,7 +845,7 @@ export default function ObligationDashboardClient({
                           <span style={{ color: '#cbd5e1' }}>-</span>
                         )}
                       </td>
-                      <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: row.continuingAmt > 0 ? 600 : 400, color: row.continuingAmt > 0 ? '#ca8a04' : '#94a3b8' }}>
+                      <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: row.continuingAmt > 0 ? 600 : 400, color: row.continuingAmt > 0 ? '#c29424' : '#94a3b8' }}>
                         {formatCurrency(row.continuingAmt)}
                       </td>
                     </tr>
@@ -851,15 +855,15 @@ export default function ObligationDashboardClient({
             </tbody>
             {/* Table Footer Totals */}
             <tfoot style={{ position: 'sticky', bottom: 0, zIndex: 10 }}>
-              <tr style={{ background: '#f8fafc', borderTop: '2px solid #cbd5e1', boxShadow: '0 -2px 6px rgba(0,0,0,0.03)', fontWeight: 700 }}>
-                <td colSpan={3} style={{ padding: '12px 14px', color: '#0f172a' }}>
+              <tr style={{ background: '#e9f0e8', borderTop: '2px solid #17392b', boxShadow: '0 -2px 6px rgba(16,43,33,0.06)', fontWeight: 700 }}>
+                <td colSpan={3} style={{ padding: '12px 14px', color: '#102b21' }}>
                   Total ({filteredRows.length} Items):
                 </td>
-                <td style={{ padding: '12px 14px', textAlign: 'right', color: '#166534' }}>
+                <td style={{ padding: '12px 14px', textAlign: 'right', color: '#17392b' }}>
                   {formatCurrency(activeTotals.current)}
                 </td>
                 <td colSpan={2} style={{ padding: '12px 14px' }} />
-                <td style={{ padding: '12px 14px', textAlign: 'right', color: '#ca8a04' }}>
+                <td style={{ padding: '12px 14px', textAlign: 'right', color: '#c29424' }}>
                   {formatCurrency(activeTotals.continuing)}
                 </td>
               </tr>

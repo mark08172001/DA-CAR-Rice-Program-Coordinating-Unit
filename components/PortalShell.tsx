@@ -8,6 +8,7 @@ import MobileAppChrome from './MobileAppChrome';
 import Footer from './Footer';
 import ModuleAccessGuard from './ModuleAccessGuard';
 import CircleLoading from './CircleLoading';
+import IdleAutoSignout from './IdleAutoSignout';
 
 interface PortalShellProps {
   children: React.ReactNode;
@@ -291,6 +292,9 @@ export default function PortalShell({ children }: PortalShellProps) {
     <div className={`portal-shell ${isCollapsed ? 'sidebar-collapsed' : ''} ${isNavigating ? 'is-page-loading' : ''}`}>
       {/* Blurred Background Circle Loading Overlay during page transition */}
       {isNavigating && <CircleLoading text="Loading..." />}
+
+      {/* Auto sign-out after 30 minutes of inactivity */}
+      <IdleAutoSignout isAuthenticated={Boolean(activeUser)} />
 
       {/* Mobile Drawer Backdrop Overlay with smooth fade in & out animation */}
       <div

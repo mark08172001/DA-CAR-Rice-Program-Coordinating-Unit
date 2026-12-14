@@ -319,7 +319,8 @@ export default function ObligationAmountDashboardChart({
     <div
       style={{
         backgroundColor: '#FFFFFF',
-        border: '1px solid #E2E8F0',
+        border: '1px solid #c5d6c3',
+        borderTop: '4px solid #17392b',
         borderRadius: 12,
         padding: '24px 28px',
         boxShadow: 'none',
@@ -337,7 +338,7 @@ export default function ObligationAmountDashboardChart({
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: 16,
-          borderBottom: '1px solid #E2E8F0',
+          borderBottom: '1px solid #c5d6c3',
           paddingBottom: 18,
         }}
       >
@@ -347,7 +348,7 @@ export default function ObligationAmountDashboardChart({
             style={{
               fontSize: 20,
               fontWeight: 800,
-              color: '#0F172A',
+              color: '#102b21',
               margin: 0,
               letterSpacing: '-0.3px',
             }}
@@ -406,8 +407,8 @@ export default function ObligationAmountDashboardChart({
                     borderRadius: 6,
                     border: 'none',
                     cursor: 'pointer',
-                    backgroundColor: isSel ? '#0B6B3A' : 'transparent',
-                    color: isSel ? '#FFFFFF' : '#475569',
+                    backgroundColor: isSel ? '#17392b' : 'transparent',
+                    color: isSel ? '#FFFFFF' : '#4b6356',
                     transition: 'all 0.15s ease',
                   }}
                 >
@@ -433,7 +434,7 @@ export default function ObligationAmountDashboardChart({
               type="checkbox"
               checked={includeTotalBenchmark}
               onChange={(e) => setIncludeTotalBenchmark(e.target.checked)}
-              style={{ cursor: 'pointer', accentColor: '#0B6B3A' }}
+              style={{ cursor: 'pointer', accentColor: '#17392b' }}
             />
             <span>Total</span>
           </label>
@@ -460,10 +461,10 @@ export default function ObligationAmountDashboardChart({
                     width: 10,
                     height: 10,
                     borderRadius: '50%',
-                    backgroundColor: '#0B6B3A',
+                    backgroundColor: '#17392b',
                   }}
                 />
-                <span style={{ color: '#0F172A', fontWeight: 600 }}>
+                <span style={{ color: '#102b21', fontWeight: 600 }}>
                   Current Appropriations (Col Q)
                 </span>
               </div>
@@ -475,10 +476,10 @@ export default function ObligationAmountDashboardChart({
                     width: 10,
                     height: 10,
                     borderRadius: '50%',
-                    backgroundColor: '#D99B00',
+                    backgroundColor: '#d4a937',
                   }}
                 />
-                <span style={{ color: '#0F172A', fontWeight: 600 }}>
+                <span style={{ color: '#102b21', fontWeight: 600 }}>
                   Continuing Appropriations (Col R)
                 </span>
               </div>
@@ -562,7 +563,7 @@ export default function ObligationAmountDashboardChart({
                       left: 44,
                       right: 0,
                       bottom: `${benchmarkBottom}px`,
-                      borderBottom: '2px dashed #DC2626',
+                      borderBottom: '2px dashed #8f2d26',
                       zIndex: 4,
                     }}
                   >
@@ -571,9 +572,9 @@ export default function ObligationAmountDashboardChart({
                         position: 'absolute',
                         right: 4,
                         bottom: 3,
-                        backgroundColor: '#FEF2F2',
-                        border: '1px solid #FECACA',
-                        color: '#DC2626',
+                        backgroundColor: '#fdf2f2',
+                        border: '1px solid #e8c4c1',
+                        color: '#8f2d26',
                         fontSize: 10,
                         fontWeight: 800,
                         padding: '1px 6px',
@@ -678,10 +679,11 @@ export default function ObligationAmountDashboardChart({
             left: tooltip.x,
             top: tooltip.y,
             transform: 'translate(-50%, -100%)',
-            backgroundColor: '#0F172A',
+            backgroundColor: '#102b21',
             color: '#FFFFFF',
             padding: '7px 12px',
             borderRadius: 6,
+            border: '1px solid rgba(212,169,55,0.45)',
             fontSize: 11.5,
             pointerEvents: 'none',
             zIndex: 9999,
@@ -697,7 +699,7 @@ export default function ObligationAmountDashboardChart({
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginTop: 2 }}>
             <span style={{ color: '#94A3B8' }}>Rate:</span>
-            <span style={{ fontWeight: 700, color: tooltip.type === 'Current' ? '#4ADE80' : '#FACC15' }}>
+            <span style={{ fontWeight: 700, color: tooltip.type === 'Current' ? '#86efac' : '#f5d26b' }}>
               {tooltip.rate.toFixed(1)}%
             </span>
           </div>
@@ -776,7 +778,7 @@ function AnimatedColumnBars({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: '#0B6B3A',
+                color: '#17392b',
                 marginBottom: 4,
                 whiteSpace: 'nowrap',
               }}
@@ -789,7 +791,7 @@ function AnimatedColumnBars({
               style={{
                 width: '100%',
                 height: getColumnHeight(item.currentRate),
-                backgroundColor: '#0B6B3A',
+                backgroundColor: '#17392b',
                 borderRadius: '4px 4px 0 0',
                 transition: 'height 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease',
               }}
@@ -813,7 +815,7 @@ function AnimatedColumnBars({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: '#D99B00',
+                color: '#c29424',
                 marginBottom: 4,
                 whiteSpace: 'nowrap',
               }}
@@ -826,7 +828,7 @@ function AnimatedColumnBars({
               style={{
                 width: '100%',
                 height: getColumnHeight(item.continuingRate),
-                backgroundColor: '#D99B00',
+                backgroundColor: '#d4a937',
                 borderRadius: '4px 4px 0 0',
                 transition: 'height 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease',
               }}
@@ -888,8 +890,8 @@ function AnimatedColumnFooter({
         flexDirection: 'column',
         alignItems: 'center',
         gap: 3,
-        backgroundColor: isTotal ? '#F0FDF4' : 'transparent',
-        border: isTotal ? '1px solid #BBF7D0' : 'none',
+        backgroundColor: isTotal ? '#e9f0e8' : 'transparent',
+        border: isTotal ? '1px solid #c5d6c3' : 'none',
         borderRadius: 8,
         padding: isTotal ? '6px 4px' : '4px',
         opacity: isFilteredOut ? 0.25 : 1,
@@ -901,7 +903,7 @@ function AnimatedColumnFooter({
         style={{
           fontSize: 12.5,
           fontWeight: 800,
-          color: isTotal ? '#0B6B3A' : '#0F172A',
+          color: isTotal ? '#17392b' : '#102b21',
           letterSpacing: '-0.1px',
         }}
       >
@@ -912,11 +914,11 @@ function AnimatedColumnFooter({
         style={{
           fontSize: 11,
           fontWeight: 700,
-          color: isTotal ? '#0B6B3A' : '#475569',
-          backgroundColor: isTotal ? '#ECFDF5' : '#F1F5F9',
+          color: isTotal ? '#17392b' : '#4b6356',
+          backgroundColor: isTotal ? '#edf4ef' : '#f4f7f4',
           padding: '1px 8px',
           borderRadius: 6,
-          border: isTotal ? '1px solid #A7F3D0' : '1px solid #E2E8F0',
+          border: isTotal ? '1px solid #c5d6c3' : '1px solid #d5e0d4',
           transition: 'all 0.3s ease',
           whiteSpace: 'nowrap',
         }}
@@ -976,8 +978,8 @@ function WeeklyProgressionMatrix({
                   style={{
                     padding: '10px 14px',
                     fontWeight: 700,
-                    color: selectedWeek === w ? '#0B6B3A' : '#475569',
-                    backgroundColor: selectedWeek === w ? '#F0FDF4' : 'transparent',
+                    color: selectedWeek === w ? '#17392b' : '#4b6356',
+                    backgroundColor: selectedWeek === w ? '#e9f0e8' : 'transparent',
                     cursor: 'pointer',
                     textAlign: 'center',
                   }}

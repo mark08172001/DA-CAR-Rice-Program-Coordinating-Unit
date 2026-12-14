@@ -7,6 +7,9 @@ import {
 } from '@/utils/fetchContinuingDisbursements';
 import { fetchPhysicalAccomplishmentData } from '@/utils/fetchPhysicalAccomplishmentSheet';
 import { fetchRiceObligationsFromGoogleSheet } from '@/utils/fetchRiceObligationsSheet';
+import { fetchObligationListSheet } from '@/utils/fetchObligationListSheet';
+import { fetchRiceCaptureSheet } from '@/utils/fetchRiceCaptureSheet';
+import { fetchDrySeasonData } from '@/utils/fetchDrySeasonSheet';
 import { fetchDSDistributionData } from '@/utils/fetchDSDistributionSheet';
 import { fetchSummaryOfSuppliesSheet } from '@/utils/fetchSummaryOfSuppliesSheet';
 
@@ -34,6 +37,27 @@ export async function GET() {
       console.warn('Could not fetch rice obligations sheet:', e);
     }
 
+    // 2B. Fetch Live Obligation Dashboard Sheet (Current vs Continuing line items)
+    let obligationDashboard: any = null;
+    try {
+      const obList = await fetchObligationListSheet();
+      obligationDashboard = {
+        totalAllocation: obList.totalAllocation,
+        currentFunds: obList.currentFunds,
+        continuingFunds: obList.continuingFunds,
+        activeLineItems: obList.activeLineItems,
+        currentPercent: obList.currentPercent,
+        continuingPercent: obList.continuingPercent,
+        papList: obList.papList || [],
+        topItems: (obList.items || [])
+          .slice()
+          .sort((a, b) => (b.rowTotal || 0) - (a.rowTotal || 0))
+          .slice(0, 8),
+      };
+    } catch (e) {
+      console.warn('Could not fetch Obligation Dashboard sheet:', e);
+    }
+
     // 3. Fetch Disbursements (Current, Continuing, Unpaid Prior Years)
     let currentDisb: any = null;
     let continuingDisb: any = null;
@@ -59,10 +83,83 @@ export async function GET() {
       console.warn('Could not fetch physical accomplishments:', e);
     }
 
+    // 4B. Fetch Live Rice Capture Sheet (Physical Dashboard /rice/physical)
+    let capturePhysical: any = null;
+    try {
+      const capRes = await fetchRiceCaptureSheet();
+      const capRows = capRes.rows || [];
+      let targetQty = 0;
+      let accompQty = 0;
+      let targetBene = 0;
+      let accompBene = 0;
+      const mfoMap = new Map<string, { mfo: string; targetQty: number; accompQty: number; targetBene: number; accompBene: number }>();
+      const provMap = new Map<string, { province: string; targetQty: number; accompQty: number; targetBene: number; accompBene: number }>();
+
+      for (const r of capRows) {
+        const isTarget = r.reportType === 'TARGET';
+        if (isTarget) {
+          targetQty += r.quantity || 0;
+          targetBene += r.total || 0;
+        } else {
+          accompQty += r.quantity || 0;
+          accompBene += r.total || 0;
+        }
+        const mfoKey = r.mfo || 'OTHER';
+        if (!mfoMap.has(mfoKey)) {
+          mfoMap.set(mfoKey, { mfo: mfoKey, targetQty: 0, accompQty: 0, targetBene: 0, accompBene: 0 });
+        }
+        const mEntry = mfoMap.get(mfoKey)!;
+        if (isTarget) {
+          mEntry.targetQty += r.quantity || 0;
+          mEntry.targetBene += r.total || 0;
+        } else {
+          mEntry.accompQty += r.quantity || 0;
+          mEntry.accompBene += r.total || 0;
+        }
+
+        const pKey = r.provinceHelp || r.province || 'CAR';
+        if (!provMap.has(pKey)) {
+          provMap.set(pKey, { province: pKey, targetQty: 0, accompQty: 0, targetBene: 0, accompBene: 0 });
+        }
+        const pEntry = provMap.get(pKey)!;
+        if (isTarget) {
+          pEntry.targetQty += r.quantity || 0;
+          pEntry.targetBene += r.total || 0;
+        } else {
+          pEntry.accompQty += r.quantity || 0;
+          pEntry.accompBene += r.total || 0;
+        }
+      }
+
+      capturePhysical = {
+        totalRows: capRows.length,
+        targetQty,
+        accompQty,
+        qtyRate: targetQty > 0 ? (accompQty / targetQty) * 100 : 0,
+        targetBene,
+        accompBene,
+        beneRate: targetBene > 0 ? (accompBene / targetBene) * 100 : 0,
+        mfoBreakdown: Array.from(mfoMap.values()),
+        provinceBreakdown: Array.from(provMap.values()).filter((p) =>
+          ['ABRA', 'APAYAO', 'BENGUET', 'IFUGAO', 'KALINGA', 'MT. PROVINCE', 'MOUNTAIN PROVINCE'].some((k) =>
+            p.province.toUpperCase().includes(k)
+          )
+        ),
+      };
+    } catch (e) {
+      console.warn('Could not fetch Rice Capture Sheet:', e);
+    }
+
     // 5. Fetch DS 2026-2027 Distribution Status & Variety Consignments
     let dsData: any = null;
+    let drySeasonLive: any = null;
     try {
-      dsData = await fetchDSDistributionData();
+      const [dsRes, dryRes] = await Promise.allSettled([
+        fetchDSDistributionData(),
+        fetchDrySeasonData(),
+      ]);
+      if (dsRes.status === 'fulfilled') dsData = dsRes.value;
+      if (dryRes.status === 'fulfilled') drySeasonLive = dryRes.value;
     } catch (e) {
       console.warn('Could not fetch DS distribution data:', e);
     }
@@ -256,6 +353,7 @@ export async function GET() {
         totalBannerRice: obligationsSheet?.totalBannerRice || null,
         categories: obligationsSheet?.categories || null,
       },
+      obligationDashboard,
       disbursement: {
         current: currentDisb?.totals || null,
         continuing: continuingDisb?.totals || null,
@@ -266,6 +364,7 @@ export async function GET() {
         totals: physicalData?.totals || null,
         provinces: physicalData?.provinces || [],
         monthlySchedule: physicalData?.monthlySchedule?.slice(0, 12) || [],
+        capturePhysical,
       },
       dsDistribution: {
         season: dsData?.season || 'Dry Season (DS) 2026-2027',
@@ -274,6 +373,7 @@ export async function GET() {
         provinces: dsData?.provinces || [],
         varieties: dsData?.varieties?.slice(0, 8) || [],
         asOfDate: dsData?.asOfDate || null,
+        drySeasonLive,
       },
       summaryOfSupplies: suppliesSummary,
     });

@@ -1,8 +1,8 @@
 {
   "success": true,
-  "count": 47,
+  "count": 46,
   "sourceUrl": "https://docs.google.com/spreadsheets/d/1prg2YjXMCUnTtod4F0rVgPL9Ij136F4jBv8t7fHUyI4/edit?gid=0#gid=0",
-  "fetchedAt": "2026-12-14T03:19:59.404Z",
+  "fetchedAt": "2026-12-14T07:34:00.686Z",
   "objectCodes": [
     "Agricultural and Forestry Equipment",
     "Agricultural and Marine Supplies Exp.",
@@ -318,8 +318,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1650",
-      "rowIndex": 1651,
+      "id": "em-active-1651",
+      "rowIndex": 1652,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -341,8 +341,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1659",
-      "rowIndex": 1660,
+      "id": "em-active-1660",
+      "rowIndex": 1661,
       "utilization": "Continuing",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -364,8 +364,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1760",
-      "rowIndex": 1761,
+      "id": "em-active-1761",
+      "rowIndex": 1762,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -387,8 +387,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1764",
-      "rowIndex": 1765,
+      "id": "em-active-1765",
+      "rowIndex": 1766,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -410,8 +410,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1794",
-      "rowIndex": 1795,
+      "id": "em-active-1795",
+      "rowIndex": 1796,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -433,8 +433,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1797",
-      "rowIndex": 1798,
+      "id": "em-active-1798",
+      "rowIndex": 1799,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -456,8 +456,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1798",
-      "rowIndex": 1799,
+      "id": "em-active-1799",
+      "rowIndex": 1800,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -479,8 +479,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1799",
-      "rowIndex": 1800,
+      "id": "em-active-1800",
+      "rowIndex": 1801,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -502,8 +502,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1801",
-      "rowIndex": 1802,
+      "id": "em-active-1802",
+      "rowIndex": 1803,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -525,8 +525,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1802",
-      "rowIndex": 1803,
+      "id": "em-active-1803",
+      "rowIndex": 1804,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -548,8 +548,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1803",
-      "rowIndex": 1804,
+      "id": "em-active-1804",
+      "rowIndex": 1805,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -571,8 +571,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1804",
-      "rowIndex": 1805,
+      "id": "em-active-1805",
+      "rowIndex": 1806,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -594,8 +594,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1881",
-      "rowIndex": 1882,
+      "id": "em-active-1882",
+      "rowIndex": 1883,
       "utilization": "Continuing",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -617,31 +617,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1917",
-      "rowIndex": 1918,
-      "utilization": "Current",
-      "source": "01 GAA",
-      "sourceFund": "GAA",
-      "inputtedDate": "46325",
-      "dueDate": "46387",
-      "fund": "1101101",
-      "type": "PR",
-      "prNo": "2026-1485",
-      "earmarkNo": "EM-26-10-0105",
-      "requestedBy": "RICE",
-      "particular": "FOR SUPPLY, DLIVERY AND COMMISSIONING OF APCO KALINGA",
-      "pap": "310202100001000 INS RICE",
-      "rc": "05-001-03-00014-12-14 RRP-RAED",
-      "objectCode": "50604030-04",
-      "description": "Water Supply Systems",
-      "allotmentClass": "CO",
-      "amount": 293798.24,
-      "status": "ACTIVE",
-      "remarks": ""
-    },
-    {
-      "id": "em-active-1923",
-      "rowIndex": 1924,
+      "id": "em-active-1924",
+      "rowIndex": 1925,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -663,8 +640,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1967",
-      "rowIndex": 1968,
+      "id": "em-active-1968",
+      "rowIndex": 1969,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -686,8 +663,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1968",
-      "rowIndex": 1969,
+      "id": "em-active-1969",
+      "rowIndex": 1970,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -709,8 +686,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1969",
-      "rowIndex": 1970,
+      "id": "em-active-1970",
+      "rowIndex": 1971,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -732,8 +709,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-1974",
-      "rowIndex": 1975,
+      "id": "em-active-1975",
+      "rowIndex": 1976,
       "utilization": "Continuing",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -755,8 +732,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2014",
-      "rowIndex": 2015,
+      "id": "em-active-2015",
+      "rowIndex": 2016,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -778,8 +755,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2015",
-      "rowIndex": 2016,
+      "id": "em-active-2016",
+      "rowIndex": 2017,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -801,8 +778,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2016",
-      "rowIndex": 2017,
+      "id": "em-active-2017",
+      "rowIndex": 2018,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -824,8 +801,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2017",
-      "rowIndex": 2018,
+      "id": "em-active-2018",
+      "rowIndex": 2019,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -847,8 +824,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2018",
-      "rowIndex": 2019,
+      "id": "em-active-2019",
+      "rowIndex": 2020,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -870,8 +847,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2019",
-      "rowIndex": 2020,
+      "id": "em-active-2020",
+      "rowIndex": 2021,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -893,8 +870,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2045",
-      "rowIndex": 2046,
+      "id": "em-active-2046",
+      "rowIndex": 2047,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -916,8 +893,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2046",
-      "rowIndex": 2047,
+      "id": "em-active-2047",
+      "rowIndex": 2048,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -939,8 +916,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2051",
-      "rowIndex": 2052,
+      "id": "em-active-2052",
+      "rowIndex": 2053,
       "utilization": "Continuing",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -962,8 +939,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2054",
-      "rowIndex": 2055,
+      "id": "em-active-2055",
+      "rowIndex": 2056,
       "utilization": "Continuing",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -985,8 +962,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2064",
-      "rowIndex": 2065,
+      "id": "em-active-2065",
+      "rowIndex": 2066,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1008,8 +985,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2073",
-      "rowIndex": 2074,
+      "id": "em-active-2074",
+      "rowIndex": 2075,
       "utilization": "Continuing",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1031,8 +1008,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2074",
-      "rowIndex": 2075,
+      "id": "em-active-2075",
+      "rowIndex": 2076,
       "utilization": "Continuing",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1054,8 +1031,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2092",
-      "rowIndex": 2093,
+      "id": "em-active-2093",
+      "rowIndex": 2094,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",
@@ -1077,8 +1054,8 @@
       "remarks": ""
     },
     {
-      "id": "em-active-2106",
-      "rowIndex": 2107,
+      "id": "em-active-2107",
+      "rowIndex": 2108,
       "utilization": "Current",
       "source": "01 GAA",
       "sourceFund": "GAA",

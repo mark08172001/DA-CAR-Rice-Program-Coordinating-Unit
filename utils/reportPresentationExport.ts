@@ -81,6 +81,16 @@ export interface ComprehensiveReportData {
     totalBannerRice?: any;
     categories?: any[];
   };
+  obligationDashboard?: {
+    totalAllocation?: number;
+    currentFunds?: number;
+    continuingFunds?: number;
+    activeLineItems?: number;
+    currentPercent?: number;
+    continuingPercent?: number;
+    papList?: Array<{ pap: string; name: string; current: number; continuing: number; total: number; count: number; sharePercent: number }>;
+    topItems?: Array<{ id: string; pap: string; currentDetails: string; currentAmt: number; continuingDetails: string; continuingAmt: number; rowTotal: number }>;
+  };
   disbursement?: {
     current?: any;
     continuing?: any;
@@ -91,6 +101,16 @@ export interface ComprehensiveReportData {
     totals?: any;
     provinces?: any[];
     monthlySchedule?: any[];
+    capturePhysical?: {
+      totalRows: number;
+      targetQty: number;
+      accompQty: number;
+      qtyRate: number;
+      targetBene: number;
+      accompBene: number;
+      beneRate: number;
+      mfoBreakdown: Array<{ mfo: string; targetQty: number; accompQty: number; targetBene: number; accompBene: number }>;
+    };
   };
   dsDistribution?: {
     season?: string;
@@ -99,6 +119,13 @@ export interface ComprehensiveReportData {
     provinces?: any[];
     varieties?: any[];
     asOfDate?: string;
+    drySeasonLive?: {
+      grandTargetArea: number;
+      grandAccompArea: number;
+      grandRate: number;
+      categories: Array<{ id: string; name: string; target: number; accomp: number; rate: number }>;
+      provinceTotals: Array<{ province: string; totalTarget: number; totalAccomp: number; totalRate: number }>;
+    };
   };
   summaryOfSupplies?: {
     contractsCount?: number;
@@ -1293,23 +1320,23 @@ export async function exportComprehensiveRiceReport(customData?: Partial<Compreh
   });
 
   const C = {
-    forestDeep: '064E3B',
-    forestPrimary: '065F46',
-    forestMid: '047857',
-    emeraldAccent: '10B981',
-    emeraldSoft: 'D1FAE5',
-    goldAccent: 'F59E0B',
-    goldSoft: 'FEF3C7',
-    navyDark: '0F172A',
+    forestDeep: '17392B',
+    forestPrimary: '245840',
+    forestMid: '2C6848',
+    emeraldAccent: '4B6356',
+    emeraldSoft: 'E9F0E8',
+    goldAccent: 'D4A937',
+    goldSoft: 'F8F0D9',
+    navyDark: '102B21',
     slateText: '1E293B',
-    slateMuted: '64748B',
-    slateBorder: 'E2E8F0',
-    bgSlide: 'F8FAFC',
+    slateMuted: '4B6356',
+    slateBorder: 'C5D6C3',
+    bgSlide: 'F7FAF7',
     white: 'FFFFFF',
-    blueMetric: '2563EB',
-    blueSoft: 'DBEAFE',
-    redMetric: 'DC2626',
-    redSoft: 'FEE2E2',
+    blueMetric: '245840',
+    blueSoft: 'EDF4EF',
+    redMetric: '8F2D26',
+    redSoft: 'FDF2F2',
   };
 
   // Pre-load official agency seal
@@ -1592,7 +1619,7 @@ export async function exportComprehensiveRiceReport(customData?: Partial<Compreh
   s1.addText(
     [
       { text: 'Report Scope: ', options: { bold: true, color: C.emeraldAccent } },
-      { text: 'Financial Reports  •  Obligation  •  Disbursement  •  Physical & DS 2026-2027  •  Supplies & Delivery Sites\n', options: { color: C.white, bold: true } },
+      { text: 'Financial Reports  •  Disbursement  •  Allotment vs. Obligation  •  Obligation Dashboard  •  Physical  •  DS 2026-2027  •  Summary of Supplies\n', options: { color: C.white, bold: true } },
       { text: 'Regional Coverage: ', options: { bold: true, color: C.emeraldAccent } },
       { text: 'Six CAR Provinces (Abra, Apayao, Benguet, Ifugao, Kalinga, Mountain Province)\n', options: { color: C.white } },
       { text: 'Appropriation Authority: ', options: { bold: true, color: C.emeraldAccent } },
@@ -2065,6 +2092,167 @@ export async function exportComprehensiveRiceReport(customData?: Partial<Compreh
   addExecutiveFooter(s4);
 
   // -------------------------------------------------------------
+  // SLIDE 4B: OBLIGATION DASHBOARD (CURRENT VS. CONTINUING LINE ITEMS)
+  // -------------------------------------------------------------
+  const obDash = data?.obligationDashboard;
+  if (obDash) {
+    const sObDash = pres.addSlide();
+    sObDash.background = { color: C.bgSlide };
+    addExecutiveHeader(
+      sObDash,
+      'Obligation Dashboard — Current vs. Continuing Register',
+      'Live Procurement & Activity Line-Item Allocation Breakdown Across Rice PAP Codes'
+    );
+
+    const obCards = [
+      {
+        title: 'TOTAL ALLOCATION',
+        val: formatCurrency(obDash.totalAllocation || 0),
+        sub: `${obDash.activeLineItems || 0} Active Procurement Line Items`,
+        border: C.forestDeep,
+      },
+      {
+        title: 'CURRENT FUNDS',
+        val: formatCurrency(obDash.currentFunds || 0),
+        sub: `${(obDash.currentPercent || 0).toFixed(1)}% of Total Allocation`,
+        border: C.forestMid,
+      },
+      {
+        title: 'CONTINUING FUNDS',
+        val: formatCurrency(obDash.continuingFunds || 0),
+        sub: `${(obDash.continuingPercent || 0).toFixed(1)}% of Total Allocation`,
+        border: C.goldAccent,
+      },
+    ];
+
+    obCards.forEach((c, idx) => {
+      const cx = 0.8 + idx * 4.02;
+      sObDash.addShape(pres.ShapeType.rect, {
+        x: cx,
+        y: 1.4,
+        w: 3.7,
+        h: 1.25,
+        fill: { color: C.white },
+        line: { color: c.border, width: 1.5 },
+      });
+      sObDash.addText(c.title, {
+        x: cx + 0.16,
+        y: 1.5,
+        w: 3.38,
+        h: 0.22,
+        fontSize: 8.5,
+        fontFace: 'Arial',
+        bold: true,
+        color: C.slateMuted,
+      });
+      sObDash.addText(c.val, {
+        x: cx + 0.16,
+        y: 1.75,
+        w: 3.38,
+        h: 0.42,
+        fontSize: 16,
+        fontFace: 'Arial',
+        bold: true,
+        color: C.forestDeep,
+      });
+      sObDash.addText(c.sub, {
+        x: cx + 0.16,
+        y: 2.24,
+        w: 3.38,
+        h: 0.25,
+        fontSize: 8.5,
+        fontFace: 'Arial',
+        color: C.slateMuted,
+      });
+    });
+
+    // Left Table: PAP Breakdown
+    sObDash.addText('ALLOCATION BY PAP CODE', {
+      x: 0.8,
+      y: 2.85,
+      w: 5.2,
+      h: 0.25,
+      fontSize: 9.5,
+      fontFace: 'Arial',
+      bold: true,
+      color: C.forestDeep,
+    });
+
+    const papTblRows: pptxgen.TableRow[] = [
+      [
+        { text: 'PAP', options: { bold: true, color: C.white, fill: { color: C.forestDeep } } },
+        { text: 'Current', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
+        { text: 'Continuing', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
+        { text: 'Share', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
+      ],
+    ];
+    (obDash.papList || []).forEach((p, idx) => {
+      const bg = idx % 2 === 0 ? C.white : C.bgSlide;
+      papTblRows.push([
+        { text: `${p.pap} (${p.count})`, options: { bold: true, color: C.navyDark, fill: { color: bg } } },
+        { text: formatShortMoney(p.current), options: { color: C.forestDeep, bold: true, fill: { color: bg }, align: 'right' } },
+        { text: formatShortMoney(p.continuing), options: { color: 'B45309', bold: true, fill: { color: bg }, align: 'right' } },
+        { text: `${(p.sharePercent || 0).toFixed(1)}%`, options: { color: C.slateMuted, fill: { color: bg }, align: 'right' } },
+      ]);
+    });
+
+    sObDash.addTable(papTblRows, {
+      x: 0.8,
+      y: 3.15,
+      w: 5.2,
+      colW: [1.4, 1.45, 1.45, 0.9],
+      fontSize: 9,
+      fontFace: 'Arial',
+      border: { pt: 0.5, color: C.slateBorder },
+      rowH: 0.52,
+      valign: 'middle',
+    });
+
+    // Right Table: Top Procurement Line Items
+    sObDash.addText('TOP PROCUREMENT & ACTIVITY LINE ITEMS', {
+      x: 6.25,
+      y: 2.85,
+      w: 6.28,
+      h: 0.25,
+      fontSize: 9.5,
+      fontFace: 'Arial',
+      bold: true,
+      color: C.forestDeep,
+    });
+
+    const topItemRows: pptxgen.TableRow[] = [
+      [
+        { text: 'PAP', options: { bold: true, color: C.white, fill: { color: C.forestDeep } } },
+        { text: 'Activity / Line Item Details', options: { bold: true, color: C.white, fill: { color: C.forestDeep } } },
+        { text: 'Total Amount', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
+      ],
+    ];
+    (obDash.topItems || []).slice(0, 7).forEach((item, idx) => {
+      const bg = idx % 2 === 0 ? C.white : C.bgSlide;
+      const details = item.currentDetails && item.currentDetails !== '-' ? item.currentDetails : item.continuingDetails || 'Line Item';
+      topItemRows.push([
+        { text: item.pap || '-', options: { bold: true, color: C.forestDeep, fill: { color: bg } } },
+        { text: details.length > 54 ? `${details.slice(0, 51)}...` : details, options: { color: C.slateText, fill: { color: bg } } },
+        { text: formatShortMoney(item.rowTotal || 0), options: { bold: true, color: C.navyDark, fill: { color: bg }, align: 'right' } },
+      ]);
+    });
+
+    sObDash.addTable(topItemRows, {
+      x: 6.25,
+      y: 3.15,
+      w: 6.28,
+      colW: [0.85, 4.08, 1.35],
+      fontSize: 8.5,
+      fontFace: 'Arial',
+      border: { pt: 0.5, color: C.slateBorder },
+      rowH: 0.45,
+      valign: 'middle',
+    });
+
+    addExecutiveFooter(sObDash);
+  }
+
+  // -------------------------------------------------------------
   // SLIDE 5: PILLAR 3 — DISBURSEMENT LEDGER & CASH LIQUIDATION
   // -------------------------------------------------------------
   const s5 = pres.addSlide();
@@ -2344,7 +2532,49 @@ export async function exportComprehensiveRiceReport(customData?: Partial<Compreh
     'Live Drop-Off Deliveries, Provincial Allocations, and Seed Variety Consignment Quotas'
   );
 
-  const dsCards = [
+  const liveDry = ds.drySeasonLive;
+  const dsCards = liveDry
+    ? [
+        {
+          title: 'REGIONAL TARGET AREA (DS)',
+          val: `${Math.round(liveDry.grandTargetArea || 0).toLocaleString()} ha`,
+          sub: 'Combined across 6 CAR Provinces & 4 Commodities',
+          tag: 'OPERATIONAL TARGET',
+          tagColor: C.forestDeep,
+          tagBg: C.emeraldSoft,
+          border: C.forestMid,
+        },
+        {
+          title: 'ACCOMPLISHED AREA',
+          val: `${Math.round(liveDry.grandAccompArea || 0).toLocaleString()} ha`,
+          sub: `${(liveDry.grandRate || 0).toFixed(2)}% Regional Accomplishment Rate`,
+          tag: `${(liveDry.grandRate || 0).toFixed(1)}% ACCOMPLISHED`,
+          tagColor: C.forestDeep,
+          tagBg: C.emeraldSoft,
+          border: C.emeraldAccent,
+        },
+        {
+          title: 'REMAINING BALANCE',
+          val: `${Math.max(0, Math.round((liveDry.grandTargetArea || 0) - (liveDry.grandAccompArea || 0))).toLocaleString()} ha`,
+          sub: 'Remaining operational balance to accomplish',
+          tag: 'IN PROGRESS',
+          tagColor: 'B45309',
+          tagBg: C.goldSoft,
+          border: C.goldAccent,
+        },
+        {
+          title: 'HYBRID & FERTILIZER CATEGORIES',
+          val: `${liveDry.categories?.length || 4} Commodities`,
+          sub: (liveDry.categories || [])
+            .map((cat) => `${cat.name.split(' ')[0]}: ${cat.rate.toFixed(0)}%`)
+            .join(' • '),
+          tag: 'COLUMN E & J LIVE',
+          tagColor: C.forestDeep,
+          tagBg: C.blueSoft,
+          border: C.forestDeep,
+        },
+      ]
+    : [
     {
       title: 'TOTAL DS SEED TARGET QUOTA',
       val: `${(ds.totals?.totalHybridSeeds || 88294).toLocaleString()} Packs`,
@@ -2957,104 +3187,6 @@ export async function exportComprehensiveRiceReport(customData?: Partial<Compreh
     });
 
     addExecutiveFooter(sSupplies);
-
-    // -------------------------------------------------------------
-    // SLIDE 10: CAR DELIVERY SITES & TOP DROP-OFF LOCATIONS
-    // -------------------------------------------------------------
-    const sSites = pres.addSlide();
-    sSites.background = { color: C.bgSlide };
-    addExecutiveHeader(
-      sSites,
-      'CAR Delivery Sites & Top Drop-Off Locations',
-      'Municipal Drop-Off Volume, Fund Source Breakdown & Regional Reach Across Cordillera'
-    );
-
-    sSites.addText('TOP 10 DELIVERY SITES BY VOLUME', {
-      x: 0.8,
-      y: 1.42,
-      w: 7.4,
-      h: 0.25,
-      fontSize: 9.5,
-      fontFace: 'Arial',
-      bold: true,
-      color: C.forestDeep,
-    });
-
-    const siteRows: pptxgen.TableRow[] = [
-      [
-        { text: '#', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'center' } },
-        { text: 'Delivery Site / Municipality', options: { bold: true, color: C.white, fill: { color: C.forestDeep } } },
-        { text: 'Province', options: { bold: true, color: C.white, fill: { color: C.forestDeep } } },
-        { text: 'Drops', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
-        { text: 'Units', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
-        { text: 'Est. Value', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
-      ],
-    ];
-    (sos.topSites || []).slice(0, 10).forEach((site, idx) => {
-      const bg = idx % 2 === 0 ? C.white : C.bgSlide;
-      siteRows.push([
-        { text: String(idx + 1), options: { bold: true, color: C.slateMuted, fill: { color: bg }, align: 'center' } },
-        { text: site.municipality, options: { bold: true, color: C.navyDark, fill: { color: bg } } },
-        { text: site.province, options: { color: C.slateText, fill: { color: bg } } },
-        { text: String(site.dropCount), options: { color: C.slateMuted, fill: { color: bg }, align: 'right' } },
-        { text: Number(site.totalUnits || 0).toLocaleString(), options: { bold: true, color: C.forestMid, fill: { color: bg }, align: 'right' } },
-        { text: formatShortMoney(site.totalAmount || 0), options: { bold: true, color: C.navyDark, fill: { color: bg }, align: 'right' } },
-      ]);
-    });
-
-    sSites.addTable(siteRows, {
-      x: 0.8,
-      y: 1.72,
-      w: 7.55,
-      colW: [0.45, 2.35, 1.55, 0.7, 1.15, 1.35],
-      fontSize: 9,
-      fontFace: 'Arial',
-      border: { pt: 0.5, color: C.slateBorder },
-      rowH: 0.43,
-      valign: 'middle',
-    });
-
-    // Right Table: Distribution by Fund Source
-    sSites.addText('DISTRIBUTION BY FUND SOURCE', {
-      x: 8.6,
-      y: 1.42,
-      w: 3.93,
-      h: 0.25,
-      fontSize: 9.5,
-      fontFace: 'Arial',
-      bold: true,
-      color: C.forestDeep,
-    });
-
-    const fsRows: pptxgen.TableRow[] = [
-      [
-        { text: 'Fund Source', options: { bold: true, color: C.white, fill: { color: C.forestDeep } } },
-        { text: 'Units', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
-        { text: 'Value', options: { bold: true, color: C.white, fill: { color: C.forestDeep }, align: 'right' } },
-      ],
-    ];
-    (sos.fundSourceBreakdown || []).slice(0, 8).forEach((fs, idx) => {
-      const bg = idx % 2 === 0 ? C.white : C.bgSlide;
-      fsRows.push([
-        { text: fs.fundSource, options: { bold: true, color: C.navyDark, fill: { color: bg } } },
-        { text: Number(fs.units || 0).toLocaleString(), options: { color: C.forestMid, bold: true, fill: { color: bg }, align: 'right' } },
-        { text: formatShortMoney(fs.amount || 0), options: { color: C.navyDark, bold: true, fill: { color: bg }, align: 'right' } },
-      ]);
-    });
-
-    sSites.addTable(fsRows, {
-      x: 8.6,
-      y: 1.72,
-      w: 3.93,
-      colW: [1.83, 0.95, 1.15],
-      fontSize: 8.5,
-      fontFace: 'Arial',
-      border: { pt: 0.5, color: C.slateBorder },
-      rowH: 0.45,
-      valign: 'middle',
-    });
-
-    addExecutiveFooter(sSites);
   }
 
   // -------------------------------------------------------------
