@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
     "build": "next build",
-    "start": "next start -H 0.0.0.0 -p 3000"
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -24,5 +26,8 @@
     "recharts": "^3.11.1",
     "typescript": "^7.0.2",
     "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }

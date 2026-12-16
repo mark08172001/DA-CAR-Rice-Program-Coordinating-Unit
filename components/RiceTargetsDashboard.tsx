@@ -67,6 +67,24 @@ const MONTH_LABELS: Record<string, string> = {
   '12.December': 'Dec',
 };
 
+const NORMALIZED_MONTH_MAP = new Map<string, string>(
+  MONTHS.flatMap((m) => {
+    const label = MONTH_LABELS[m].toLowerCase();
+    const nameOnly = m.split('.')[1]?.toLowerCase() ?? '';
+    return [
+      [m.toLowerCase(), m],
+      [nameOnly, m],
+      [label, m],
+    ];
+  })
+);
+
+function normalizeMonthKey(raw: string): string {
+  const cleaned = raw.trim().toLowerCase();
+  if (!cleaned) return '';
+  return NORMALIZED_MONTH_MAP.get(cleaned) ?? raw.trim();
+}
+
 const PROVINCE_LABELS: Record<string, string> = {
   ABRA: 'Abra',
   APAYAO: 'Apayao',
@@ -114,6 +132,8 @@ export default function RiceTargetsDashboard({
   const [data, setData] = useState<CaptureSheetRow[]>(initialData);
 
   const [period, setPeriod] = useState<string>('ANNUAL');
+  const [selectedMonths, setSelectedMonths] = useState<string[]>([]);
+  const [lastClickedMonth, setLastClickedMonth] = useState<string | null>(null);
   const [mfoFilter, setMfoFilter] = useState<string>('ALL');
   const [provinceFilter, setProvinceFilter] = useState<string>('ALL');
   const [reportTypeFilter, setReportTypeFilter] = useState<string>('ALL');
@@ -154,6 +174,42 @@ export default function RiceTargetsDashboard({
     return () => clearInterval(interval);
   }, [fetchLiveSheet, initialData.length]);
 
+  const selectedMonthSet = useMemo(() => new Set(selectedMonths), [selectedMonths]);
+
+  const handleMonthToggle = useCallback(
+    (month: string, shiftKey: boolean) => {
+      setPeriod('ANNUAL');
+
+      if (shiftKey && lastClickedMonth) {
+        const startIdx = MONTHS.indexOf(lastClickedMonth);
+        const endIdx = MONTHS.indexOf(month);
+        if (startIdx >= 0 && endIdx >= 0) {
+          const [from, to] = startIdx <= endIdx ? [startIdx, endIdx] : [endIdx, startIdx];
+          const range = MONTHS.slice(from, to + 1);
+          setSelectedMonths((prev) => {
+            const next = new Set(prev);
+            range.forEach((m) => next.add(m));
+            return MONTHS.filter((m) => next.has(m));
+          });
+          setLastClickedMonth(month);
+          return;
+        }
+      }
+
+      setSelectedMonths((prev) => {
+        const next = new Set(prev);
+        if (next.has(month)) {
+          next.delete(month);
+        } else {
+          next.add(month);
+        }
+        return MONTHS.filter((m) => next.has(m));
+      });
+      setLastClickedMonth(month);
+    },
+    [lastClickedMonth]
+  );
+
   const filteredRows = useMemo(() => {
     return data.filter((row) => {
       if (mfoFilter !== 'ALL' && row.mfo !== mfoFilter) return false;
@@ -162,22 +218,27 @@ export default function RiceTargetsDashboard({
       if (reportTypeFilter !== 'ALL' && row.reportType !== reportTypeFilter)
         return false;
 
-      if (period === '1ST_SEM' && row.semester.toUpperCase() !== '1ST SEMESTER')
-        return false;
-      if (period === '2ND_SEM' && row.semester.toUpperCase() !== '2ND SEMESTER')
-        return false;
-      if (period === 'Q1' && row.quarter.toUpperCase() !== '1ST QUARTER')
-        return false;
-      if (period === 'Q2' && row.quarter.toUpperCase() !== '2ND QUARTER')
-        return false;
-      if (period === 'Q3' && row.quarter.toUpperCase() !== '3RD QUARTER')
-        return false;
-      if (period === 'Q4' && row.quarter.toUpperCase() !== '4TH QUARTER')
-        return false;
+      if (selectedMonthSet.size > 0) {
+        const rowMonth = normalizeMonthKey(row.month);
+        if (!selectedMonthSet.has(rowMonth)) return false;
+      } else {
+        if (period === '1ST_SEM' && row.semester.toUpperCase() !== '1ST SEMESTER')
+          return false;
+        if (period === '2ND_SEM' && row.semester.toUpperCase() !== '2ND SEMESTER')
+          return false;
+        if (period === 'Q1' && row.quarter.toUpperCase() !== '1ST QUARTER')
+          return false;
+        if (period === 'Q2' && row.quarter.toUpperCase() !== '2ND QUARTER')
+          return false;
+        if (period === 'Q3' && row.quarter.toUpperCase() !== '3RD QUARTER')
+          return false;
+        if (period === 'Q4' && row.quarter.toUpperCase() !== '4TH QUARTER')
+          return false;
+      }
 
       return true;
     });
-  }, [data, period, mfoFilter, provinceFilter, reportTypeFilter]);
+  }, [data, period, selectedMonthSet, mfoFilter, provinceFilter, reportTypeFilter]);
 
   const kpis = useMemo(() => {
     const acc = { qty: 0, amount: 0, total: 0, male: 0, female: 0, group: 0 };
@@ -221,8 +282,11 @@ export default function RiceTargetsDashboard({
       )
       .reduce((sum, r) => sum + r[metric], 0);
 
-    const series = MONTHS.map((m) => {
-      const monthRows = filteredRows.filter((r) => r.month === m);
+    const activeMonths =
+      selectedMonthSet.size > 0 ? MONTHS.filter((m) => selectedMonthSet.has(m)) : MONTHS;
+
+    const series = activeMonths.map((m) => {
+      const monthRows = filteredRows.filter((r) => normalizeMonthKey(r.month) === m);
       const tVal = monthRows
         .filter((r) => r.reportType === 'TARGET')
         .reduce((s, r) => s + r[metric], 0);
@@ -241,7 +305,7 @@ export default function RiceTargetsDashboard({
     });
 
     return { series, annualTargetTotal };
-  }, [filteredRows, data, mfoFilter, provinceFilter, metric]);
+  }, [filteredRows, data, mfoFilter, provinceFilter, metric, selectedMonthSet]);
 
   const mfoData = useMemo(() => {
     return MFO_OPTIONS.map((mfo) => {
@@ -446,7 +510,11 @@ export default function RiceTargetsDashboard({
           <select
             id="period-select"
             value={period}
-            onChange={(e) => setPeriod(e.target.value)}
+            onChange={(e) => {
+              setPeriod(e.target.value);
+              setSelectedMonths([]);
+              setLastClickedMonth(null);
+            }}
             style={{
               padding: '8px 12px',
               borderRadius: 8,
@@ -574,6 +642,7 @@ export default function RiceTargetsDashboard({
             of {formatNumber(data.length)} records
           </span>
           {(period !== 'ANNUAL' ||
+            selectedMonths.length > 0 ||
             mfoFilter !== 'ALL' ||
             provinceFilter !== 'ALL' ||
             reportTypeFilter !== 'ALL') && (
@@ -581,6 +650,8 @@ export default function RiceTargetsDashboard({
               type="button"
               onClick={() => {
                 setPeriod('ANNUAL');
+                setSelectedMonths([]);
+                setLastClickedMonth(null);
                 setMfoFilter('ALL');
                 setProvinceFilter('ALL');
                 setReportTypeFilter('ALL');
@@ -599,6 +670,83 @@ export default function RiceTargetsDashboard({
               Reset Filters
             </button>
           )}
+        </div>
+
+        {/* Multi-Month Filter Row */}
+        <div
+          style={{
+            flexBasis: '100%',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: 8,
+            paddingTop: 10,
+            borderTop: '1px solid #f1f5f9',
+          }}
+        >
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              color: '#64748b',
+              marginRight: 4,
+            }}
+          >
+            Months
+          </span>
+          {MONTHS.map((m) => {
+            const active = selectedMonthSet.has(m);
+            return (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={active}
+                title="Click to toggle month, or Shift+Click to select a range"
+                onClick={(e) => handleMonthToggle(m, e.shiftKey)}
+                style={{
+                  padding: '5px 10px',
+                  borderRadius: 7,
+                  border: active ? '1px solid #17392b' : '1px solid #cbd5e1',
+                  background: active ? '#17392b' : '#ffffff',
+                  color: active ? '#ffffff' : '#334155',
+                  fontSize: 12,
+                  fontWeight: active ? 700 : 600,
+                  cursor: 'pointer',
+                  transition: 'all 0.12s ease',
+                }}
+              >
+                {MONTH_LABELS[m]}
+              </button>
+            );
+          })}
+          {selectedMonths.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedMonths([]);
+                setLastClickedMonth(null);
+              }}
+              style={{
+                marginLeft: 4,
+                padding: '5px 10px',
+                borderRadius: 7,
+                border: '1px solid #e2e8f0',
+                background: '#f8fafc',
+                color: '#475569',
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              All Months
+            </button>
+          )}
+          <span style={{ fontSize: 11.5, color: '#94a3b8', marginLeft: 'auto' }}>
+            {selectedMonths.length > 0
+              ? `Selected: ${selectedMonths.map((m) => MONTH_LABELS[m]).join(', ')}`
+              : 'Tip: Click multiple months or Shift+Click a range (e.g. Oct → Dec)'}
+          </span>
         </div>
       </section>
 
