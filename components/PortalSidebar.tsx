@@ -15,6 +15,9 @@ import {
   ShieldCheck,
   Building,
   ChevronRight,
+  ChevronDown,
+  Folder,
+  FolderOpen,
   Layers,
   X,
   ExternalLink,
@@ -72,6 +75,16 @@ export default function PortalSidebar({
   // Comprehensive Presentation Export State
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [reportToast, setReportToast] = useState<string | null>(null);
+
+  // Year Folder Accordion State (2026 expanded by default, 2027 collapsed by default)
+  const [openFolders, setOpenFolders] = useState<Record<'2026' | '2027', boolean>>({
+    '2026': true,
+    '2027': false,
+  });
+
+  const toggleFolder = (year: '2026' | '2027') => {
+    setOpenFolders((prev) => ({ ...prev, [year]: !prev[year] }));
+  };
 
   const handleGenerateReport = async () => {
     if (isGeneratingReport) return;
@@ -300,6 +313,239 @@ export default function PortalSidebar({
   const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Personnel';
   const roleName = userRole.toUpperCase().replace('_', ' ');
 
+  const year2026Items = visibleNavItems.filter((item) => !item.requireAdmin);
+  const adminItems = visibleNavItems.filter((item) => item.requireAdmin);
+
+  const renderNavItem = (item: NavItem) => {
+    const IconComponent = item.icon;
+    const isActive = isItemActive(item.href);
+    const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
+
+    return (
+      <div key={item.label} className="module-item-group">
+        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', width: '100%' }}>
+          <Link
+            href={item.href}
+            onClick={onClose}
+            className={`module-link ${isActive ? 'active' : ''}`}
+            title={item.label}
+            style={{ flex: 1 }}
+          >
+            <span className="module-link-left">
+              <IconComponent size={effectiveCollapsed ? 18 : 16} className="module-link-icon" />
+              <span className="module-link-title">{item.label}</span>
+            </span>
+
+            {!effectiveCollapsed && item.badge && (
+              <span className={`module-badge badge-${item.badgeType || 'muted'}`}>
+                {item.badge}
+              </span>
+            )}
+
+            {effectiveCollapsed && item.badge && (
+              <span className="minimized-badge-dot" title={item.badge} />
+            )}
+          </Link>
+        </div>
+
+        {/* Branched Menu Sub-Items (Automatically Displayed Sub-Category) */}
+        {hasSubItems && !effectiveCollapsed && (
+          <div
+            className="sidebar-branched-body"
+            style={{
+              position: 'relative',
+            }}
+          >
+            <div
+              className="sidebar-branched-tree"
+              style={{
+                position: 'relative',
+                height: 8 + item.subItems!.length * 38,
+                padding: '4px 0',
+                boxSizing: 'border-box',
+              }}
+            >
+              <svg
+                className="sidebar-branched-lines"
+                width={60}
+                height={8 + item.subItems!.length * 38}
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  overflow: 'visible',
+                  pointerEvents: 'none',
+                  opacity: 1,
+                }}
+              >
+                {/* Trunk rail line aligned directly under the Physical module icon (X = 32px) */}
+                <path
+                  d={`M 32 0 V ${4 + (item.subItems!.length - 1) * 38 + 19 - 8}`}
+                  fill="none"
+                  stroke="rgba(255, 255, 255, 0.22)"
+                  strokeWidth={1.75}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Branch rail curves for each child */}
+                {item.subItems!.map((_, k) => {
+                  const y = 4 + k * 38 + 19;
+                  return (
+                    <path
+                      key={`branch-${k}`}
+                      d={`M 32 ${y - 8} A 8 8 0 0 0 40 ${y} H 48`}
+                      fill="none"
+                      stroke="rgba(255, 255, 255, 0.22)"
+                      strokeWidth={1.75}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  );
+                })}
+                {/* Animated reach accent line in DA-CAR Gold */}
+                {item.subItems!.map((sub, k) => {
+                  const isSubActive = pathname === sub.href;
+                  const y = 4 + k * 38 + 19;
+                  const pathLen = (y - 8) + (Math.PI * 8) / 2 + (48 - 32 - 8);
+                  return (
+                    <path
+                      key={`reach-${sub.label}`}
+                      d={`M 32 0 V ${y - 8} A 8 8 0 0 0 40 ${y} H 48`}
+                      fill="none"
+                      stroke="#fbbf24"
+                      strokeWidth={1.75}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{
+                        strokeDasharray: pathLen,
+                        strokeDashoffset: isSubActive ? 0 : pathLen,
+                        transition: 'stroke-dashoffset 400ms cubic-bezier(0.23, 1, 0.32, 1)',
+                      }}
+                    />
+                  );
+                })}
+              </svg>
+
+              {/* Child sub-item links */}
+              {item.subItems!.map((sub) => {
+                const isSubActive = pathname === sub.href;
+                const SubIcon = sub.icon;
+                return (
+                  <Link
+                    key={sub.label}
+                    href={sub.href}
+                    onClick={onClose}
+                    tabIndex={0}
+                    className={`module-link ${isSubActive ? 'active' : ''} module-sublink`}
+                    title={sub.label}
+                    style={{
+                      height: 38,
+                      paddingLeft: '52px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      position: 'relative',
+                      background: 'transparent',
+                      border: 'none',
+                      boxShadow: 'none',
+                    }}
+                  >
+                    <span className="module-link-left" style={{ alignItems: 'center', gap: 7 }}>
+                      {SubIcon && (
+                        <SubIcon
+                          size={14}
+                          style={{
+                            color: isSubActive ? '#fbbf24' : 'rgba(255, 255, 255, 0.7)',
+                            flexShrink: 0,
+                            transition: 'color 0.2s ease',
+                          }}
+                        />
+                      )}
+                      <span
+                        className="module-link-title"
+                        style={{
+                          whiteSpace: 'normal',
+                          lineHeight: '1.25',
+                          fontSize: '12px',
+                          fontWeight: isSubActive ? 600 : 500,
+                          color: isSubActive ? '#ffffff' : 'rgba(255, 255, 255, 0.8)',
+                        }}
+                      >
+                        {sub.label === 'DS 2026-2027 Distribution Status' ? (
+                          <>
+                            <span style={{ display: 'block', fontWeight: 600 }}>DS 2026-2027</span>
+                            <span style={{ display: 'block', fontSize: '11px', opacity: 0.88 }}>Distribution status</span>
+                          </>
+                        ) : (
+                          sub.label
+                        )}
+                      </span>
+                    </span>
+
+                    {sub.badge && (
+                      <span className={`module-badge badge-${sub.badgeType || 'muted'}`}>
+                        {sub.badge}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Generate Report Action Button right after the 4 Core Reporting Modules */}
+        {item.href === '/rice/physical' && (
+          <div
+            key="sidebar-generate-report-item"
+            style={{
+              marginTop: effectiveCollapsed ? 6 : 8,
+              marginBottom: effectiveCollapsed ? 8 : 6,
+              padding: effectiveCollapsed ? 0 : '0 2px',
+            }}
+          >
+            <button
+              type="button"
+              onClick={handleGenerateReport}
+              disabled={isGeneratingReport}
+              className="sidebar-generate-report-btn"
+              title="Generate report (.pptx)"
+              aria-label="Generate report"
+            >
+              <span className="sidebar-generate-report-left">
+                {isGeneratingReport ? (
+                  <Loader2 size={effectiveCollapsed ? 18 : 16} className="spin" style={{ color: '#eab308', flexShrink: 0 }} />
+                ) : (
+                  <FileBarChart size={effectiveCollapsed ? 18 : 16} style={{ color: '#eab308', flexShrink: 0 }} />
+                )}
+                <span className="sidebar-generate-report-title">
+                  {isGeneratingReport ? 'Generating report...' : 'Generate report'}
+                </span>
+              </span>
+            </button>
+            {reportToast && !effectiveCollapsed && (
+              <div
+                style={{
+                  margin: '6px 2px 0',
+                  padding: '6px 8px',
+                  borderRadius: 6,
+                  background: 'rgba(16, 185, 129, 0.15)',
+                  border: '1px solid rgba(52, 211, 153, 0.35)',
+                  color: '#a7f3d0',
+                  fontSize: '11px',
+                  lineHeight: '1.25',
+                  wordBreak: 'break-all',
+                }}
+              >
+                ✓ {reportToast}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <aside
       className={`portal-sidebar ${isOpen ? 'open' : ''} ${effectiveCollapsed ? 'minimized' : ''}`}
@@ -357,263 +603,187 @@ export default function PortalSidebar({
 
 
 
-      {/* Navigation Links (Clean Flat List) */}
+      {/* Navigation Links (Grouped by Year Folders) */}
       <div className="sidebar-modules-scroll" style={{ position: 'relative', zIndex: 2 }}>
         <nav className="module-nav-list" aria-label="Portal Navigation" style={{ padding: '6px 6px 14px' }}>
-          {visibleNavItems.map((item, idx) => {
-            const IconComponent = item.icon;
-            const isActive = isItemActive(item.href);
-            const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
-            const isFirstAdminItem = item.requireAdmin && !visibleNavItems[idx - 1]?.requireAdmin;
-
-            return (
-              <div key={item.label} className="module-item-group">
-                {isFirstAdminItem && !effectiveCollapsed && (
-                  <div
+          {effectiveCollapsed ? (
+            <>
+              {year2026Items.map(renderNavItem)}
+            </>
+          ) : (
+            <>
+              {/* 2026 Folder (Expanded by default) */}
+              {year2026Items.length > 0 && (
+                <div className="sidebar-year-folder" style={{ marginBottom: 6 }}>
+                  <button
+                    type="button"
+                    onClick={() => toggleFolder('2026')}
+                    aria-expanded={openFolders['2026']}
+                    className="module-link"
                     style={{
-                      padding: '14px 10px 6px',
-                      fontSize: '10.5px',
-                      fontWeight: 700,
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
-                      color: 'rgba(255, 255, 255, 0.45)',
-                      borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                      marginTop: 8,
+                      width: '100%',
+                      justifyContent: 'space-between',
+                      background: openFolders['2026'] ? 'rgba(255, 255, 255, 0.06)' : 'transparent',
+                      border: 'none',
+                      borderRadius: 8,
+                      cursor: 'pointer',
                     }}
-                  >
-                    Administration
-                  </div>
-                )}
-                {isFirstAdminItem && effectiveCollapsed && (
-                  <div
-                    style={{
-                      height: 1,
-                      background: 'rgba(255, 255, 255, 0.1)',
-                      margin: '10px 4px',
-                    }}
-                  />
-                )}
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'center', width: '100%' }}>
-                  <Link
-                    href={item.href}
-                    onClick={onClose}
-                    className={`module-link ${isActive ? 'active' : ''}`}
-                    title={item.label}
-                    style={{ flex: 1 }}
                   >
                     <span className="module-link-left">
-                      <IconComponent size={effectiveCollapsed ? 18 : 16} className="module-link-icon" />
-                      <span className="module-link-title">{item.label}</span>
+                      {openFolders['2026'] ? (
+                        <FolderOpen size={16} className="module-link-icon" style={{ color: '#fbbf24' }} />
+                      ) : (
+                        <Folder size={16} className="module-link-icon" style={{ color: '#fbbf24' }} />
+                      )}
+                      <span className="module-link-title" style={{ fontWeight: 700, letterSpacing: '0.02em' }}>
+                        2026
+                      </span>
                     </span>
-
-                    {!effectiveCollapsed && item.badge && (
-                      <span className={`module-badge badge-${item.badgeType || 'muted'}`}>
-                        {item.badge}
-                      </span>
-                    )}
-
-                    {effectiveCollapsed && item.badge && (
-                      <span className="minimized-badge-dot" title={item.badge} />
-                    )}
-                  </Link>
-                </div>
-
-                {/* Branched Menu Sub-Items (Automatically Displayed Sub-Category) */}
-                {hasSubItems && !effectiveCollapsed && (
-                  <div
-                    className="sidebar-branched-body"
-                    style={{
-                      position: 'relative',
-                    }}
-                  >
-                    <div
-                      className="sidebar-branched-tree"
+                    <ChevronDown
+                      size={15}
                       style={{
-                        position: 'relative',
-                        height: 8 + item.subItems!.length * 38,
-                        padding: '4px 0',
-                        boxSizing: 'border-box',
+                        color: 'rgba(255, 255, 255, 0.65)',
+                        transform: openFolders['2026'] ? 'rotate(0deg)' : 'rotate(-90deg)',
+                        transition: 'transform 0.2s ease',
+                        flexShrink: 0,
                       }}
-                    >
-                      <svg
-                        className="sidebar-branched-lines"
-                        width={60}
-                        height={8 + item.subItems!.length * 38}
-                        aria-hidden="true"
-                        style={{
-                          position: 'absolute',
-                          top: 0,
-                          left: 0,
-                          overflow: 'visible',
-                          pointerEvents: 'none',
-                          opacity: 1,
-                        }}
-                      >
-                        {/* Trunk rail line aligned directly under the Physical module icon (X = 32px) */}
-                        <path
-                          d={`M 32 0 V ${4 + (item.subItems!.length - 1) * 38 + 19 - 8}`}
-                          fill="none"
-                          stroke="rgba(255, 255, 255, 0.22)"
-                          strokeWidth={1.75}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        {/* Branch rail curves for each child */}
-                        {item.subItems!.map((_, k) => {
-                          const y = 4 + k * 38 + 19;
-                          return (
-                            <path
-                              key={`branch-${k}`}
-                              d={`M 32 ${y - 8} A 8 8 0 0 0 40 ${y} H 48`}
-                              fill="none"
-                              stroke="rgba(255, 255, 255, 0.22)"
-                              strokeWidth={1.75}
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          );
-                        })}
-                        {/* Animated reach accent line in DA-CAR Gold */}
-                        {item.subItems!.map((sub, k) => {
-                          const isSubActive = pathname === sub.href;
-                          const y = 4 + k * 38 + 19;
-                          const pathLen = (y - 8) + (Math.PI * 8) / 2 + (48 - 32 - 8);
-                          return (
-                            <path
-                              key={`reach-${sub.label}`}
-                              d={`M 32 0 V ${y - 8} A 8 8 0 0 0 40 ${y} H 48`}
-                              fill="none"
-                              stroke="#fbbf24"
-                              strokeWidth={1.75}
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              style={{
-                                strokeDasharray: pathLen,
-                                strokeDashoffset: isSubActive ? 0 : pathLen,
-                                transition: 'stroke-dashoffset 400ms cubic-bezier(0.23, 1, 0.32, 1)',
-                              }}
-                            />
-                          );
-                        })}
-                      </svg>
+                    />
+                  </button>
 
-                      {/* Child sub-item links */}
-                      {item.subItems!.map((sub) => {
-                        const isSubActive = pathname === sub.href;
-                        const SubIcon = sub.icon;
-                        return (
-                          <Link
-                            key={sub.label}
-                            href={sub.href}
-                            onClick={onClose}
-                            tabIndex={0}
-                            className={`module-link ${isSubActive ? 'active' : ''} module-sublink`}
-                            title={sub.label}
-                            style={{
-                              height: 38,
-                              paddingLeft: '52px',
-                              display: 'flex',
-                              alignItems: 'center',
-                              position: 'relative',
-                              background: 'transparent',
-                              border: 'none',
-                              boxShadow: 'none',
-                            }}
-                          >
-                            <span className="module-link-left" style={{ alignItems: 'center', gap: 7 }}>
-                              {SubIcon && (
-                                <SubIcon
-                                  size={14}
-                                  style={{
-                                    color: isSubActive ? '#fbbf24' : 'rgba(255, 255, 255, 0.7)',
-                                    flexShrink: 0,
-                                    transition: 'color 0.2s ease',
-                                  }}
-                                />
-                              )}
-                              <span
-                                className="module-link-title"
-                                style={{
-                                  whiteSpace: 'normal',
-                                  lineHeight: '1.25',
-                                  fontSize: '12px',
-                                  fontWeight: isSubActive ? 600 : 500,
-                                  color: isSubActive ? '#ffffff' : 'rgba(255, 255, 255, 0.8)',
-                                }}
-                              >
-                                {sub.label === 'DS 2026-2027 Distribution Status' ? (
-                                  <>
-                                    <span style={{ display: 'block', fontWeight: 600 }}>DS 2026-2027</span>
-                                    <span style={{ display: 'block', fontSize: '11px', opacity: 0.88 }}>Distribution status</span>
-                                  </>
-                                ) : (
-                                  sub.label
-                                )}
-                              </span>
-                            </span>
-
-                            {sub.badge && (
-                              <span className={`module-badge badge-${sub.badgeType || 'muted'}`}>
-                                {sub.badge}
-                              </span>
-                            )}
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-                {/* Generate Report Action Button right after the 4 Core Reporting Modules */}
-                {item.href === '/rice/physical' && (
                   <div
-                    key="sidebar-generate-report-item"
+                    aria-hidden={!openFolders['2026']}
                     style={{
-                      marginTop: effectiveCollapsed ? 6 : 8,
-                      marginBottom: effectiveCollapsed ? 8 : 10,
-                      padding: effectiveCollapsed ? 0 : '0 2px',
+                      display: 'grid',
+                      gridTemplateRows: openFolders['2026'] ? '1fr' : '0fr',
+                      opacity: openFolders['2026'] ? 1 : 0,
+                      visibility: openFolders['2026'] ? 'visible' : 'hidden',
+                      transition: 'grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, visibility 280ms',
                     }}
                   >
-                    <button
-                      type="button"
-                      onClick={handleGenerateReport}
-                      disabled={isGeneratingReport}
-                      className="sidebar-generate-report-btn"
-                      title="Generate report (.pptx)"
-                      aria-label="Generate report"
-                    >
-                      <span className="sidebar-generate-report-left">
-                        {isGeneratingReport ? (
-                          <Loader2 size={effectiveCollapsed ? 18 : 16} className="spin" style={{ color: '#eab308', flexShrink: 0 }} />
-                        ) : (
-                          <FileBarChart size={effectiveCollapsed ? 18 : 16} style={{ color: '#eab308', flexShrink: 0 }} />
-                        )}
-                        <span className="sidebar-generate-report-title">
-                          {isGeneratingReport ? 'Generating report...' : 'Generate report'}
-                        </span>
-                      </span>
-                    </button>
-                    {reportToast && !effectiveCollapsed && (
+                    <div style={{ overflow: 'hidden', minHeight: 0 }}>
                       <div
                         style={{
-                          margin: '6px 2px 0',
-                          padding: '6px 8px',
-                          borderRadius: 6,
-                          background: 'rgba(16, 185, 129, 0.15)',
-                          border: '1px solid rgba(52, 211, 153, 0.35)',
-                          color: '#a7f3d0',
-                          fontSize: '11px',
-                          lineHeight: '1.25',
-                          wordBreak: 'break-all',
+                          marginTop: 4,
+                          marginLeft: 10,
+                          paddingLeft: 8,
+                          borderLeft: '1px solid rgba(255, 255, 255, 0.12)',
                         }}
                       >
-                        ✓ {reportToast}
+                        {year2026Items.map(renderNavItem)}
                       </div>
-                    )}
+                    </div>
                   </div>
-                )}
-              </div>
-            );
-          })}
+                </div>
+              )}
+
+              {/* 2027 Folder (Collapsed by default) */}
+              {!isSuspended && (
+                <div className="sidebar-year-folder" style={{ marginBottom: 6 }}>
+                  <button
+                    type="button"
+                    onClick={() => toggleFolder('2027')}
+                    aria-expanded={openFolders['2027']}
+                    className="module-link"
+                    style={{
+                      width: '100%',
+                      justifyContent: 'space-between',
+                      background: openFolders['2027'] ? 'rgba(255, 255, 255, 0.06)' : 'transparent',
+                      border: 'none',
+                      borderRadius: 8,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span className="module-link-left">
+                      {openFolders['2027'] ? (
+                        <FolderOpen size={16} className="module-link-icon" style={{ color: '#fbbf24' }} />
+                      ) : (
+                        <Folder size={16} className="module-link-icon" style={{ color: '#fbbf24' }} />
+                      )}
+                      <span className="module-link-title" style={{ fontWeight: 700, letterSpacing: '0.02em' }}>
+                        2027
+                      </span>
+                    </span>
+                    <ChevronDown
+                      size={15}
+                      style={{
+                        color: 'rgba(255, 255, 255, 0.65)',
+                        transform: openFolders['2027'] ? 'rotate(0deg)' : 'rotate(-90deg)',
+                        transition: 'transform 0.2s ease',
+                        flexShrink: 0,
+                      }}
+                    />
+                  </button>
+
+                  <div
+                    aria-hidden={!openFolders['2027']}
+                    style={{
+                      display: 'grid',
+                      gridTemplateRows: openFolders['2027'] ? '1fr' : '0fr',
+                      opacity: openFolders['2027'] ? 1 : 0,
+                      visibility: openFolders['2027'] ? 'visible' : 'hidden',
+                      transition: 'grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, visibility 280ms',
+                    }}
+                  >
+                    <div style={{ overflow: 'hidden', minHeight: 0 }}>
+                      <div
+                        style={{
+                          marginTop: 4,
+                          marginLeft: 10,
+                          paddingLeft: 10,
+                          borderLeft: '1px solid rgba(255, 255, 255, 0.12)',
+                        }}
+                      >
+                        <div
+                          style={{
+                            padding: '10px 12px',
+                            borderRadius: 8,
+                            border: '1px dashed rgba(255, 255, 255, 0.18)',
+                            background: 'rgba(255, 255, 255, 0.03)',
+                            color: 'rgba(255, 255, 255, 0.65)',
+                            fontSize: '11.5px',
+                            lineHeight: '1.4',
+                          }}
+                        >
+                          2027 dashboards
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Administration Section */}
+          {adminItems.length > 0 && (
+            <>
+              {!effectiveCollapsed ? (
+                <div
+                  style={{
+                    padding: '14px 10px 6px',
+                    fontSize: '10.5px',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255, 255, 255, 0.45)',
+                    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                    marginTop: 8,
+                  }}
+                >
+                  Administration
+                </div>
+              ) : (
+                <div
+                  style={{
+                    height: 1,
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    margin: '10px 4px',
+                  }}
+                />
+              )}
+              {adminItems.map(renderNavItem)}
+            </>
+          )}
         </nav>
       </div>
 
